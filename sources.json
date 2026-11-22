@@ -1,38 +1,222 @@
 {
+  "keyword_sets": {
+    "bsa_aml": [
+      "Bank Secrecy",
+      "BSA",
+      "anti-money laundering",
+      "AML",
+      "AML/CFT",
+      "money laundering",
+      "laundering",
+      "suspicious activity",
+      "SAR",
+      "currency transaction",
+      "customer due diligence",
+      "beneficial ownership",
+      "know your customer",
+      "KYC",
+      "sanction",
+      "sanctions",
+      "sanctioned",
+      "OFAC",
+      "FinCEN",
+      "terrorist financing",
+      "illicit finance",
+      "proliferation financing",
+      "fraud",
+      "scam",
+      "scams",
+      "enforcement",
+      "enforcement action",
+      "enforcement actions",
+      "civil money penalty",
+      "consent order",
+      "cease and desist",
+      "special measure",
+      "section 311",
+      "FATF",
+      "stablecoin",
+      "stablecoins",
+      "GENIUS Act",
+      "digital asset",
+      "digital assets",
+      "cartel",
+      "cartels",
+      "narcotics",
+      "trafficking",
+      "corruption",
+      "bribery",
+      "elder financial exploitation",
+      "designates",
+      "designation",
+      "designations"
+    ]
+  },
   "sources": [
     {
       "name": "FinCEN News",
       "category": "Regulatory Updates",
-      "url": "https://www.fincen.gov/news",
       "type": "web",
+      "url": "https://www.fincen.gov/news",
+      "link_pattern": "/news/news-releases/|/resources/statutes-regulations/federal-register-notices/",
+      "max_items": 5,
       "output_section": "US - Regulatory"
     },
     {
       "name": "FinCEN Advisories",
       "category": "Regulatory Updates",
-      "url": "https://www.fincen.gov/resources/advisoriesbulletinsfact-sheets",
       "type": "web",
+      "url": "https://www.fincen.gov/resources/advisoriesbulletinsfact-sheets/advisories",
+      "link_pattern": "/resources/advisories/fincen-advisory-",
+      "row_listing": true,
+      "max_items": 2,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "FinCEN Enforcement Actions",
+      "category": "Enforcement Actions",
+      "type": "web",
+      "url": "https://www.fincen.gov/news/enforcement-actions",
+      "link_pattern": "/system/files/.+\\.pdf$",
+      "allow_pdf": true,
+      "row_listing": true,
+      "max_items": 2,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "Treasury Press Releases",
+      "category": "Regulatory Updates",
+      "type": "web",
+      "url": "https://home.treasury.gov/news/press-releases",
+      "link_pattern": "/news/press-releases/sb\\d+",
+      "keyword_set": "bsa_aml",
+      "disable_feed_discovery": true,
+      "max_items": 4,
       "output_section": "US - Regulatory"
     },
     {
       "name": "OFAC Recent Actions",
       "category": "Regulatory Updates",
-      "url": "https://ofac.treasury.gov/recent-actions",
       "type": "web",
+      "url": "https://ofac.treasury.gov/recent-actions",
+      "link_pattern": "/recent-actions/20\\d{6}/?$",
+      "disable_feed_discovery": true,
+      "max_items": 4,
       "output_section": "US - Regulatory"
     },
     {
-      "name": "OCC Enforcement Actions",
+      "name": "OCC News Releases",
       "category": "Enforcement Actions",
-      "url": "https://www.occ.treas.gov/topics/laws-and-regulations/enforcement-actions/index-enforcement-actions.html",
-      "type": "web",
+      "type": "rss",
+      "url": "https://www.occ.gov/rss/occ_news.xml",
+      "keyword_set": "bsa_aml",
+      "reference_url": "https://www.occ.treas.gov/topics/laws-and-regulations/enforcement-actions/index-enforcement-actions.html",
+      "max_items": 4,
       "output_section": "US - Regulatory"
     },
     {
       "name": "Federal Reserve Enforcement Actions",
       "category": "Enforcement Actions",
-      "url": "https://www.federalreserve.gov/feeds/press_bcreg.xml",
       "type": "rss",
+      "url": "https://www.federalreserve.gov/feeds/press_enforcement.xml",
+      "reference_url": "https://www.federalreserve.gov/supervisionreg/enforcementactions.htm",
+      "max_items": 3,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "Federal Reserve Banking Regulation Releases",
+      "category": "Regulatory Updates",
+      "type": "rss",
+      "url": "https://www.federalreserve.gov/feeds/press_bcreg.xml",
+      "keyword_set": "bsa_aml",
+      "max_items": 2,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "FDIC Press Releases",
+      "category": "Regulatory Updates",
+      "type": "web",
+      "url": "https://www.fdic.gov/news/press-releases",
+      "link_pattern": "/news/press-releases/20\\d{2}/",
+      "keyword_set": "bsa_aml",
+      "disable_feed_discovery": true,
+      "max_items": 3,
+      "output_section": "US - Regulatory",
+      "row_listing": true
+    },
+    {
+      "name": "NCUA Press Releases",
+      "category": "Regulatory Updates",
+      "type": "web",
+      "url": "https://ncua.gov/news/press-releases",
+      "link_pattern": "/newsroom/press-release/20\\d{2}/",
+      "keyword_set": "bsa_aml",
+      "row_listing": true,
+      "disable_feed_discovery": true,
+      "max_items": 2,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "SEC Press Releases",
+      "category": "Enforcement Actions",
+      "type": "rss",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "keyword_set": "bsa_aml",
+      "reference_url": "https://www.sec.gov/newsroom/press-releases",
+      "max_items": 3,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "CFPB Enforcement Actions",
+      "category": "Enforcement Actions",
+      "type": "rss",
+      "url": "https://www.consumerfinance.gov/enforcement/actions/feed/",
+      "reference_url": "https://www.consumerfinance.gov/enforcement/actions/",
+      "max_items": 2,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "Federal Register: FinCEN",
+      "category": "Regulatory Updates",
+      "type": "federal_register",
+      "agencies": [
+        "financial-crimes-enforcement-network"
+      ],
+      "reference_url": "https://www.federalregister.gov/agencies/financial-crimes-enforcement-network",
+      "max_items": 4,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "Federal Register: OFAC Regulations",
+      "category": "Regulatory Updates",
+      "type": "federal_register",
+      "agencies": [
+        "foreign-assets-control-office"
+      ],
+      "doc_types": [
+        "RULE",
+        "PRORULE"
+      ],
+      "exclude_title_patterns": [
+        "^Publication of"
+      ],
+      "reference_url": "https://www.federalregister.gov/agencies/foreign-assets-control-office",
+      "max_items": 2,
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "Federal Register: Bank Regulators (BSA/AML)",
+      "category": "Regulatory Updates",
+      "type": "federal_register",
+      "agencies": [
+        "comptroller-of-the-currency",
+        "federal-reserve-system",
+        "federal-deposit-insurance-corporation",
+        "national-credit-union-administration"
+      ],
+      "term": "\"Bank Secrecy Act\" | \"anti-money laundering\" | \"money laundering\" | \"suspicious activity\"",
+      "keyword_set": "bsa_aml",
+      "max_items": 4,
       "output_section": "US - Regulatory"
     },
     {
@@ -58,14 +242,6 @@
       "query": "bankingdive AML compliance enforcement regulation banking",
       "output_section": "US - Regulatory",
       "max_items": 2
-    },
-    {
-      "name": "SEC Enforcement News",
-      "category": "Enforcement Actions",
-      "type": "news_query",
-      "query": "SEC \"enforcement action\" \"securities fraud\"",
-      "output_section": "US - Regulatory",
-      "max_items": 3
     },
     {
       "name": "IRS Criminal Investigation Press Releases",
@@ -250,6 +426,123 @@
       "query": "\"financial crime\" typology FATF guidance",
       "output_section": "International",
       "max_items": 3
+    },
+    {
+      "name": "Public Corruption and Bribery of Officials",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "public official corruption bribery indicted convicted",
+      "output_section": "US - News",
+      "max_items": 3
+    },
+    {
+      "name": "Wire and Mail Fraud Enforcement",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "wire fraud indicted sentenced",
+      "output_section": "US - News",
+      "max_items": 3
+    },
+    {
+      "name": "Embezzlement and Financial Crimes",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "embezzlement indicted sentenced convicted funds",
+      "output_section": "US - News",
+      "max_items": 2
+    },
+    {
+      "name": "Cybercrime, Ransomware, and Crypto Laundering",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "ransomware cryptocurrency \"money laundering\" indicted seized",
+      "output_section": "US - News",
+      "max_items": 3
+    },
+    {
+      "name": "Human Trafficking Financial Enforcement",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "\"human trafficking\" forfeiture indicted financial",
+      "output_section": "US - News",
+      "max_items": 2
+    },
+    {
+      "name": "Investment Fraud and Ponzi Schemes",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "\"Ponzi scheme\" investors fraud sentenced charged",
+      "output_section": "US - News",
+      "max_items": 3
+    },
+    {
+      "name": "Asia-Pacific Financial Crime Enforcement",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "\"money laundering\" enforcement Singapore Hong Kong Japan China",
+      "output_section": "International",
+      "max_items": 3
+    },
+    {
+      "name": "Latin America Financial Crime Enforcement",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "\"money laundering\" Latin America enforcement",
+      "output_section": "International",
+      "max_items": 3
+    },
+    {
+      "name": "Africa Financial Crime Enforcement",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "\"money laundering\" Africa enforcement",
+      "output_section": "International",
+      "max_items": 3
+    },
+    {
+      "name": "Middle East Financial Crime Enforcement",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "\"money laundering\" UAE Qatar enforcement",
+      "output_section": "International",
+      "max_items": 2
+    },
+    {
+      "name": "Canada Financial Crime Enforcement",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "FINTRAC \"money laundering\" Canada enforcement penalty",
+      "output_section": "International",
+      "max_items": 2
+    },
+    {
+      "name": "Global Organized Crime and Corruption Reporting",
+      "category": "Typologies and Case Studies",
+      "type": "news_query",
+      "query": "organized crime corruption investigation network exposed",
+      "output_section": "International",
+      "max_items": 3
+    },
+    {
+      "name": "NYDFS Press Releases",
+      "category": "Regulatory Updates",
+      "type": "reference",
+      "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases",
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "FINRA Disciplinary Actions",
+      "category": "Enforcement Actions",
+      "type": "reference",
+      "url": "https://www.finra.org/rules-guidance/oversight-enforcement/disciplinary-actions",
+      "output_section": "US - Regulatory"
+    },
+    {
+      "name": "SEC Litigation Releases",
+      "category": "Enforcement Actions",
+      "type": "reference",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases",
+      "output_section": "US - Regulatory"
     }
   ]
 }

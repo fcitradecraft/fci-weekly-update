@@ -1,26 +1,30 @@
-# FCI Weekly Update (Beginner Guide)
+# FCI Weekly Update ("newshound")
 
-This project builds a weekly HTML update page from a list of sources.
+This project builds the weekly AML / financial crime briefing page that is
+embedded on the FCI Tradecraft website (GoDaddy embedded HTML widget).
 
 ## What this project does
 
 1. Reads source definitions from `sources.json`
 2. Collects recent items from agency pages, RSS feeds, the Federal Register API and Bing News
-3. Groups items by category and calculates report stats
-4. Renders a polished HTML briefing using `templates/weekly_update.html`
+3. Ranks, de-duplicates and groups items into three sections: US - News, US - Regulatory, International
+4. Renders the page using `templates/weekly_update.html`
 5. Writes the final page to `output/index.html`
 
 ## Project structure
 
 - `collector.py`: main script
-- `sources.json`: list of sources and categories
+- `sources.json`: list of sources and shared keyword lists
 - `templates/weekly_update.html`: HTML template
-- `output/index.html`: generated page
+- `check_links.py`: checks every link in the finished page
+- `output/index.html`: generated page (not tracked in git)
 - `requirements.txt`: Python dependencies
-- `data/`: reserved for future data files
-- `venv/`: virtual environment
 
 ## Setup (first time)
+
+The script needs a few Python packages (listed in `requirements.txt`). They are
+installed into a *virtual environment*: a private folder of packages for this
+project, so they don't clash with other projects or with the Mac's own Python.
 
 From the `fci-weekly-update` folder:
 
@@ -30,50 +34,50 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Run the project
+`venv/` is ignored by git. You only do this once; after that, just run
+`source venv/bin/activate` at the start of each session.
+
+## Weekly run
 
 From the `fci-weekly-update` folder:
 
 ```bash
 source venv/bin/activate
 python collector.py
+python check_links.py
 ```
 
-Expected terminal message:
+Then open `output/index.html` in a browser to review it, and paste its contents
+into the GoDaddy embedded HTML widget.
 
-```text
-Weekly update page created: .../fci-weekly-update/output/index.html
-```
-
-## View the result
-
-Open this file in your browser:
-
-- `output/index.html`
-
-## Current output features
-
-- A briefing-style header with issue date and report totals
-- Category summary cards for quick scanning
-- Ordered sections for Regulatory, News, and Industry Commentary
-- Cleaner source cards that are ready for real summaries later
-
-## Check links before publishing
-
-```bash
-python check_links.py            # checks output/index.html
-```
-
-Every link must go straight to the publisher. Redirect links (Google News) once
-broke inside the GoDaddy embedded widget. `FAIL` means a link is broken or goes
-through a redirect. `BOT` means the site refused the script (sec.gov, FINRA,
-NYDFS, paywalled news); those usually open fine in a browser.
-
-Test run without touching the live page:
+Test run without touching the real output file:
 
 ```bash
 python collector.py --output /some/scratch/test.html
 ```
+
+## Check links before publishing
+
+Every link must go straight to the publisher. Redirect links (Google News) once
+broke inside the GoDaddy embedded widget. `check_links.py` checks
+`output/index.html` (or a file you pass it):
+
+- `FAIL`: the link is broken or goes through a redirect. Fix before publishing.
+- `BOT`: the site refused the script (sec.gov, FINRA, NYDFS, paywalled news).
+  These usually open fine in a browser.
+
+## What the page shows
+
+- Header with the issue date and item totals
+- Three sections: US - News, US - Regulatory, International (up to 16 items each)
+- "Official Sources": links to agency sites that had nothing new in the window,
+  and sites that block automated collection (NYDFS, FINRA, SEC litigation)
+
+Ranking within each section: official agency items first, then general news,
+then paywalled/commentary (JDSupra, Compliance Week, …); newest first within each.
+Items older than 45 days are dropped. Each publisher is limited to 3 items
+(8 for official agency sites), and near-identical headlines (joint agency
+releases) appear only once.
 
 ## Source options (`sources.json`)
 
@@ -89,19 +93,9 @@ python collector.py --output /some/scratch/test.html
 | `reference_url` | human-readable page shown as a chip when the source has nothing new |
 | `agencies`, `doc_types`, `term` | Federal Register filters (agency slugs, RULE/PRORULE/NOTICE, full-text search) |
 
-Ranking within each section: official agency items first, then general news,
-then paywalled/commentary (JDSupra, Compliance Week, …); newest first within each.
-Each section holds up to 16 items; items older than 45 days are dropped.
-Official sources with nothing new in that window appear under "Official Sources".
+## Common issues
 
-## Common beginner issues
-
-- `ModuleNotFoundError`: activate the virtual environment and install requirements.
+- `ModuleNotFoundError`: the virtual environment isn't active (`source venv/bin/activate`) or packages aren't installed (`pip install -r requirements.txt`).
 - `No sources found in sources.json`: make sure `sources.json` includes a top-level `sources` list.
 - Template error: confirm `templates/weekly_update.html` exists.
-
-## Next improvement ideas
-
-1. Replace placeholder items with real article collection.
-2. Save collected items into `data/` so each issue can be archived.
-3. Add tests for source loading, ordering, and HTML rendering.
+- A section looks thin: a source site may have changed its layout. Check the terminal output for that source.

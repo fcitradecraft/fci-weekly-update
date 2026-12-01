@@ -460,6 +460,30 @@
       "max_items": 3
     },
     {
+      "name": "FinCEN in the News",
+      "category": "Regulatory Updates",
+      "type": "news_query",
+      "query": "FinCEN",
+      "output_section": "US - News",
+      "max_items": 3
+    },
+    {
+      "name": "Bank Secrecy Act News",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "\"Bank Secrecy Act\"",
+      "output_section": "US - News",
+      "max_items": 3
+    },
+    {
+      "name": "Financial Sector Cyber Incidents",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "bank cyberattack data breach",
+      "output_section": "US - News",
+      "max_items": 2
+    },
+    {
       "name": "Human Trafficking Financial Enforcement",
       "category": "Enforcement Actions",
       "type": "news_query",

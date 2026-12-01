@@ -12,6 +12,7 @@ Goal:
 import json
 import re
 import sys
+import time
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -46,6 +47,8 @@ MAX_ITEMS_PER_DOMAIN = 3
 MAX_ITEMS_PER_OFFICIAL_DOMAIN = 8
 WINDOW_DAYS = 45  # rolling freshness window for a weekly briefing
 UNKNOWN_DATE = "Date unavailable"
+# Sources whose page could not be loaded in this run (reported at the end).
+FAILED_SOURCES = []
 BING_NEWS_RSS = "https://www.bing.com/news/search?q={query}&format=RSS"
 FEDERAL_REGISTER_API = "https://www.federalregister.gov/api/v1/documents.json"
 # Hosts that only redirect to the real article. Links through these broke inside
@@ -336,17 +339,22 @@ def shorten_text(value, limit):
     return f"{cleaned[: limit - 1].rstrip()}…"
 
 
-def safe_request(session, url):
+def safe_request(session, url, retries=0):
     """
     Fetch a URL and return a response object or None if the request fails.
+    `retries` extra attempts are made before giving up (used for source pages).
     """
-    try:
-        response = session.get(url, timeout=REQUEST_TIMEOUT, headers=HEADERS)
-        response.raise_for_status()
-        return response
-    except requests.RequestException as exc:
-        print(f"  Warning: could not fetch {url} ({exc})")
-        return None
+    for attempt in range(retries + 1):
+        try:
+            response = session.get(url, timeout=REQUEST_TIMEOUT, headers=HEADERS)
+            response.raise_for_status()
+            return response
+        except requests.RequestException as exc:
+            if attempt < retries:
+                time.sleep(3)
+                continue
+            print(f"  Warning: could not fetch {url} ({exc})")
+            return None
 
 
 def discover_feed_url(base_url, soup):
@@ -968,8 +976,9 @@ def fetch_source_items(source, issue_date, session):
     if not source_url:
         return []
 
-    response = safe_request(session, source_url)
+    response = safe_request(session, source_url, retries=1)
     if response is None:
+        FAILED_SOURCES.append(source.get("name", source_url))
         return []
 
     if source_type == "rss":
@@ -1225,6 +1234,11 @@ def main():
         render_and_save_html(grouped_items, issue_date, items, resources)
 
         print(f"Done. Weekly update page created: {OUTPUT_FILE}")
+        if FAILED_SOURCES:
+            print("\nWARNING: these sources could not be loaded, so their news is missing:")
+            for name in FAILED_SOURCES:
+                print(f"  - {name}")
+            print("Re-run later before publishing, or check the sites in a browser.")
     except FileNotFoundError as exc:
         print(f"File not found: {exc}")
     except json.JSONDecodeError as exc:

@@ -11,6 +11,7 @@ Goal:
 
 import json
 import re
+import sys
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -37,12 +38,36 @@ PAGE_INTRO = (
 REGION_ORDER = ["US - News", "US - Regulatory", "International"]
 REQUEST_TIMEOUT = 20
 DEFAULT_ITEMS_PER_SOURCE = 2
-MAX_TOTAL_ITEMS = 30
-MAX_ITEMS_PER_REGION = {"US - News": 10, "US - Regulatory": 10, "International": 10}
-MAX_ITEMS_PER_DOMAIN = 2
-WINDOW_DAYS = 548  # rolling ~18-month freshness window
+MAX_ITEMS_PER_REGION = {"US - News": 16, "US - Regulatory": 16, "International": 16}
+MAX_TOTAL_ITEMS = sum(MAX_ITEMS_PER_REGION.values())
+MAX_ITEMS_PER_DOMAIN = 3
+# Official agency domains publish many distinct items through several feeds
+# (e.g. fincen.gov news + advisories + enforcement), so they get a higher cap.
+MAX_ITEMS_PER_OFFICIAL_DOMAIN = 8
+WINDOW_DAYS = 45  # rolling freshness window for a weekly briefing
 UNKNOWN_DATE = "Date unavailable"
 BING_NEWS_RSS = "https://www.bing.com/news/search?q={query}&format=RSS"
+FEDERAL_REGISTER_API = "https://www.federalregister.gov/api/v1/documents.json"
+# Hosts that only redirect to the real article. Links through these broke inside
+# the GoDaddy embedded widget (ERR_BLOCKED_BY_RESPONSE), so items whose link
+# still points at one of them after unwrapping are dropped.
+REDIRECTOR_HOSTS = (
+    "news.google.com",
+    "bing.com",
+    "feedproxy.google.com",
+    "feeds.feedburner.com",
+    "t.co",
+    "lnkd.in",
+    "l.facebook.com",
+)
+# Secondary legal/compliance commentary: kept, but ranked below primary sources.
+COMMENTARY_DOMAINS = (
+    "jdsupra.com",
+    "complianceweek.com",
+    "natlawreview.com",
+    "lexology.com",
+    "mondaq.com",
+)
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -142,7 +167,12 @@ OFFICIAL_DOMAINS = (
     "treasury.gov",
     "justice.gov",
     "occ.treas.gov",
+    "occ.gov",
     "federalreserve.gov",
+    "federalregister.gov",
+    "fdic.gov",
+    "ncua.gov",
+    "consumerfinance.gov",
     "sec.gov",
     "irs.gov",
     "fca.org.uk",
@@ -155,6 +185,16 @@ OFFICIAL_DOMAINS = (
     "interpol.int",
     "nationalcrimeagency.gov.uk",
     "austrac.gov.au",
+)
+PAYWALL_DOMAINS = (
+    "news.bloomberglaw.com",
+    "www.law.com",
+    "www.americanbanker.com",
+    "www.afr.com",
+    "www.theaustralian.com.au",
+    "www.ft.com",
+    "www.wsj.com",
+    "www.economist.com",
 )
 MONTH_NAME_PATTERN = (
     r"(?:Jan|January|Feb|February|Mar|March|Apr|April|May|Jun|June|Jul|July|Aug|August|"
@@ -182,6 +222,7 @@ _DATE_IN_TEXT = re.compile(
     r"|20\d{2}[-/](?:0[1-9]|1[0-2])[-/](?:0[1-9]|[12]\d|3[01]))",
     re.IGNORECASE,
 )
+_US_NUMERIC_DATE = re.compile(r"\b(?:0?[1-9]|1[0-2])/(?:0?[1-9]|[12]\d|3[01])/20\d{2}\b")
 _ARTICLE_DATE_META = (
     "article:published_time",
     "article:modified_time",
@@ -197,6 +238,8 @@ _ARTICLE_DATE_META = (
 def load_sources():
     """
     Read sources.json and return the "sources" list.
+    A source may name a shared keyword list with "keyword_set"; it is resolved
+    here into the source's "keywords" so the rest of the script sees one field.
     """
     with SOURCES_FILE.open("r", encoding="utf-8") as file:
         data = json.load(file)
@@ -204,7 +247,47 @@ def load_sources():
     sources = data.get("sources", [])
     if not sources:
         raise ValueError("No sources found in sources.json")
+
+    keyword_sets = data.get("keyword_sets", {})
+    for source in sources:
+        set_name = source.get("keyword_set")
+        if set_name:
+            if set_name not in keyword_sets:
+                raise ValueError(f"Unknown keyword_set '{set_name}' on source {source.get('name')}")
+            source["keywords"] = keyword_sets[set_name] + source.get("keywords", [])
     return sources
+
+
+def matches_keywords(source, *texts):
+    """
+    Return True when the source has no keyword filter, or when any keyword
+    appears (whole-word, case-insensitive) in the given title/summary text.
+    Also applies the optional "exclude_title_patterns" regex list.
+    """
+    combined = " ".join(t or "" for t in texts)
+    for pattern in source.get("exclude_title_patterns", []):
+        if re.search(pattern, texts[0] or "", re.IGNORECASE):
+            return False
+
+    keywords = source.get("keywords")
+    if not keywords:
+        return True
+    return any(
+        re.search(rf"(?<![A-Za-z0-9]){re.escape(word)}(?![A-Za-z0-9])", combined, re.IGNORECASE)
+        for word in keywords
+    )
+
+
+def is_safe_link(link):
+    """
+    Links must be absolute http(s) URLs that go straight to the publisher —
+    redirect/wrapper hosts broke click-through inside the embedded widget.
+    """
+    parsed = urlparse(link or "")
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return False
+    host = parsed.netloc.lower()
+    return not any(host == h or host.endswith("." + h) for h in REDIRECTOR_HOSTS)
 
 
 def get_source_region(source):
@@ -289,16 +372,20 @@ def extract_bing_news_url(bing_redirect_url):
     return unquote(urls[0]) if urls else bing_redirect_url
 
 
-def parse_feed_entries(feed_url, source, issue_date, limit, session=None):
+def parse_feed_entries(feed_url, source, issue_date, limit, session=None, content=None):
     """
     Build items from an RSS or Atom feed.
     For Bing News RSS, extracts the real article URL from the Bing redirect link.
+    content: feed bytes already fetched with our browser headers (some agency
+    sites, e.g. sec.gov, refuse feedparser's default user agent).
     """
-    parsed_feed = feedparser.parse(feed_url)
+    parsed_feed = feedparser.parse(content if content is not None else feed_url)
     is_bing_news = "bing.com" in feed_url
     items = []
 
-    for entry in parsed_feed.entries[:limit]:
+    for entry in parsed_feed.entries:
+        if len(items) >= limit:
+            break
         link = entry.get("link")
         title = clean_text(entry.get("title", "Untitled article"))
         summary = clean_text(
@@ -314,7 +401,15 @@ def parse_feed_entries(feed_url, source, issue_date, limit, session=None):
         if is_bing_news:
             link = extract_bing_news_url(link)
 
+        if not is_safe_link(link):
+            continue
+
+        if not matches_keywords(source, title, summary):
+            continue
+
         published = format_entry_date(entry)
+        if not is_within_window(published):
+            continue
         items.append(
             build_item(
                 source=source,
@@ -377,6 +472,8 @@ def extract_date_from_url(link):
     patterns = (
         r"/(20\d{2})/(0[1-9]|1[0-2])/(0[1-9]|[12]\d|3[01])/",
         r"/(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])/",
+        # Compact YYYYMMDD path segment, e.g. ofac.treasury.gov/recent-actions/20261113
+        r"/(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:$|[/?#])",
         r"/(20\d{2})/(0[1-9]|1[0-2])/",
     )
 
@@ -394,20 +491,30 @@ def extract_date_from_url(link):
     return None
 
 
-def extract_candidate_date_text(anchor):
+def row_container(anchor):
+    """
+    Return the listing "row" that holds a link. Agency listings (FinCEN, NCUA,
+    FDIC) put the date and description in sibling cells/elements, not in the
+    link's direct parent, so prefer the nearest table row, list item or teaser.
+    """
+    row = anchor.find_parent(["tr", "li", "article"])
+    return row if row is not None else anchor.parent
+
+
+def extract_candidate_date_text(anchor, use_row=False):
     """
     Look for article date hints near the link.
     """
     date_texts = []
 
-    parent = anchor.parent
+    parent = row_container(anchor) if use_row else anchor.parent
     if parent is None:
         return date_texts
 
     for time_tag in parent.find_all("time", limit=2):
         date_texts.append(time_tag.get("datetime") or time_tag.get_text(" "))
 
-    for selector in ("span", "p", "div"):
+    for selector in ("span", "p", "div") + (("td",) if use_row else ()):
         for element in parent.find_all(selector, limit=5):
             text = clean_text(element.get_text(" "))
             if not text:
@@ -419,18 +526,26 @@ def extract_candidate_date_text(anchor):
     return date_texts
 
 
-def extract_article_date(anchor, link):
+def extract_article_date(anchor, link, use_row=False):
     """
     Determine the best available date for an HTML-scraped article.
+    use_row: the source is a US agency listing whose rows carry MM/DD/YYYY dates.
     """
     url_date = extract_date_from_url(link)
     if url_date:
         return url_date
 
-    for candidate in extract_candidate_date_text(anchor):
+    for candidate in extract_candidate_date_text(anchor, use_row):
         normalized = normalize_date_string(candidate)
         if normalized:
             return normalized
+        if use_row:
+            match = _US_NUMERIC_DATE.search(candidate)
+            if match:
+                try:
+                    return datetime.strptime(match.group(0), "%m/%d/%Y").strftime("%Y-%m-%d")
+                except ValueError:
+                    pass
 
     return UNKNOWN_DATE
 
@@ -478,7 +593,7 @@ def fetch_article_date(session, article_url):
 
 def is_within_window(date_string):
     """
-    Return True if the item's date falls within the rolling 18-month window,
+    Return True if the item's date falls within the rolling WINDOW_DAYS freshness window,
     or if the date is unknown (kept but sorted below dated items).
     """
     if date_string == UNKNOWN_DATE:
@@ -521,7 +636,7 @@ def is_generic_title(title):
     return False
 
 
-def is_candidate_link(link_url, source_url):
+def is_candidate_link(link_url, source_url, allow_pdf=False):
     """
     Filter out navigation and utility links so we keep article-like targets.
     """
@@ -541,7 +656,10 @@ def is_candidate_link(link_url, source_url):
     if any(pattern in normalized for pattern in INVALID_LINK_PATTERNS):
         return False
 
-    if normalized.endswith((".jpg", ".jpeg", ".png", ".gif", ".pdf", ".svg", ".zip")):
+    if normalized.endswith((".jpg", ".jpeg", ".png", ".gif", ".svg", ".zip")):
+        return False
+    # Agency documents such as FinCEN consent orders are published only as PDFs.
+    if normalized.endswith(".pdf") and not allow_pdf:
         return False
 
     # Reject facet/filter URLs — these are search refinement links, not articles
@@ -604,13 +722,19 @@ def score_candidate_link(link_url, anchor_text, source):
     return score
 
 
-def extract_link_summary(anchor):
+def extract_link_summary(anchor, use_row=False):
     """
     Grab a little nearby text when available so cards show more than just the title.
     """
     pieces = []
-    parent = anchor.parent
+    if use_row:
+        row = row_container(anchor)
+        if row is not None:
+            anchor_text = clean_text(anchor.get_text(" "))
+            row_text = clean_text(row.get_text(" ")).replace(anchor_text, "")
+            return shorten_text(row_text, 140)
 
+    parent = anchor.parent
     if parent is not None:
         for element in parent.find_all(["p", "span"], limit=3):
             text = clean_text(element.get_text(" "))
@@ -641,6 +765,8 @@ def parse_html_entries(response, source, issue_date, limit, session):
     candidates = []
     seen_links = set()
     position = 0
+    link_pattern = source.get("link_pattern")
+    use_row = bool(source.get("row_listing"))
 
     for anchor in soup.find_all("a", href=True):
         title = clean_text(anchor.get_text(" "))
@@ -654,11 +780,19 @@ def parse_html_entries(response, source, issue_date, limit, session):
         if normalized in seen_links:
             continue
 
-        if not is_candidate_link(link, source["url"]):
+        if not is_candidate_link(link, source["url"], source.get("allow_pdf", False)):
             continue
 
         score = score_candidate_link(link, title, source)
-        if score < 3:
+        if link_pattern:
+            # An explicit article-URL pattern is a stronger signal than keyword scoring.
+            if not re.search(link_pattern, link):
+                continue
+        elif score < 3:
+            continue
+
+        summary = extract_link_summary(anchor, use_row)
+        if not matches_keywords(source, title, summary):
             continue
 
         seen_links.add(normalized)
@@ -666,9 +800,9 @@ def parse_html_entries(response, source, issue_date, limit, session):
             {
                 "title": title,
                 "link": link,
-                "summary": extract_link_summary(anchor),
+                "summary": summary,
                 "score": score,
-                "date": extract_article_date(anchor, link),
+                "date": extract_article_date(anchor, link, use_row),
                 "position": position,
             }
         )
@@ -676,17 +810,28 @@ def parse_html_entries(response, source, issue_date, limit, session):
 
     # Sort by date newest-first, then score, then page position (earlier = newer on most
     # press-release listing pages). This prevents a high-scoring older article from
-    # displacing a more recent one with fewer keyword matches.
-    candidates.sort(
-        key=lambda c: (sort_date_value(c["date"]), c["score"], -c["position"]),
-        reverse=True,
-    )
+    # displacing a more recent one with fewer keyword matches. Pattern-matched agency
+    # listings are already newest-first, so page order beats keyword score there.
+    if link_pattern:
+        sort_key = lambda c: (sort_date_value(c["date"]), -c["position"])
+    else:
+        sort_key = lambda c: (sort_date_value(c["date"]), c["score"], -c["position"])
+    candidates.sort(key=sort_key, reverse=True)
 
     items = []
-    for candidate in candidates[:limit]:
+    date_lookups = 0
+    for candidate in candidates:
+        if len(items) >= limit:
+            break
         date = candidate["date"]
         if date == UNKNOWN_DATE:
+            # Each lookup is an extra page fetch; stop after a few per source.
+            if date_lookups >= limit * 2:
+                continue
+            date_lookups += 1
             date = fetch_article_date(session, candidate["link"])
+        if not is_within_window(date):
+            continue
         items.append(
             build_item(
                 source=source,
@@ -709,8 +854,19 @@ def build_item(source, title, link, summary, date, priority=0):
     Normalize one scraped article into the format the template expects.
     """
     hostname = urlparse(link).netloc.lower()
+    # tier: 2 = official agency, 1 = general news, 0 = paywalled or commentary.
+    # Sections rank by tier first, then newest, so a primary-source item is never
+    # crowded out by secondary coverage of the same development.
+    tier = 1
     if any(domain in hostname for domain in OFFICIAL_DOMAINS):
         priority += 15
+        tier = 2
+    elif any(domain in hostname for domain in PAYWALL_DOMAINS):
+        priority -= 10
+        tier = 0
+    elif any(domain in hostname for domain in COMMENTARY_DOMAINS):
+        priority -= 12
+        tier = 0
     return {
         "title": shorten_text(title, 120),
         "source": source.get("name", "Unknown Source"),
@@ -721,8 +877,72 @@ def build_item(source, title, link, summary, date, priority=0):
         "topic_category": source.get("category", "Uncategorized"),
         "source_type": source.get("type", "web").replace("-", " ").title(),
         "priority": priority,
+        "tier": tier,
     }
 
+
+
+def fetch_federal_register_items(source, limit, session):
+    """
+    Pull recent documents (rules, proposed rules, notices) from the Federal
+    Register API for the agencies listed on the source. Links are the
+    federalregister.gov document pages, which open directly (no redirects).
+    Source fields: agencies (FR agency slugs), doc_types (RULE, PRORULE,
+    NOTICE, PRESDOCU), term (FR full-text search), keywords / keyword_set.
+    """
+    since = (datetime.now() - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%d")
+    params = [
+        ("order", "newest"),
+        ("per_page", "50"),
+        ("conditions[publication_date][gte]", since),
+    ]
+    for field in ("title", "html_url", "publication_date", "type", "abstract"):
+        params.append(("fields[]", field))
+    for agency in source.get("agencies", []):
+        params.append(("conditions[agencies][]", agency))
+    for doc_type in source.get("doc_types", []):
+        params.append(("conditions[type][]", doc_type))
+    if source.get("term"):
+        params.append(("conditions[term]", source["term"]))
+
+    try:
+        response = session.get(
+            FEDERAL_REGISTER_API, params=params, timeout=REQUEST_TIMEOUT, headers=HEADERS
+        )
+        response.raise_for_status()
+        results = response.json().get("results", [])
+    except (requests.RequestException, ValueError) as exc:
+        print(f"  Warning: Federal Register query failed for {source.get('name')} ({exc})")
+        return []
+
+    items = []
+    seen_titles = set()
+    for doc in results:
+        if len(items) >= limit:
+            break
+        title = clean_text(doc.get("title"))
+        link = doc.get("html_url")
+        abstract = clean_text(doc.get("abstract"))
+        if not title or not is_safe_link(link):
+            continue
+        # OFAC/FinCEN often publish several same-titled notices in a week.
+        if title.lower() in seen_titles:
+            continue
+        if not matches_keywords(source, title, abstract):
+            continue
+        seen_titles.add(title.lower())
+        doc_type = doc.get("type", "Document")
+        items.append(
+            build_item(
+                source=source,
+                title=f"{doc_type}: {title}",
+                link=link,
+                summary=abstract or f"Federal Register {doc_type.lower()}.",
+                date=doc.get("publication_date") or UNKNOWN_DATE,
+                priority=20,
+            )
+        )
+    return items
 
 
 def fetch_source_items(source, issue_date, session):
@@ -738,6 +958,12 @@ def fetch_source_items(source, issue_date, session):
         feed_url = build_news_query_url(source)
         return parse_feed_entries(feed_url, source, issue_date, max_items, session)
 
+    if source_type == "federal_register":
+        return fetch_federal_register_items(source, max_items, session)
+
+    if source_type == "reference":
+        return []
+
     source_url = source.get("url")
     if not source_url:
         return []
@@ -747,7 +973,9 @@ def fetch_source_items(source, issue_date, session):
         return []
 
     if source_type == "rss":
-        return parse_feed_entries(source_url, source, issue_date, max_items, session)
+        return parse_feed_entries(
+            source_url, source, issue_date, max_items, session, content=response.content
+        )
 
     return parse_html_entries(response, source, issue_date, max_items, session)
 
@@ -755,8 +983,11 @@ def fetch_source_items(source, issue_date, session):
 def build_items_from_sources(sources, issue_date):
     """
     Pull recent items from each source.
-    Returns (items, resources) where resources are official web sources
-    that yielded no article links and should be shown as reference links.
+    Returns (items, resources). Resources are shown as plain reference links:
+    "reference" sources (sites that block automated collection, e.g. NYDFS),
+    plus official sources that had nothing new inside the freshness window.
+    A source's "reference_url" (a human-readable page) is preferred over its
+    feed/API url for the link.
     """
     items = []
     resources = []
@@ -764,38 +995,75 @@ def build_items_from_sources(sources, issue_date):
 
     for source in sources:
         print(f"  Fetching recent items from {source.get('name', 'Unknown Source')}...")
-        source_items = fetch_source_items(source, issue_date, session)
+        source_items = [
+            item for item in fetch_source_items(source, issue_date, session)
+            if is_within_window(item["date"])
+        ]
         if source_items:
             items.extend(source_items)
-        elif source.get("type") == "web" and source.get("url"):
+            continue
+
+        reference_url = source.get("reference_url") or (
+            source.get("url") if source.get("type") in ("web", "reference") else None
+        )
+        if reference_url:
             resources.append({
                 "name": source["name"],
-                "url": source["url"],
+                "url": reference_url,
                 "section": source.get("output_section", ""),
             })
 
     return limit_items_for_widget(items), resources
 
 
+_FR_TYPE_PREFIX = re.compile(r"^(?:rule|proposed rule|notice|presidential document)\s*:\s*", re.I)
+_STOPWORDS = {"the", "a", "an", "of", "to", "for", "and", "in", "on", "with", "by", "its", "s"}
+
+
+def title_words(title):
+    """Word set used to spot the same development reported by two agencies."""
+    words = re.findall(r"[a-z0-9]+", _FR_TYPE_PREFIX.sub("", title.lower()))
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words} - _STOPWORDS
+
+
+def is_near_duplicate(words, seen_word_sets, threshold=0.8):
+    """True when this title shares at least `threshold` of its words with one already kept."""
+    for seen in seen_word_sets:
+        overlap = len(words & seen) / max(1, min(len(words), len(seen)))
+        if overlap >= threshold and min(len(words), len(seen)) >= 4:
+            return True
+    return False
+
+
 def limit_items_for_widget(items):
     """
-    Apply the 18-month freshness filter, then cap by region and total.
+    Apply the freshness filter, then cap by region and total.
     Items with unknown dates are kept but sort below confirmed-recent ones.
     """
     items = [item for item in items if is_within_window(item["date"])]
 
-    # Deduplicate by URL and cap per domain so no single publisher dominates.
-    # Items are sorted best-first so the highest-priority copy of each URL wins.
+    # Deduplicate by URL and by title (joint agency releases appear on the OCC,
+    # Fed, FDIC and NCUA sites with the same headline), and cap per domain so no
+    # single publisher dominates. Items are sorted best-first so the
+    # highest-priority copy wins.
     seen_urls: set[str] = set()
+    seen_titles: list[set[str]] = []
     domain_counts: dict[str, int] = {}
     unique_items = []
     for item in sorted(items, key=lambda i: (i["priority"], sort_date_value(i["date"])), reverse=True):
         url = item["link"].rstrip("/")
+        title_key = title_words(item["title"])
         domain = urlparse(url).netloc
-        if url not in seen_urls and domain_counts.get(domain, 0) < MAX_ITEMS_PER_DOMAIN:
-            seen_urls.add(url)
-            domain_counts[domain] = domain_counts.get(domain, 0) + 1
-            unique_items.append(item)
+        is_official = any(d in domain.lower() for d in OFFICIAL_DOMAINS)
+        domain_cap = MAX_ITEMS_PER_OFFICIAL_DOMAIN if is_official else MAX_ITEMS_PER_DOMAIN
+        if url in seen_urls or is_near_duplicate(title_key, seen_titles):
+            continue
+        if domain_counts.get(domain, 0) >= domain_cap:
+            continue
+        seen_urls.add(url)
+        seen_titles.append(title_key)
+        domain_counts[domain] = domain_counts.get(domain, 0) + 1
+        unique_items.append(item)
     items = unique_items
 
     limited_items = []
@@ -803,14 +1071,14 @@ def limit_items_for_widget(items):
     for region in REGION_ORDER:
         region_items = [item for item in items if item["category"] == region]
         region_items.sort(
-            key=lambda item: (item["priority"], sort_date_value(item["date"])),
+            key=lambda item: (item["tier"], sort_date_value(item["date"]), item["priority"]),
             reverse=True,
         )
         limited_items.extend(region_items[: MAX_ITEMS_PER_REGION.get(region, MAX_TOTAL_ITEMS)])
 
     if len(limited_items) > MAX_TOTAL_ITEMS:
         limited_items.sort(
-            key=lambda item: (item["priority"], sort_date_value(item["date"])),
+            key=lambda item: (item["tier"], sort_date_value(item["date"]), item["priority"]),
             reverse=True,
         )
         limited_items = limited_items[:MAX_TOTAL_ITEMS]
@@ -937,7 +1205,11 @@ def compact_html_output(html):
 def main():
     """
     Run the full pipeline from JSON -> items -> grouped items -> HTML output.
+    Optional: python collector.py --output some/other.html  (for test runs)
     """
+    global OUTPUT_FILE
+    if "--output" in sys.argv:
+        OUTPUT_FILE = Path(sys.argv[sys.argv.index("--output") + 1]).resolve()
     try:
         print("Step 1/4: Loading sources...")
         sources = load_sources()

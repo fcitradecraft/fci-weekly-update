@@ -73,11 +73,30 @@ broke inside the GoDaddy embedded widget. `check_links.py` checks
 - "Official Sources": links to agency sites that had nothing new in the window,
   and sites that block automated collection (NYDFS, FINRA, SEC litigation)
 
-Ranking within each section: official agency items first, then general news,
-then paywalled/commentary (JDSupra, Compliance Week, …); newest first within each.
+Ranking within each section: newest week first. Official agency items count
+as two weeks newer, so a recent regulator release still beats this week's
+general news. Within a week: official items, then general news, then
+paywalled, commentary and aggregator copies (JDSupra, Compliance Week, MSN, Yahoo).
 Items older than 45 days are dropped. Each publisher is limited to 3 items
-(8 for official agency sites), and near-identical headlines (joint agency
-releases) appear only once.
+(8 for official agency sites), and each source to 3 items per section.
+
+Duplicates appear only once: same link, near-identical headlines (joint agency
+releases), and the same event covered by several outlets. Two items count as
+the same event when both headlines name the same person, company or case
+(Entain, MEXC), or their headlines and summaries share two such names (Dana Williamson).
+
+Section: an item goes to its source's section, except that a US regulator's
+own release always goes to US - Regulatory and a DOJ/IRS release to US - News.
+A news story in a US section moves to International when the outlet has a
+foreign country domain (.com.au, .ng), or when it names a foreign place and no US one.
+
+## Searches (Bing News)
+
+Bing News returns nothing for long searches. Keep each `query` to 2-4 words
+(`wire fraud sentenced`). To get news from an agency site that blocks the
+script (FDIC, INTERPOL, NYDFS), search `site:fdic.gov`; the results link straight
+to the agency page. Searches with no keyword filter of their own are filtered
+with the `financial_crime` keyword list.
 
 ## Source options (`sources.json`)
 
@@ -85,7 +104,8 @@ releases) appear only once.
 |---|---|
 | `type` | `web` (scrape a listing page), `rss`, `news_query` (Bing News), `federal_register` (Federal Register API), `reference` (shown only as a link chip, for sites that block scripts) |
 | `max_items` | most items this source can contribute (default 2) |
-| `keyword_set` / `keywords` | keep only items whose title/summary contains one of these words; `keyword_sets` at the top of the file holds shared lists (e.g. `bsa_aml`) |
+| `keyword_set` / `keywords` | keep only items whose title/summary contains one of these words; `keyword_sets` at the top of the file holds shared lists (`bsa_aml`, `financial_crime`) |
+| `keyword_filter` | `false` turns off the default `financial_crime` filter on a search (OCCRP, ICIJ) |
 | `exclude_title_patterns` | regexes; matching titles are dropped |
 | `link_pattern` | regex an article URL must match (agency listing pages) |
 | `row_listing` | the date/description sit in the link's table row, list item or teaser; reads US MM/DD/YYYY dates |

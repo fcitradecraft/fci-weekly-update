@@ -71,6 +71,94 @@ COMMENTARY_DOMAINS = (
     "lexology.com",
     "mondaq.com",
 )
+# News aggregators re-host other outlets' stories (and pick up lifestyle/history
+# pieces). Kept, but ranked with commentary below primary and original reporting.
+AGGREGATOR_DOMAINS = (
+    "msn.com",
+    "yahoo.com",
+)
+# A news_query source with no keyword filter of its own uses this keyword_set, so
+# broad Bing results must mention a financial-crime term. Set
+# "keyword_filter": false on a source (e.g. OCCRP) to keep everything it returns.
+DEFAULT_NEWS_KEYWORD_SET = "financial_crime"
+# Most items one source may place in a section, so a single busy feed
+# (NCA, OFAC, EBA) cannot fill a section on its own.
+MAX_ITEMS_PER_SOURCE_PER_SECTION = 3
+# The section follows the article's publisher where that is a US agency: an
+# agency's own release is "US - Regulatory" (prosecutors: "US - News") whichever
+# query found it.
+US_REGULATORY_HOSTS = (
+    "fincen.gov",
+    "treasury.gov",
+    "occ.gov",
+    "occ.treas.gov",
+    "federalreserve.gov",
+    "federalregister.gov",
+    "fdic.gov",
+    "ncua.gov",
+    "consumerfinance.gov",
+    "sec.gov",
+    "dfs.ny.gov",
+)
+US_PROSECUTOR_HOSTS = ("justice.gov", "irs.gov")
+# Generic top-level domains; any other suffix (.com.au, .co.uk, .na) is a
+# country domain, so the outlet is foreign.
+GENERIC_TLDS = {"com", "org", "net", "gov", "edu", "us", "mil", "info", "io", "news", "tv", "co"}
+# Place names, demonyms and currencies that mark a story as foreign. A US-section
+# news item that mentions one of these and none of US_MARKERS moves to International.
+FOREIGN_MARKERS = (
+    "Afghanistan", "Albania", "Albanian", "Algeria", "Angola", "Argentina", "Armenia",
+    "Australia", "Australian", "Austria", "Azerbaijan", "Bahamas", "Bangladesh", "Belgium",
+    "Brazil", "Brazilian", "Britain", "British", "Bulgaria", "Cambodia", "Cameroon", "Canada",
+    "Canadian", "Chile", "China", "Chinese", "Colombia", "Colombian", "Côte d’Ivoire", "Croatia",
+    "Cuba", "Curaçao", "Cyprus", "Czech", "Denmark", "Danish", "Dubai", "Ecuador", "Egypt",
+    "Estonia", "Ethiopia", "EU", "Europe", "European", "Europol", "FATF", "Finland", "France",
+    "French", "Germany", "German", "Ghana", "Greece", "Guatemala", "Haiti", "Hong Kong",
+    "Hungary", "India", "Indian", "Indonesia", "INTERPOL", "Interpol", "Iran", "Iraq",
+    "Ireland", "Irish", "Israel", "Italy", "Italian", "Japan", "Kazakhstan", "Kenya", "Korea",
+    "Kuwait", "Latvia", "Lebanon", "Libya", "Lithuania", "Luxembourg", "Malaysia", "Malta",
+    "Mexico", "Mexican", "Moldova", "Morocco", "Myanmar", "Namibia", "Netherlands", "Dutch",
+    "New Zealand", "Nigeria", "Nigerian", "Norway", "Pakistan", "Panama", "Peru",
+    "Philippines", "Poland", "Polish", "Portugal", "Qatar", "Romania", "Russia", "Russian",
+    "Saudi", "Serbia", "Serbian", "Singapore", "Slovakia", "Slovenia", "South Africa", "Spain",
+    "Spanish", "Sri Lanka", "Sweden", "Swedish", "Swiss", "Switzerland", "Taiwan", "Tanzania",
+    "Thailand", "Uganda", "Ukraine", "Ukrainian", "UAE", "UK", "U.K.", "United Kingdom",
+    "England", "Scotland", "London", "Uruguay", "Venezuela", "Vietnam", "Yemen", "Zambia",
+    "Zimbabwe", "Delhi", "Mumbai", "Beijing", "Shanghai", "Paris", "Berlin", "Brussels",
+    "Toronto", "Sydney", "Melbourne", "Lagos", "Nairobi", "Johannesburg", "Cape Town",
+    "Western Cape", "Karachi", "Manila", "Jakarta", "Seoul", "Tokyo", "Moscow", "Kyiv",
+    "Ontario", "Quebec", "British Columbia", "Alberta", "Croydon",
+    "Iranian", "Pakistani", "Afghan", "Emirati", "Kuwaiti", "Bahamian", "Kenyan", "Ghanaian",
+    "Venezuelan", "Peruvian", "Argentine", "Turkish", "Israeli", "Iraqi", "Syrian", "Lebanese",
+    "Vietnamese", "Japanese", "Korean", "Filipino", "Indonesian", "Malaysian", "Singaporean",
+    "Thai", "Caribbean", "Latin America", "Africa", "African", "Africans", "Asia", "Asian",
+    "Middle East", "Gulf", "Balkans",
+    "₹", "Rs", "S$", "HK$", "A$", "C$", "£", "€", "crore",
+)
+US_STATES = (
+    "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut",
+    "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa",
+    "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan",
+    "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire",
+    "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio",
+    "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota",
+    "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia",
+    "Wisconsin", "Wyoming",
+)
+US_MARKERS = US_STATES + (
+    "U.S.", "US", "USA", "United States", "American", "Americans", "Treasury", "FinCEN",
+    "OFAC", "DOJ", "FBI", "SEC", "IRS", "Justice Department", "Department of Justice",
+    "federal", "Federal", "Congress", "Senate", "Mass.", "Pa.", "Ga.",
+)
+# Names too common to tie two stories to the same event (agencies, institutions,
+# acronyms), on top of every place name above.
+EVENT_STOP_WORDS = {
+    "Treasury", "FinCEN", "OFAC", "SEC", "FDIC", "OCC", "NCUA", "CFPB", "IRS", "FBI", "DOJ",
+    "FATF", "AUSTRAC", "FINTRAC", "FCA", "NCA", "EBA", "AMLA", "OFSI", "Europol", "INTERPOL",
+    "BSA", "AML", "CFT", "SAR", "SARs", "KYC", "CEO", "LLC", "Inc", "Ltd", "PTI", "AP",
+    "Reuters", "USD", "ICAC", "ED", "CBI", "DPP", "NPRM", "Fed", "OCCRP", "ICIJ",
+    "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Oct",
+}
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -157,6 +245,9 @@ GENERIC_TITLES = {
     "speeches & testimony",
     "speeches and testimony",
     "frauds and scams",
+    "photo galleries",
+    "what is money laundering?",
+    "videos",
     # Federal Reserve statistical / data releases (off-topic for AML monitoring)
     "structure and share data for u.s. offices of foreign banks",
     "structure and share data for the u.s. offices of foreign banks",
@@ -254,6 +345,13 @@ def load_sources():
     keyword_sets = data.get("keyword_sets", {})
     for source in sources:
         set_name = source.get("keyword_set")
+        if (
+            not set_name
+            and source.get("type") == "news_query"
+            and not source.get("keywords")
+            and source.get("keyword_filter", True)
+        ):
+            set_name = DEFAULT_NEWS_KEYWORD_SET
         if set_name:
             if set_name not in keyword_sets:
                 raise ValueError(f"Unknown keyword_set '{set_name}' on source {source.get('name')}")
@@ -308,6 +406,44 @@ def get_source_region(source):
     if any(pattern in hostname for pattern in US_HOST_PATTERNS):
         return "US - News"
     return "International"
+
+
+def host_matches(hostname, domain):
+    """True when hostname is domain or one of its subdomains."""
+    return hostname == domain or hostname.endswith("." + domain)
+
+
+def mentions_any(text, terms):
+    """True when text contains any term as a whole word (case-sensitive)."""
+    return any(
+        re.search(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z])", text) for term in terms
+    )
+
+
+def route_section(source, title, summary, hostname):
+    """
+    Pick the output section for one item. The source's section is the default,
+    but where the article was published can override it:
+    - a US regulator's own release goes to "US - Regulatory", a prosecutor's
+      (DOJ, IRS-CI) to "US - News", whichever search found it;
+    - a news story in a US section moves to "International" when the outlet has
+      a foreign country domain, or the story names a foreign place and no US one.
+    """
+    section = get_source_region(source)
+    if any(host_matches(hostname, h) for h in US_REGULATORY_HOSTS):
+        return "US - Regulatory"
+    if any(host_matches(hostname, h) for h in US_PROSECUTOR_HOSTS):
+        return "US - News"
+    if section == "International" or any(d in hostname for d in OFFICIAL_DOMAINS):
+        return section
+
+    labels = hostname.split(".")
+    if len(labels) >= 2 and labels[-1] not in GENERIC_TLDS:
+        return "International"
+    text = f"{title} {summary[:200]}"
+    if mentions_any(text, FOREIGN_MARKERS) and not mentions_any(text, US_MARKERS):
+        return "International"
+    return section
 
 
 def get_issue_date():
@@ -632,7 +768,7 @@ def is_generic_title(title):
     lowered = clean_text(title).lower()
     if lowered in GENERIC_TITLES:
         return True
-    if lowered.startswith(("view ", "see all ", "read ", "skip to ", "list of ", "index of ")):
+    if lowered.startswith(("video text ", "view ", "see all ", "read ", "skip to ", "list of ", "index of ")):
         return True
     if lowered.endswith(("rss feed",)):
         return True
@@ -862,6 +998,8 @@ def build_item(source, title, link, summary, date, priority=0):
     Normalize one scraped article into the format the template expects.
     """
     hostname = urlparse(link).netloc.lower()
+    # Some listings (FCA) append the date to the headline, e.g. "... 11/12/2026".
+    title = re.sub(r"\s+\d{1,2}/\d{1,2}/20\d{2}$", "", clean_text(title))
     # tier: 2 = official agency, 1 = general news, 0 = paywalled or commentary.
     # Sections rank by tier first, then newest, so a primary-source item is never
     # crowded out by secondary coverage of the same development.
@@ -875,13 +1013,16 @@ def build_item(source, title, link, summary, date, priority=0):
     elif any(domain in hostname for domain in COMMENTARY_DOMAINS):
         priority -= 12
         tier = 0
+    elif any(host_matches(hostname, domain) for domain in AGGREGATOR_DOMAINS):
+        priority -= 8
+        tier = 0
     return {
         "title": shorten_text(title, 120),
         "source": source.get("name", "Unknown Source"),
         "date": date,
         "summary": shorten_text(summary, 140),
         "link": link,
-        "category": get_source_region(source),
+        "category": route_section(source, title, summary, hostname),
         "topic_category": source.get("category", "Uncategorized"),
         "source_type": source.get("type", "web").replace("-", " ").title(),
         "priority": priority,
@@ -1044,19 +1185,122 @@ def is_near_duplicate(words, seen_word_sets, threshold=0.8):
     return False
 
 
+_DICTIONARY_FILE = Path("/usr/share/dict/words")
+_ENGLISH_WORDS = None
+_NAME_TOKEN = re.compile(r"[A-Z][A-Za-z\-]*[A-Za-z]")
+# Officials named across many unrelated releases (not tied to one event).
+_COMMON_OFFICIALS = {"Hochul", "Bessent", "Trump", "Biden", "Gould", "Powell", "Atkins"}
+
+
+def english_words():
+    """Lower-case dictionary words (macOS word list), to tell names from ordinary words."""
+    global _ENGLISH_WORDS
+    if _ENGLISH_WORDS is None:
+        try:
+            _ENGLISH_WORDS = {
+                w for w in _DICTIONARY_FILE.read_text(encoding="utf-8").split() if w.islower()
+            }
+        except OSError:
+            _ENGLISH_WORDS = set()
+    return _ENGLISH_WORDS
+
+
+_PLACE_WORDS = {word for place in FOREIGN_MARKERS + US_MARKERS for word in place.split()}
+_MONTHS = {
+    "January", "February", "March", "April", "May", "June", "July", "August",
+    "September", "October", "November", "December",
+}
+
+
+def is_ordinary_word(word, ordinary_words):
+    """True for a dictionary word, including simple inflections (Designations, Pushed)."""
+    lowered = word.lower()
+    candidates = {lowered}
+    for suffix in ("s", "es", "ed", "d", "ing", "ly"):
+        if lowered.endswith(suffix) and len(lowered) - len(suffix) >= 3:
+            candidates.add(lowered[: -len(suffix)])
+    return any(c in ordinary_words for c in candidates)
+
+
+def name_tokens(text, ordinary_words):
+    """
+    Capitalised words in text that look like names of people, firms or cases
+    (Williamson, Entain, MEXC, Guotai): not ordinary words, places, agencies.
+    """
+    text = text.replace("’", "'")
+    if text.endswith("…"):
+        # The summary was cut mid-word; drop the fragment.
+        text = text.rsplit(" ", 1)[0]
+    tokens = set()
+    for raw in _NAME_TOKEN.findall(text):
+        token = raw.strip("-")
+        if len(token) < 3 or token in EVENT_STOP_WORDS or token in _COMMON_OFFICIALS:
+            continue
+        if token in _PLACE_WORDS or token in _MONTHS:
+            continue
+        if not token.isupper() and is_ordinary_word(token, ordinary_words):
+            continue
+        tokens.add(token.lower())
+    return tokens
+
+
+def find_same_event(item, kept, ordinary_words):
+    """
+    True when a kept item reports the same event as this one, judged by shared
+    names: one name in both headlines (Entain, MEXC, Guotai), or two names
+    anywhere in headline + summary (Dana Williamson).
+    """
+    title_names = name_tokens(item["title"], ordinary_words)
+    all_names = title_names | name_tokens(item["summary"], ordinary_words)
+    for other_title_names, other_all_names in kept:
+        if title_names & other_title_names or len(all_names & other_all_names) >= 2:
+            return True
+    kept.append((title_names, all_names))
+    return False
+
+
+# An official agency item ranks as if it were this many weeks newer, so a
+# two-week-old regulator release still beats this week's general news.
+OFFICIAL_RANK_BONUS_WEEKS = 2
+
+
+def section_rank(item):
+    """
+    Order within a section: newest week first, with official agency items
+    counted OFFICIAL_RANK_BONUS_WEEKS newer; within a week, official before news,
+    news before aggregator/commentary copies; then newest date. Undated items go last.
+    """
+    date = sort_date_value(item["date"])
+    if date == datetime.min:
+        weeks_old = 999
+    else:
+        weeks_old = (datetime.now() - date).days // 7
+        if item["tier"] == 2:
+            weeks_old = max(0, weeks_old - OFFICIAL_RANK_BONUS_WEEKS)
+    return (weeks_old, -item["tier"], -date.toordinal(), -item["priority"])
+
+
 def limit_items_for_widget(items):
     """
-    Apply the freshness filter, then cap by region and total.
+    Apply the freshness filter, drop duplicates, then pick each section's items.
     Items with unknown dates are kept but sort below confirmed-recent ones.
     """
     items = [item for item in items if is_within_window(item["date"])]
 
-    # Deduplicate by URL and by title (joint agency releases appear on the OCC,
-    # Fed, FDIC and NCUA sites with the same headline), and cap per domain so no
+    # Lower-case words seen anywhere in the collected text also count as ordinary
+    # words (for words missing from the dictionary).
+    ordinary_words = english_words() | {
+        w for item in items for w in re.findall(r"\b[a-z]{3,}\b", f"{item['title']} {item['summary']}")
+    }
+
+    # Deduplicate by URL, by headline wording (joint agency releases appear on the
+    # OCC, Fed, FDIC and NCUA sites with the same headline) and by event (several
+    # outlets covering one case with different headlines). Cap per domain so no
     # single publisher dominates. Items are sorted best-first so the
     # highest-priority copy wins.
     seen_urls: set[str] = set()
     seen_titles: list[set[str]] = []
+    seen_events: list[tuple[set[str], set[str]]] = []
     domain_counts: dict[str, int] = {}
     unique_items = []
     for item in sorted(items, key=lambda i: (i["priority"], sort_date_value(i["date"])), reverse=True):
@@ -1069,6 +1313,8 @@ def limit_items_for_widget(items):
             continue
         if domain_counts.get(domain, 0) >= domain_cap:
             continue
+        if find_same_event(item, seen_events, ordinary_words):
+            continue
         seen_urls.add(url)
         seen_titles.append(title_key)
         domain_counts[domain] = domain_counts.get(domain, 0) + 1
@@ -1076,21 +1322,20 @@ def limit_items_for_widget(items):
     items = unique_items
 
     limited_items = []
-
     for region in REGION_ORDER:
-        region_items = [item for item in items if item["category"] == region]
-        region_items.sort(
-            key=lambda item: (item["tier"], sort_date_value(item["date"]), item["priority"]),
-            reverse=True,
+        region_items = sorted(
+            (item for item in items if item["category"] == region), key=section_rank
         )
-        limited_items.extend(region_items[: MAX_ITEMS_PER_REGION.get(region, MAX_TOTAL_ITEMS)])
-
-    if len(limited_items) > MAX_TOTAL_ITEMS:
-        limited_items.sort(
-            key=lambda item: (item["tier"], sort_date_value(item["date"]), item["priority"]),
-            reverse=True,
-        )
-        limited_items = limited_items[:MAX_TOTAL_ITEMS]
+        chosen = []
+        per_source: dict[str, int] = {}
+        for item in region_items:
+            if len(chosen) >= MAX_ITEMS_PER_REGION.get(region, MAX_TOTAL_ITEMS):
+                break
+            if per_source.get(item["source"], 0) >= MAX_ITEMS_PER_SOURCE_PER_SECTION:
+                continue
+            per_source[item["source"]] = per_source.get(item["source"], 0) + 1
+            chosen.append(item)
+        limited_items.extend(chosen)
 
     return sorted(
         limited_items,

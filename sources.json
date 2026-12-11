@@ -50,6 +50,62 @@
       "designates",
       "designation",
       "designations"
+    ],
+    "financial_crime": [
+      "money laundering",
+      "laundering",
+      "laundered",
+      "fraud",
+      "Ponzi",
+      "embezzlement",
+      "embezzled",
+      "bribery",
+      "bribe",
+      "bribes",
+      "corruption",
+      "FCPA",
+      "kickback",
+      "kickbacks",
+      "racketeering",
+      "sanctions",
+      "OFAC",
+      "Bank Secrecy",
+      "BSA",
+      "tax evasion",
+      "forfeiture",
+      "cryptocurrency",
+      "crypto",
+      "scam",
+      "scams",
+      "illicit finance",
+      "terrorist financing",
+      "financial crime",
+      "financial crimes",
+      "cybercrime",
+      "asset recovery",
+      "AML",
+      "anti-money laundering",
+      "FinCEN",
+      "FATF",
+      "AUSTRAC",
+      "FINTRAC",
+      "KYC",
+      "beneficial ownership",
+      "sanctioned",
+      "sanctions evasion",
+      "proliferation financing",
+      "Bank Secrecy Act",
+      "sanction",
+      "launder",
+      "launders",
+      "fraudulent",
+      "fraudster",
+      "fraudsters",
+      "defrauded",
+      "defrauding",
+      "corrupt",
+      "cartel",
+      "cartels"
     ]
   },
   "sources": [
@@ -92,7 +148,10 @@
       "keyword_set": "bsa_aml",
       "disable_feed_discovery": true,
       "max_items": 4,
-      "output_section": "US - Regulatory"
+      "output_section": "US - Regulatory",
+      "exclude_title_patterns": [
+        "Financial Stability Oversight Council"
+      ]
     },
     {
       "name": "OFAC Recent Actions",
@@ -112,7 +171,10 @@
       "keyword_set": "bsa_aml",
       "reference_url": "https://www.occ.treas.gov/topics/laws-and-regulations/enforcement-actions/index-enforcement-actions.html",
       "max_items": 4,
-      "output_section": "US - Regulatory"
+      "output_section": "US - Regulatory",
+      "exclude_title_patterns": [
+        "Financial Stability Oversight Council"
+      ]
     },
     {
       "name": "Federal Reserve Enforcement Actions",
@@ -135,14 +197,12 @@
     {
       "name": "FDIC Press Releases",
       "category": "Regulatory Updates",
-      "type": "web",
-      "url": "https://www.fdic.gov/news/press-releases",
-      "link_pattern": "/news/press-releases/20\\d{2}/",
-      "keyword_set": "bsa_aml",
-      "disable_feed_discovery": true,
-      "max_items": 3,
       "output_section": "US - Regulatory",
-      "row_listing": true
+      "max_items": 3,
+      "type": "news_query",
+      "query": "site:fdic.gov",
+      "keyword_set": "bsa_aml",
+      "reference_url": "https://www.fdic.gov/news/press-releases"
     },
     {
       "name": "NCUA Press Releases",
@@ -225,38 +285,57 @@
       "url": "https://www.justice.gov/criminal/press-releases",
       "type": "web",
       "output_section": "US - News",
-      "max_items": 4
+      "max_items": 4,
+      "keyword_set": "financial_crime"
     },
     {
       "name": "CoinDesk",
       "category": "Enforcement Actions",
-      "type": "news_query",
-      "query": "coindesk crypto enforcement regulation \"money laundering\"",
       "output_section": "US - News",
-      "max_items": 2
+      "max_items": 2,
+      "type": "news_query",
+      "query": "site:coindesk.com money laundering"
     },
     {
       "name": "Banking Dive",
       "category": "Regulatory Updates",
-      "type": "news_query",
-      "query": "bankingdive AML compliance enforcement regulation banking",
       "output_section": "US - Regulatory",
-      "max_items": 2
+      "max_items": 2,
+      "type": "news_query",
+      "query": "site:bankingdive.com",
+      "keyword_set": "bsa_aml"
     },
     {
       "name": "IRS Criminal Investigation Press Releases",
       "category": "Enforcement Actions",
-      "type": "news_query",
-      "query": "IRS CI tax fraud guilty sentenced convicted",
       "output_section": "US - News",
-      "max_items": 3
+      "max_items": 3,
+      "type": "news_query",
+      "query": "site:irs.gov criminal investigation",
+      "reference_url": "https://www.irs.gov/compliance/criminal-investigation/press-releases"
     },
     {
       "name": "UK FCA News",
       "category": "Regulatory Updates",
       "url": "https://www.fca.org.uk/news",
       "type": "web",
-      "output_section": "International"
+      "output_section": "International",
+      "keyword_set": "financial_crime",
+      "keywords": [
+        "freezes",
+        "fined",
+        "fines",
+        "banned",
+        "prohibition",
+        "unauthorised",
+        "enforcement",
+        "charged",
+        "convicted",
+        "sentenced",
+        "insider dealing",
+        "market abuse",
+        "financial promotions"
+      ]
     },
     {
       "name": "OFSI Sanctions Enforcement",
@@ -275,10 +354,10 @@
     {
       "name": "FATF Publications",
       "category": "Typologies and Case Studies",
-      "type": "news_query",
-      "query": "FATF typology guidance report",
       "output_section": "International",
-      "max_items": 3
+      "max_items": 3,
+      "type": "news_query",
+      "query": "FATF money laundering"
     },
     {
       "name": "EBA AML/CFT",
@@ -304,16 +383,20 @@
     {
       "name": "Europol Financial Crime",
       "category": "Enforcement Actions",
-      "url": "https://www.europol.europa.eu/crime-areas/economic-crime/money-laundering",
-      "type": "web",
-      "output_section": "International"
+      "output_section": "International",
+      "type": "news_query",
+      "query": "Europol money laundering",
+      "reference_url": "https://www.europol.europa.eu/crime-areas/economic-crime/money-laundering",
+      "max_items": 2
     },
     {
       "name": "INTERPOL Financial Crime",
       "category": "Enforcement Actions",
-      "url": "https://www.interpol.int/Crimes/Financial-crime",
-      "type": "web",
-      "output_section": "International"
+      "output_section": "International",
+      "type": "news_query",
+      "query": "site:interpol.int",
+      "keyword_set": "financial_crime",
+      "reference_url": "https://www.interpol.int/Crimes/Financial-crime"
     },
     {
       "name": "AUSTRAC Enforcement News",
@@ -327,7 +410,7 @@
       "name": "AML Enforcement News",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "\"money laundering\" AML enforcement indictment conviction settlement",
+      "query": "money laundering sentenced",
       "output_section": "US - News",
       "max_items": 4
     },
@@ -335,7 +418,7 @@
       "name": "Sanctions and OFAC Enforcement",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "sanctions OFAC violation penalty enforcement action",
+      "query": "OFAC sanctions",
       "output_section": "US - Regulatory",
       "max_items": 3
     },
@@ -343,7 +426,7 @@
       "name": "Tax Evasion Prosecutions",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "\"tax evasion\" sentenced convicted charged",
+      "query": "tax evasion sentenced",
       "output_section": "US - News",
       "max_items": 3
     },
@@ -351,7 +434,7 @@
       "name": "Financial Fraud Prosecutions",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "\"bank fraud\" sentenced convicted charged",
+      "query": "bank fraud sentenced",
       "output_section": "US - News",
       "max_items": 3
     },
@@ -359,7 +442,7 @@
       "name": "Bribery and Corruption Enforcement",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "FCPA bribery corruption enforcement DOJ SEC",
+      "query": "FCPA bribery",
       "output_section": "US - News",
       "max_items": 3
     },
@@ -367,7 +450,7 @@
       "name": "RICO and Racketeering",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "racketeering money laundering sentenced convicted",
+      "query": "racketeering money laundering",
       "output_section": "US - News",
       "max_items": 3
     },
@@ -391,7 +474,7 @@
       "name": "International Corruption and Bribery",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "corruption bribery enforcement prosecution international conviction",
+      "query": "anti-corruption arrested",
       "output_section": "International",
       "max_items": 3
     },
@@ -399,7 +482,7 @@
       "name": "International Sanctions Enforcement",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "sanctions enforcement penalty EU UK",
+      "query": "sanctions breach fine",
       "output_section": "International",
       "max_items": 3
     },
@@ -407,7 +490,7 @@
       "name": "Kleptocracy and Asset Recovery",
       "category": "Typologies and Case Studies",
       "type": "news_query",
-      "query": "kleptocracy \"asset recovery\" \"money laundering\"",
+      "query": "asset recovery money laundering",
       "output_section": "International",
       "max_items": 3
     },
@@ -423,7 +506,7 @@
       "name": "Financial Crime Typologies and Guidance",
       "category": "Typologies and Case Studies",
       "type": "news_query",
-      "query": "\"financial crime\" typology FATF guidance",
+      "query": "money laundering red flags",
       "output_section": "International",
       "max_items": 3
     },
@@ -431,7 +514,7 @@
       "name": "Public Corruption and Bribery of Officials",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "public official corruption bribery indicted convicted",
+      "query": "public corruption bribery",
       "output_section": "US - News",
       "max_items": 3
     },
@@ -439,7 +522,7 @@
       "name": "Wire and Mail Fraud Enforcement",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "wire fraud indicted sentenced",
+      "query": "wire fraud sentenced",
       "output_section": "US - News",
       "max_items": 3
     },
@@ -447,7 +530,7 @@
       "name": "Embezzlement and Financial Crimes",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "embezzlement indicted sentenced convicted funds",
+      "query": "embezzlement sentenced",
       "output_section": "US - News",
       "max_items": 2
     },
@@ -455,7 +538,7 @@
       "name": "Cybercrime, Ransomware, and Crypto Laundering",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "ransomware cryptocurrency \"money laundering\" indicted seized",
+      "query": "crypto money laundering",
       "output_section": "US - News",
       "max_items": 3
     },
@@ -481,13 +564,25 @@
       "type": "news_query",
       "query": "bank cyberattack data breach",
       "output_section": "US - News",
-      "max_items": 2
+      "max_items": 2,
+      "keywords": [
+        "cyberattack",
+        "cyber attack",
+        "cyber incident",
+        "data breach",
+        "breach",
+        "ransomware",
+        "hack",
+        "hacked",
+        "hackers",
+        "DDoS"
+      ]
     },
     {
       "name": "Human Trafficking Financial Enforcement",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "\"human trafficking\" forfeiture indicted financial",
+      "query": "human trafficking money laundering",
       "output_section": "US - News",
       "max_items": 2
     },
@@ -503,7 +598,7 @@
       "name": "Asia-Pacific Financial Crime Enforcement",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "\"money laundering\" enforcement Singapore Hong Kong Japan China",
+      "query": "Hong Kong money laundering",
       "output_section": "International",
       "max_items": 3
     },
@@ -527,7 +622,7 @@
       "name": "Middle East Financial Crime Enforcement",
       "category": "Enforcement Actions",
       "type": "news_query",
-      "query": "\"money laundering\" UAE Qatar enforcement",
+      "query": "UAE money laundering",
       "output_section": "International",
       "max_items": 2
     },
@@ -543,16 +638,75 @@
       "name": "Global Organized Crime and Corruption Reporting",
       "category": "Typologies and Case Studies",
       "type": "news_query",
-      "query": "organized crime corruption investigation network exposed",
+      "query": "organized crime money laundering",
       "output_section": "International",
       "max_items": 3
     },
     {
       "name": "NYDFS Press Releases",
       "category": "Regulatory Updates",
-      "type": "reference",
-      "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases",
-      "output_section": "US - Regulatory"
+      "output_section": "US - Regulatory",
+      "type": "news_query",
+      "query": "site:dfs.ny.gov",
+      "keywords": [
+        "penalty",
+        "penalties",
+        "consent order",
+        "anti-money laundering",
+        "AML",
+        "BSA",
+        "sanctions",
+        "fraud",
+        "virtual currency",
+        "settlement"
+      ],
+      "reference_url": "https://www.dfs.ny.gov/reports_and_publications/press_releases",
+      "max_items": 2
+    },
+    {
+      "name": "DOJ Press Releases (all components)",
+      "category": "Enforcement Actions",
+      "type": "rss",
+      "url": "https://www.justice.gov/news/rss?type=press_release&m=1",
+      "keyword_set": "financial_crime",
+      "reference_url": "https://www.justice.gov/news/press-releases",
+      "output_section": "US - News",
+      "max_items": 4
+    },
+    {
+      "name": "Singapore Financial Crime Enforcement",
+      "category": "Enforcement Actions",
+      "type": "news_query",
+      "query": "Singapore money laundering",
+      "output_section": "International",
+      "max_items": 2
+    },
+    {
+      "name": "MAS Singapore",
+      "category": "Regulatory Updates",
+      "type": "news_query",
+      "query": "site:mas.gov.sg",
+      "keyword_set": "bsa_aml",
+      "output_section": "International",
+      "max_items": 2
+    },
+    {
+      "name": "OCCRP",
+      "category": "Investigations",
+      "type": "news_query",
+      "query": "site:occrp.org",
+      "output_section": "International",
+      "max_items": 3,
+      "keyword_filter": false
+    },
+    {
+      "name": "ICIJ",
+      "category": "Investigations",
+      "type": "news_query",
+      "query": "site:icij.org",
+      "output_section": "International",
+      "max_items": 2,
+      "keyword_filter": false
     },
     {
       "name": "FINRA Disciplinary Actions",

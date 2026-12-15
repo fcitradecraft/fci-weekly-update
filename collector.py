@@ -79,7 +79,7 @@ AGGREGATOR_DOMAINS = (
 )
 # A news_query source with no keyword filter of its own uses this keyword_set, so
 # broad Bing results must mention a financial-crime term. Set
-# "keyword_filter": false on a source (e.g. OCCRP) to keep everything it returns.
+# "keyword_filter": false on a source (e.g. ICIJ) to keep everything it returns.
 DEFAULT_NEWS_KEYWORD_SET = "financial_crime"
 # Most items one source may place in a section, so a single busy feed
 # (NCA, OFAC, EBA) cannot fill a section on its own.
@@ -150,6 +150,15 @@ US_MARKERS = US_STATES + (
     "OFAC", "DOJ", "FBI", "SEC", "IRS", "Justice Department", "Department of Justice",
     "federal", "Federal", "Congress", "Senate", "Mass.", "Pa.", "Ga.",
 )
+# Charges that exist only in US federal law: they mark a story as a US case even
+# when the only place it names is foreign (a Minnesota fraud that paid for a Kenya resort).
+US_LEGAL_MARKERS = (
+    "wire fraud", "mail fraud", "Medicare", "Medicaid", "RICO", "U.S. Attorney",
+)
+# "a Vietnamese national", "Nigerian citizen": describes a person, not where the case is.
+_NATIONALITY_OF_PERSON = re.compile(
+    r"\b[A-Z][a-z]+(?:[- ]born\b| (?:national|citizen|immigrant)s?\b)"
+)
 # Names too common to tie two stories to the same event (agencies, institutions,
 # acronyms), on top of every place name above.
 EVENT_STOP_WORDS = {
@@ -157,6 +166,7 @@ EVENT_STOP_WORDS = {
     "FATF", "AUSTRAC", "FINTRAC", "FCA", "NCA", "EBA", "AMLA", "OFSI", "Europol", "INTERPOL",
     "BSA", "AML", "CFT", "SAR", "SARs", "KYC", "CEO", "LLC", "Inc", "Ltd", "PTI", "AP",
     "Reuters", "USD", "ICAC", "ED", "CBI", "DPP", "NPRM", "Fed", "OCCRP", "ICIJ",
+    "GENIUS", "Ponzi", "ATM", "ATMs", "COVID", "Christian", "Fmr", "Gov", "Washington", "WASHINGTON",
     "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Oct",
 }
 HEADERS = {
@@ -420,14 +430,22 @@ def mentions_any(text, terms):
     )
 
 
-def route_section(source, title, summary, hostname):
+def foreign_url_section(link):
+    """True when a site section in the URL is a foreign place (asiaone.com/singapore/...)."""
+    folders = urlparse(link).path.lower().strip("/").split("/")[:-1]
+    places = {place.lower().replace(" ", "-") for place in FOREIGN_MARKERS if len(place) > 2}
+    return any(folder in places for folder in folders)
+
+
+def route_section(source, title, summary, hostname, link=""):
     """
     Pick the output section for one item. The source's section is the default,
     but where the article was published can override it:
     - a US regulator's own release goes to "US - Regulatory", a prosecutor's
       (DOJ, IRS-CI) to "US - News", whichever search found it;
     - a news story in a US section moves to "International" when the outlet has
-      a foreign country domain, or the story names a foreign place and no US one.
+      a foreign country domain, or the story (or its URL folder) names a foreign
+      place and nothing marks it as a US case.
     """
     section = get_source_region(source)
     if any(host_matches(hostname, h) for h in US_REGULATORY_HOSTS):
@@ -440,8 +458,9 @@ def route_section(source, title, summary, hostname):
     labels = hostname.split(".")
     if len(labels) >= 2 and labels[-1] not in GENERIC_TLDS:
         return "International"
-    text = f"{title} {summary[:200]}"
-    if mentions_any(text, FOREIGN_MARKERS) and not mentions_any(text, US_MARKERS):
+    text = _NATIONALITY_OF_PERSON.sub(" ", f"{title} {summary[:400]}")
+    is_foreign = foreign_url_section(link) or mentions_any(text, FOREIGN_MARKERS)
+    if is_foreign and not mentions_any(text, US_MARKERS + US_LEGAL_MARKERS):
         return "International"
     return section
 
@@ -735,6 +754,22 @@ def fetch_article_date(session, article_url):
     return UNKNOWN_DATE
 
 
+def fetch_article_description(session, article_url):
+    """
+    Return the article page's own description (og:description). Used when a listing
+    page shows only headlines (DOJ): the description names the people involved,
+    which is how the same case in news coverage is recognised as a duplicate.
+    """
+    response = safe_request(session, article_url)
+    if response is None:
+        return ""
+    soup = BeautifulSoup(response.text, "lxml")
+    tag = soup.find("meta", attrs={"property": "og:description"}) or soup.find(
+        "meta", attrs={"name": "description"}
+    )
+    return clean_text(tag.get("content", "")) if tag else ""
+
+
 def is_within_window(date_string):
     """
     Return True if the item's date falls within the rolling WINDOW_DAYS freshness window,
@@ -983,6 +1018,7 @@ def parse_html_entries(response, source, issue_date, limit, session):
                 link=candidate["link"],
                 summary=(
                     candidate["summary"]
+                    or fetch_article_description(session, candidate["link"])
                     or f"Recent article discovered from the {source['name']} source page."
                 ),
                 date=date,
@@ -996,6 +1032,7 @@ def parse_html_entries(response, source, issue_date, limit, session):
 def build_item(source, title, link, summary, date, priority=0):
     """
     Normalize one scraped article into the format the template expects.
+    "full_title" / "full_summary" keep the uncut text for duplicate detection.
     """
     hostname = urlparse(link).netloc.lower()
     # Some listings (FCA) append the date to the headline, e.g. "... 11/12/2026".
@@ -1021,8 +1058,10 @@ def build_item(source, title, link, summary, date, priority=0):
         "source": source.get("name", "Unknown Source"),
         "date": date,
         "summary": shorten_text(summary, 140),
+        "full_title": title,
+        "full_summary": clean_text(summary),
         "link": link,
-        "category": route_section(source, title, summary, hostname),
+        "category": route_section(source, title, summary, hostname, link),
         "topic_category": source.get("category", "Uncategorized"),
         "source_type": source.get("type", "web").replace("-", " ").title(),
         "priority": priority,
@@ -1210,6 +1249,7 @@ _MONTHS = {
     "January", "February", "March", "April", "May", "June", "July", "August",
     "September", "October", "November", "December",
 }
+_WEEKDAYS = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"}
 
 
 def is_ordinary_word(word, ordinary_words):
@@ -1219,6 +1259,10 @@ def is_ordinary_word(word, ordinary_words):
     for suffix in ("s", "es", "ed", "d", "ing", "ly"):
         if lowered.endswith(suffix) and len(lowered) - len(suffix) >= 3:
             candidates.add(lowered[: -len(suffix)])
+            if suffix == "ing":
+                candidates.add(lowered[:-3] + "e")  # Guiding -> guide
+    if lowered.endswith("ies"):
+        candidates.add(lowered[:-3] + "y")  # Securities -> security
     return any(c in ordinary_words for c in candidates)
 
 
@@ -1236,27 +1280,135 @@ def name_tokens(text, ordinary_words):
         token = raw.strip("-")
         if len(token) < 3 or token in EVENT_STOP_WORDS or token in _COMMON_OFFICIALS:
             continue
-        if token in _PLACE_WORDS or token in _MONTHS:
+        if token in _PLACE_WORDS or token in _MONTHS or token in _WEEKDAYS:
             continue
         if not token.isupper() and is_ordinary_word(token, ordinary_words):
+            continue
+        # "Indianapolis-based", "FDIC-Supervised": a description, not a name.
+        if "-" in token and any(
+            not part or part in EVENT_STOP_WORDS or is_ordinary_word(part, ordinary_words)
+            for part in token.split("-")
+        ):
             continue
         tokens.add(token.lower())
     return tokens
 
 
-def find_same_event(item, kept, ordinary_words):
+# An official named in a release ("Judge Troy L. Nunley") appears in many unrelated cases.
+# Only judges, prosecutors and the like: a "Commissioner" or "Governor" may be the defendant.
+_OFFICIAL_TITLE_AND_NAME = re.compile(
+    r"\b(?:Judge|Justice|Attorney General|Attorney|Secretary|Agent in Charge)"
+    r"(?: (?:[A-Z]\.|[A-Z][a-z]+(?:[A-Z][a-z]+)?)){1,4}"
+)
+# Three or more capitalised words in a row in running text: "Feeding Our Future",
+# "Directorate of Professional Standards".
+_PROPER_PHRASE = re.compile(r"\b[A-Z][a-z]+(?:(?: of| for| the| and)* [A-Z][a-z]+){2,}\b")
+# Phrases containing one of these are institutions or laws, not a specific case.
+_INSTITUTION_WORDS = {
+    "Act", "Action", "Administration", "Agency", "Anti", "Assets", "Association", "Attorney",
+    "Authority", "Bank", "Banking", "Board", "Bureau", "Commission", "Commissioner", "Committee",
+    "Council", "Court", "Crime", "Crimes", "Criminal", "Department", "Designated", "District",
+    "Division", "Enforcement", "Evaluation", "Exchange", "Federal", "Financial", "Force",
+    "General", "Government", "Guard", "Guidance", "Intelligence", "International",
+    "Investigation", "Journal", "Justice", "Laundering", "Law", "Ministry", "Money", "National",
+    "Network", "News", "Office", "Police", "Program", "Report", "Republic", "Reserve", "Revenue",
+    "Rule", "Sanctions", "Security", "Service", "Services", "State", "States", "Street", "Times",
+    "Treasury", "Union", "Unit", "United",
+}
+_LARGE_AMOUNT = re.compile(r"\$\s?(\d[\d,.]*)[ -]?(million|billion|[MB])\b", re.I)
+# One agency often posts a release, a statement and the rule text for the same
+# action; posts about one of these laws within LAW_POST_DAYS count as one event.
+LAW_NAMES = ("GENIUS Act", "Corporate Transparency Act")
+LAW_POST_DAYS = 3
+MIN_MATCH_AMOUNT = 10  # $ million; smaller amounts coincide between unrelated cases
+# The looser same-event tests only apply to stories published this close together.
+SAME_EVENT_DAYS = 14
+
+
+def large_amounts(text):
+    """Dollar amounts of at least MIN_MATCH_AMOUNT in text, in millions."""
+    amounts = set()
+    for number, unit in _LARGE_AMOUNT.findall(text):
+        try:
+            value = float(number.replace(",", "").rstrip("."))
+        except ValueError:
+            continue
+        if unit[0].lower() == "b":
+            value *= 1000
+        if value >= MIN_MATCH_AMOUNT:
+            amounts.add(round(value, 2))
+    return amounts
+
+
+def event_details(item, ordinary_words):
+    """Collect the facts used to tell whether two items report the same event."""
+    title = item["full_title"]
+    summary = _OFFICIAL_TITLE_AND_NAME.sub(" ", item["full_summary"])
+    text = f"{title} {summary}"
+    title_names = name_tokens(title, ordinary_words)
+    return {
+        "date": sort_date_value(item["date"]),
+        "text": text.lower(),
+        "title_words": title_words(title),
+        "title_names": title_names,
+        "names": title_names | name_tokens(summary, ordinary_words),
+        "phrases": {
+            phrase.lower() for phrase in _PROPER_PHRASE.findall(summary)
+            if not {w for w in phrase.split() if w[0].isupper()}
+            & (_INSTITUTION_WORDS | _PLACE_WORDS | _MONTHS)
+        },
+        "amounts": large_amounts(text),
+        "official": item["tier"] == 2,
+        "host": urlparse(item["link"]).netloc.lower(),
+        "laws": {law for law in LAW_NAMES if mentions_any(title, (law,))},
+        "states": {state for state in US_STATES if mentions_any(text, (state,))},
+    }
+
+
+def is_same_event(a, b):
     """
-    True when a kept item reports the same event as this one, judged by shared
-    names: one name in both headlines (Entain, MEXC, Guotai), or two names
-    anywhere in headline + summary (Dana Williamson).
+    True when two items report the same event:
+    - one name in both headlines (Entain, MEXC), or two names anywhere; or
+    - published within SAME_EVENT_DAYS of each other, and sharing
+      one name plus three headline words, or a case name (Feeding Our Future),
+      or the same large dollar amount in the same US state.
+    Two official releases must share a name in their headlines, or be one agency's
+    posts about the same law (LAW_NAMES) days apart: agencies reuse the same
+    wording and names across separate rules and cases.
     """
-    title_names = name_tokens(item["title"], ordinary_words)
-    all_names = title_names | name_tokens(item["summary"], ordinary_words)
-    for other_title_names, other_all_names in kept:
-        if title_names & other_title_names or len(all_names & other_all_names) >= 2:
-            return True
-    kept.append((title_names, all_names))
-    return False
+    if a["title_names"] & b["title_names"]:
+        return True
+    if a["official"] and b["official"]:
+        return bool(
+            a["host"] == b["host"]
+            and a["laws"] & b["laws"]
+            and abs((a["date"] - b["date"]).days) <= LAW_POST_DAYS
+        )
+    shared_names = a["names"] & b["names"]
+    if len(shared_names) >= 2:
+        return True
+    if datetime.min in (a["date"], b["date"]) or abs((a["date"] - b["date"]).days) > SAME_EVENT_DAYS:
+        return False
+    if shared_names and len(a["title_words"] & b["title_words"]) >= 3:
+        return True
+    if any(p in b["text"] for p in a["phrases"]) or any(p in a["text"] for p in b["phrases"]):
+        return True
+    return bool(a["amounts"] & b["amounts"] and a["states"] & b["states"])
+
+
+def assign_events(items, ordinary_words):
+    """
+    Return one event number per item. Items linked through a third story share a
+    number: outlet A and outlet B may each match the DOJ release but not each other.
+    """
+    details = [event_details(item, ordinary_words) for item in items]
+    events = list(range(len(items)))
+    for i in range(len(items)):
+        for j in range(i):
+            if events[i] != events[j] and is_same_event(details[i], details[j]):
+                old, new = events[i], events[j]
+                events = [new if event == old else event for event in events]
+    return events
 
 
 # An official agency item ranks as if it were this many weeks newer, so a
@@ -1290,7 +1442,7 @@ def limit_items_for_widget(items):
     # Lower-case words seen anywhere in the collected text also count as ordinary
     # words (for words missing from the dictionary).
     ordinary_words = english_words() | {
-        w for item in items for w in re.findall(r"\b[a-z]{3,}\b", f"{item['title']} {item['summary']}")
+        w for item in items for w in re.findall(r"\b[a-z]{3,}\b", f"{item['full_title']} {item['full_summary']}")
     }
 
     # Deduplicate by URL, by headline wording (joint agency releases appear on the
@@ -1300,10 +1452,11 @@ def limit_items_for_widget(items):
     # highest-priority copy wins.
     seen_urls: set[str] = set()
     seen_titles: list[set[str]] = []
-    seen_events: list[tuple[set[str], set[str]]] = []
+    seen_events: set[int] = set()
     domain_counts: dict[str, int] = {}
     unique_items = []
-    for item in sorted(items, key=lambda i: (i["priority"], sort_date_value(i["date"])), reverse=True):
+    items.sort(key=lambda i: (i["priority"], sort_date_value(i["date"])), reverse=True)
+    for item, event in zip(items, assign_events(items, ordinary_words)):
         url = item["link"].rstrip("/")
         title_key = title_words(item["title"])
         domain = urlparse(url).netloc
@@ -1313,8 +1466,9 @@ def limit_items_for_widget(items):
             continue
         if domain_counts.get(domain, 0) >= domain_cap:
             continue
-        if find_same_event(item, seen_events, ordinary_words):
+        if event in seen_events:
             continue
+        seen_events.add(event)
         seen_urls.add(url)
         seen_titles.append(title_key)
         domain_counts[domain] = domain_counts.get(domain, 0) + 1
@@ -1420,7 +1574,7 @@ def build_category_stats(items):
     return stats
 
 
-def render_and_save_html(grouped_items, issue_date, items, resources=None):
+def render_and_save_html(grouped_items, issue_date, items, resources=None, sources_monitored=0):
     """
     Render the Jinja template and save final HTML to output/index.html.
     """
@@ -1434,7 +1588,7 @@ def render_and_save_html(grouped_items, issue_date, items, resources=None):
         issue_date=issue_date["display"],
         generated_at=issue_date["generated_at"],
         total_items=len(items),
-        total_sources=len({item["source"] for item in items}),
+        total_sources=sources_monitored,
         category_stats=build_category_stats(items),
         grouped_sections=ordered_sections,
         resources=resources or [],
@@ -1476,7 +1630,9 @@ def main():
         grouped_items = group_items_by_category(items)
 
         print("Step 4/4: Rendering HTML...")
-        render_and_save_html(grouped_items, issue_date, items, resources)
+        # "reference" sources are only link chips; nothing is collected from them.
+        monitored = sum(1 for source in sources if source.get("type") != "reference")
+        render_and_save_html(grouped_items, issue_date, items, resources, monitored)
 
         print(f"Done. Weekly update page created: {OUTPUT_FILE}")
         if FAILED_SOURCES:

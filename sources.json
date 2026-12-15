@@ -696,8 +696,7 @@
       "type": "news_query",
       "query": "site:occrp.org",
       "output_section": "International",
-      "max_items": 3,
-      "keyword_filter": false
+      "max_items": 3
     },
     {
       "name": "ICIJ",

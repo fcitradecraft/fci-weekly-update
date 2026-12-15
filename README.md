@@ -84,11 +84,23 @@ Duplicates appear only once: same link, near-identical headlines (joint agency
 releases), and the same event covered by several outlets. Two items count as
 the same event when both headlines name the same person, company or case
 (Entain, MEXC), or their headlines and summaries share two such names (Dana Williamson).
+Stories published within 14 days of each other also match when they share one name
+plus three headline words, a case name ("Feeding Our Future"), or the same dollar
+amount ($10 million or more) in the same US state. Two official releases are held
+to a stricter test, because agencies reuse the same wording for separate actions.
+If two different stories are merged because of a common word, add that word to
+`EVENT_STOP_WORDS` in `collector.py`.
 
 Section: an item goes to its source's section, except that a US regulator's
 own release always goes to US - Regulatory and a DOJ/IRS release to US - News.
 A news story in a US section moves to International when the outlet has a
-foreign country domain (.com.au, .ng), or when it names a foreign place and no US one.
+foreign country domain (.com.au, .ng), or when it (or its
+web address, as in asiaone.com/singapore/) names a foreign place and nothing marks
+it as a US case. A US-only charge such as wire fraud counts as a US mark; a person's
+nationality ("a Vietnamese national") does not count as a foreign place.
+
+"Sources monitored" at the top of the page counts every source the script collects
+from; each section shows how many sources its entries came from.
 
 ## Searches (Bing News)
 
@@ -105,7 +117,7 @@ with the `financial_crime` keyword list.
 | `type` | `web` (scrape a listing page), `rss`, `news_query` (Bing News), `federal_register` (Federal Register API), `reference` (shown only as a link chip, for sites that block scripts) |
 | `max_items` | most items this source can contribute (default 2) |
 | `keyword_set` / `keywords` | keep only items whose title/summary contains one of these words; `keyword_sets` at the top of the file holds shared lists (`bsa_aml`, `financial_crime`) |
-| `keyword_filter` | `false` turns off the default `financial_crime` filter on a search (OCCRP, ICIJ) |
+| `keyword_filter` | `false` turns off the default `financial_crime` filter on a search (ICIJ) |
 | `exclude_title_patterns` | regexes; matching titles are dropped |
 | `link_pattern` | regex an article URL must match (agency listing pages) |
 | `row_listing` | the date/description sit in the link's table row, list item or teaser; reads US MM/DD/YYYY dates |

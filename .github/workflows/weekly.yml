@@ -1,0 +1,68 @@
+name: Weekly issue
+
+on:
+  schedule:
+    - cron: "15 6 * * 1" # Monday, 6:15 am Pacific
+      timezone: America/Los_Angeles
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the issue
+  pages: write # publish the site
+  id-token: write # required by deploy-pages
+  issues: write # report a problem
+
+concurrency: weekly
+
+env:
+  TZ: America/Los_Angeles # dates the issue in Pacific time
+  GH_TOKEN: ${{ github.token }}
+
+defaults:
+  run:
+    shell: bash # stops on an error inside a pipe
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collect stories
+        run: python collector.py
+      - name: Check links
+        run: python check_links.py || true # the next step decides whether broken links matter
+      - name: Decide whether to publish
+        run: python gate.py | tee report.txt
+      - name: Save the issue
+        run: |
+          folder="issues/$(date +%F)"
+          mkdir -p "$folder" site
+          cp output/index.html output/index.json "$folder/"
+          cp output/index.html site/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$folder"
+          git diff --cached --quiet || git commit -m "Issue $(date +%F)"
+          git push
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Report a problem
+        if: failure()
+        run: |
+          {
+            echo "This week's issue was not published. The last one is still live."
+            echo
+            if [ -s report.txt ]; then cat report.txt; else echo "The run stopped with an error before the checks finished."; fi
+            echo
+            echo "Full log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > problem.md
+          gh issue create --title "Weekly issue not published, $(date +%F)" --body-file problem.md

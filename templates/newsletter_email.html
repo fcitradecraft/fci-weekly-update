@@ -1,0 +1,25 @@
+{# Email clients need tables and inline styles. Keep this separate from the website template. #}
+{%- set h2 = "font:bold 24px/1.2 Georgia,serif;margin:5px 0 12px;color:#192e40" -%}
+{%- set link = "color:#195676" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{{ subject }}</title></head>
+<body style="margin:0;padding:0">
+{% if warning %}<p style="margin:0;padding:10px 26px;background:#fff3cd;color:#7a2e00;font:bold 14px/1.4 Arial,sans-serif">DELETE THIS LINE AFTER CHECKING: {{ warning }}</p>
+{% endif %}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;border-collapse:collapse;font:16px/1.55 Arial,sans-serif;color:#192e40">
+<tr><td bgcolor="#17344a" style="padding:18px 26px;background:#17344a;color:#ffffff;border-bottom:4px solid #d6ac60"><small style="color:#f2d399">FCI TRADECRAFT &nbsp; / &nbsp; {{ issue_date|upper }}</small><h1 style="font:bold 32px Georgia,serif;margin:5px 0;color:#ffffff">Fincrime Newscast</h1></td></tr>
+<tr><td style="padding:18px 26px"><h2 style="{{ h2 }}">{{ lead.headline }}</h2>
+{% for p in lead.paragraphs %}<p style="margin:0 0 14px">{{ p }}</p>
+{% endfor %}<p style="margin:0"><a href="{{ lead.primary_url }}" style="{{ link }}">{{ lead.link_label }}</a></p></td></tr>
+<tr><td bgcolor="#f5f1e8" style="padding:18px 26px;background:#f5f1e8;border-left:4px solid #b58b47"><strong>The question I’d ask at the next team huddle</strong><br>{{ huddle_question }}</td></tr>
+{% if second %}<tr><td style="padding:18px 26px"><h2 style="{{ h2 }}">{{ second.headline }}</h2>
+{% for p in second.paragraphs %}<p style="margin:0 0 14px">{{ p }}</p>
+{% endfor %}<p style="margin:0"><a href="{{ second.primary_url }}" style="{{ link }}">{{ second.link_label }}</a></p></td></tr>
+{% endif %}{% if article %}<tr><td style="padding:18px 26px;border-top:1px solid #d5dee2"><h2 style="{{ h2 }}">From the FCIT reading room</h2>{{ article.before }}<a href="{{ article.url }}" style="{{ link }}">{{ article.title }}</a>{{ article.after }}</td></tr>
+{% endif %}<tr><td style="padding:18px 26px"><p style="margin:0 0 14px">{{ closing }}</p>
+<p style="margin:0 0 14px">Rio Miner<br><a href="https://fcitradecraft.com/" style="{{ link }}">FCI Tradecraft</a></p>
+<p style="margin:0 0 14px">To book a consultation, reply to <a href="mailto:{{ reply_to }}" style="{{ link }}">{{ reply_to }}</a>.</p>
+<small>{{ postal_address }}<br>To stop receiving Fincrime Newscast, reply “unsubscribe.”</small> <span style="font-size:1px;color:#ffffff">{{ marker }}</span></td></tr>
+</table>
+</body>
+</html>

@@ -1,6 +1,11 @@
-feedparser
-requests
-jinja2
-python-dateutil
-beautifulsoup4
-lxml
+anthropic==2.21.0
+beautifulsoup4==4.15.0
+feedparser==6.0.14
+google-auth==2.63.7
+google-auth-oauthlib==1.6.0
+Jinja2==3.1.6
+lxml==6.2.1
+pydantic==2.14.4
+pypdf==7.4.0
+python-dateutil==4.0.0
+requests==2.34.2

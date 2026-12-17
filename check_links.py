@@ -25,6 +25,7 @@ should not matter — but if a new website shows a different profile from the
 ones already working on the live page, click-test it there first.
 """
 
+import json
 import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -101,6 +102,13 @@ def main():
     print(f"Checking {len(links)} links in {page}\n")
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(check, links))
+
+    # Saved next to the page for gate.py
+    page.with_name("links.json").write_text(json.dumps({
+        "checked": len(results),
+        "broken": [f"{url} ({'; '.join(notes)})" for url, status, notes, *_ in results if status == "FAIL"],
+        "refused": [url for url, status, *_ in results if status == "BOT"],
+    }, indent=2), encoding="utf-8")
 
     profiles = defaultdict(set)
     counts = defaultdict(int)

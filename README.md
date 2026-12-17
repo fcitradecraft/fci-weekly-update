@@ -1,24 +1,46 @@
 # FCI Weekly Update ("newshound")
 
-This project builds the weekly AML / financial crime briefing page that is
-embedded on the FCI Tradecraft website (GoDaddy embedded HTML widget).
+This project publishes the weekly AML / financial crime briefing at
+https://fcitradecraft.com/fincrime-news and drafts the monthly Fincrime Newscast newsletter.
+Both run on GitHub Actions. First-time setup, including the code in the GoDaddy
+widget that loads the latest issue, is in [SETUP.md](SETUP.md).
 
-## What this project does
+## What runs, and when
 
-1. Reads source definitions from `sources.json`
-2. Collects recent items from agency pages, RSS feeds, the Federal Register API and Bing News
-3. Ranks, de-duplicates and groups items into three sections: US - News, US - Regulatory, International
-4. Renders the page using `templates/weekly_update.html`
-5. Writes the final page to `output/index.html`
+**Weekly issue** (Monday, about 6:15 am Pacific, or the **Run workflow** button):
 
-## Project structure
+1. `collector.py` gathers stories and builds the page
+2. `check_links.py` tests every link
+3. `gate.py` compares the result with the limits in `gate_config.json`
+4. Pass: the issue is saved in `issues/<date>/` and published. Fail: the last issue stays
+   live and a GitHub Issue says why
 
-- `collector.py`: main script
-- `sources.json`: list of sources and shared keyword lists
-- `templates/weekly_update.html`: HTML template
-- `check_links.py`: checks every link in the finished page
-- `output/index.html`: generated page (not tracked in git)
-- `requirements.txt`: Python dependencies
+**Monthly newsletter draft** (the 1st, about 6:15 am Pacific, or the button):
+`newsletter.py` reads last month's issues. Claude picks two stories, opens the original
+sources and writes the newsletter. Each quote and figure is looked up again in its source,
+with one round of corrections. The result is an **unsent Gmail draft** with To, Cc and Bcc
+blank. If something is still unconfirmed, a warning line at the top says what.
+
+- The check confirms that the words exist in the source, not that the newsletter reads them
+  correctly. That part is your review.
+- If that month's draft already exists, the run changes nothing. Once you send the draft,
+  the tool can no longer see it, so pressing the button again would make a second one.
+- Nothing is ever sent. `safety.yml` fails if sending code is added.
+
+## What you can edit
+
+- `prompts/newsletter_instructions.md`: story choice, checking rules, structure
+- `prompts/voice.md`: voice and style
+- `gate_config.json`: publishing limits
+- `sources.json`: sources and keyword lists
+
+Changes take effect once they are on `main`.
+
+## Other files
+
+- `templates/`: layouts for the page and the email
+- `words.txt`: English word list, used to tell names from ordinary words when removing duplicates
+- `get_token.py`: one-time Gmail sign-in
 
 ## Setup (first time)
 
@@ -37,34 +59,20 @@ pip install -r requirements.txt
 `venv/` is ignored by git. You only do this once; after that, just run
 `source venv/bin/activate` at the start of each session.
 
-## Weekly run
-
-From the `fci-weekly-update` folder:
+## Trying it on your own computer
 
 ```bash
 source venv/bin/activate
 python collector.py
 python check_links.py
+python gate.py
 ```
 
-Then open `output/index.html` in a browser to review it, and paste its contents
-into the GoDaddy embedded HTML widget.
+This writes to `output/`, which git ignores, and publishes nothing.
 
-Test run without touching the real output file:
-
-```bash
-python collector.py --output /some/scratch/test.html
-```
-
-## Check links before publishing
-
-Every link must go straight to the publisher. Redirect links (Google News) once
-broke inside the GoDaddy embedded widget. `check_links.py` checks
-`output/index.html` (or a file you pass it):
-
-- `FAIL`: the link is broken or goes through a redirect. Fix before publishing.
-- `BOT`: the site refused the script (sec.gov, FINRA, NYDFS, paywalled news).
-  These usually open fine in a browser.
+In the link report, `FAIL` means broken or going through a redirect host. `BOT` means the
+site refused the script (sec.gov, FINRA, NYDFS, paywalled news); these usually open fine in
+a browser and don't count as broken.
 
 ## What the page shows
 

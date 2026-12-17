@@ -1,8 +1,9 @@
 # FCI Weekly Update ("newshound")
 
 This project publishes the weekly AML / financial crime briefing at
-https://news.fcitradecraft.com and drafts the monthly Fincrime Newscast newsletter.
-Both run on GitHub Actions. First-time setup is in [SETUP.md](SETUP.md).
+https://fcitradecraft.com/fincrime-news and drafts the monthly Fincrime Newscast newsletter.
+Both run on GitHub Actions. First-time setup, including the code in the GoDaddy
+widget that loads the latest issue, is in [SETUP.md](SETUP.md).
 
 ## What runs, and when
 
@@ -40,7 +41,6 @@ Changes take effect once they are on `main`.
 - `templates/`: layouts for the page and the email
 - `words.txt`: English word list, used to tell names from ordinary words when removing duplicates
 - `get_token.py`: one-time Gmail sign-in
-- `CNAME`: the site's address
 
 ## Setup (first time)
 

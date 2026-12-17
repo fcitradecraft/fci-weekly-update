@@ -44,32 +44,41 @@ and a check on every push fails if any is added.
 
 Schedules and the manual buttons only work once the workflows are on `main`.
 
-## 5. Point news.fcitradecraft.com at the site
-
-1. GitHub, **Settings > Pages**: Source is **GitHub Actions**. Under **Custom domain**, enter
-   `news.fcitradecraft.com` and save. (The `CNAME` file alone does not set this.)
-2. GoDaddy, **DNS for fcitradecraft.com > Add record**: type `CNAME`, name `news`,
-   value `fcitradecraft.github.io`.
-3. Back in GitHub Pages, once the domain check passes (minutes to a day), tick **Enforce HTTPS**.
-
-## 6. Run each workflow once
+## 5. Run each workflow once
 
 **Actions** tab, choose the workflow, **Run workflow**:
 
-- **Weekly issue**: the new issue should appear at https://news.fcitradecraft.com.
+- **Weekly issue**: the new issue should appear at https://fcitradecraft.github.io/fci-weekly-update/.
 - **Monthly newsletter draft**: covers *last* month, so it needs at least one issue from last
   month in `issues/`. Until then it stops and says so.
 
-## 7. Retire the GoDaddy paste
+## 6. Make the website update itself
 
-In GoDaddy, replace the pasted page in the fincrime-news widget one last time with:
+Visitors keep using https://fcitradecraft.com/fincrime-news. Do this once, after the weekly
+workflow has published its first issue:
+
+1. In GoDaddy, open the fincrime-news page and the widget that holds the pasted update.
+2. Replace all of its code with the code below.
+3. Publish, then check the page on a computer and a phone.
 
 ```html
-<iframe src="https://news.fcitradecraft.com" title="FCI Weekly Update" style="width:100%;height:2400px;border:0"></iframe>
+<script>
+try {
+  var page = new XMLHttpRequest();
+  page.open("GET", "https://fcitradecraft.github.io/fci-weekly-update/", false);
+  page.send();
+  if (page.status !== 200) throw page.status;
+  document.write(page.responseText);
+} catch (error) {
+  document.write('<p><a href="https://fcitradecraft.github.io/fci-weekly-update/" target="_blank">Read this week\'s update</a></p>');
+}
+</script>
 ```
 
-Or use a button linking to the new address. Keep the "Articles by Rio Miner" list on that
-page: the newsletter's reading room is chosen from it.
+(`page.send()` here asks for the web page. It has nothing to do with email.)
+
+From then on the page loads the latest issue each time someone opens it. Keep the "Articles
+by Rio Miner" list on that page: the newsletter's reading room is chosen from it.
 
 ## What may go wrong on GitHub
 

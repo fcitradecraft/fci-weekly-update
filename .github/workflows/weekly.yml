@@ -45,7 +45,7 @@ jobs:
           folder="issues/$(date +%F)"
           mkdir -p "$folder" site
           cp output/index.html output/index.json "$folder/"
-          cp output/index.html CNAME site/
+          cp output/index.html site/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$folder"

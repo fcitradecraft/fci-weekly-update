@@ -1,5 +1,7 @@
 {
   "issue_date": "2026-12-16",
+  "sources_monitored": 63,
+  "failed_sources": [],
   "stories": [
     {
       "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Elec…",
@@ -29,6 +31,16 @@
       "date": "2026-12-16",
       "category": "US - Regulatory",
       "link": "https://ofac.treasury.gov/recent-actions/20261216",
+      "tier": 2
+    },
+    {
+      "title": "Treasury Targets Enablers of Human Trafficking and Scam Compounds",
+      "full_title": "Treasury Targets Enablers of Human Trafficking and Scam Compounds",
+      "full_summary": "WASHINGTON — Today, the U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) sanctioned six entities and two individuals as part of Treasury’s efforts to combat scam compounds that defraud Americans. The designated persons include a Laos-based telecommunications company that …",
+      "source": "Treasury Press Releases",
+      "date": "2026-12-15",
+      "category": "US - Regulatory",
+      "link": "https://home.treasury.gov/news/press-releases/sb0711/",
       "tier": 2
     },
     {
@@ -62,16 +74,6 @@
       "tier": 2
     },
     {
-      "title": "Treasury Targets Enablers of Human Trafficking and Scam Compounds",
-      "full_title": "Treasury Targets Enablers of Human Trafficking and Scam Compounds",
-      "full_summary": "Today, the U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) sanctioned six entities and two individuals as part of Treasury’s efforts to combat scam compounds that defraud ...",
-      "source": "Sanctions and OFAC Enforcement",
-      "date": "2026-12-14",
-      "category": "US - Regulatory",
-      "link": "https://home.treasury.gov/news/press-releases/sb0711/",
-      "tier": 2
-    },
-    {
       "title": "Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog…",
       "full_title": "Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog Post",
       "full_summary": "Recent article discovered from the OFAC Recent Actions source page.",
@@ -92,13 +94,13 @@
       "tier": 2
     },
     {
-      "title": "FDIC Board Approves Final Rule Implementing the GENIUS Act",
-      "full_title": "FDIC Board Approves Final Rule Implementing the GENIUS Act",
-      "full_summary": "WASHINGTON—The Federal Deposit Insurance Corporation (FDIC) Board of Directors today approved a final rule to implement requirements of the Guiding and Establishing National Innovation for U.S.",
+      "title": "GENIUS Act: Reporting Forms and Instructions for FDIC-Supervised Permitted Payment Stablecoin Issuers",
+      "full_title": "GENIUS Act: Reporting Forms and Instructions for FDIC-Supervised Permitted Payment Stablecoin Issuers",
+      "full_summary": "The FDIC is finalizing a new information collection (OMB No. 3064-0225) that would include weekly and quarterly reporting forms ...",
       "source": "FDIC Press Releases",
       "date": "2026-12-09",
       "category": "US - Regulatory",
-      "link": "https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act",
+      "link": "https://www.fdic.gov/news/financial-institution-letters/2026/genius-act-reporting-forms-and-instructions-fdic-supervised",
       "tier": 2
     },
     {
@@ -142,16 +144,6 @@
       "tier": 2
     },
     {
-      "title": "Treasury Targets Senior Cartel de Jalisco Nueva Generacion Leader’s Network",
-      "full_title": "Treasury Targets Senior Cartel de Jalisco Nueva Generacion Leader’s Network",
-      "full_summary": "Action Targets Corrupt Law Enforcement Officials, Timeshare Fraudsters, and Money Launderers WASHINGTON—Today, the U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) sanctioned ...",
-      "source": "Sanctions and OFAC Enforcement",
-      "date": "2026-12-08",
-      "category": "US - Regulatory",
-      "link": "https://home.treasury.gov/news/press-releases/sb0708/",
-      "tier": 2
-    },
-    {
       "title": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
       "full_title": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
       "full_summary": "The Securities and Exchange Commission today announced fraud charges against Freedom Holding Corp., a U.S. public company, and its CEO Timur Turlov for misleading investors about the company’s overseas brokerage business and financial condition and the…",
@@ -162,64 +154,114 @@
       "tier": 2
     },
     {
-      "title": "Nevada Man Charged in $56M Medicare Wound Care Fraud Scheme",
-      "full_title": "Nevada Man Charged in $56M Medicare Wound Care Fraud Scheme",
-      "full_summary": "A federal grand jury in the Northern District of Illinois returned an indictment yesterday charging Dell John Navata, 54, of Las Vegas, Nevada, with a $56 million scheme to defraud Medicare by billing for expensive amniotic wound allografts that were either never applied to patients or were applied to patients by people posing as medical professionals.",
-      "source": "DOJ Press Releases (all components)",
-      "date": "2026-12-16",
-      "category": "US - News",
-      "link": "https://www.justice.gov/opa/pr/nevada-man-charged-56m-medicare-wound-care-fraud-scheme",
+      "title": "Proposed Rule: Proposal of Special Measure Regarding United Bank Limited UAE as a Financial Institution Operating Outsi…",
+      "full_title": "Proposed Rule: Proposal of Special Measure Regarding United Bank Limited UAE as a Financial Institution Operating Outside of the United States of Primary Money Laundering Concern",
+      "full_summary": "FinCEN is issuing a notice of proposed rulemaking (NPRM), pursuant to section 311 of the USA PATRIOT Act, that finds the United Arab Emirates-based branches of United Bank Limited (collectively, United Bank Limited UAE) to be a financial institution operating outside the United States of primary money laundering concern. On the basis of that finding, the NPRM proposes imposing a special measure to prohibit U.S. financial institutions from opening or maintaining a correspondent account for, or on behalf of, United Bank Limited UAE; require U.S. financial institutions to take reasonable steps not to process a transaction for the correspondent account in the United States of a foreign banking institution if such a transaction involves United Bank Limited UAE; and require U.S. financial institutions to apply special due diligence to foreign correspondent accounts that is reasonably designed to guard against the use of foreign correspondent accounts use to process transactions involving United Bank Limited UAE.",
+      "source": "Federal Register: FinCEN",
+      "date": "2026-12-04",
+      "category": "US - Regulatory",
+      "link": "https://www.federalregister.gov/documents/2026/12/04/2026-24633/proposal-of-special-measure-regarding-united-bank-limited-uae-as-a-financial-institution-operating",
       "tier": 2
     },
     {
-      "title": "Mobile tax preparer agrees to plead guilty in separate federal fraud case",
-      "full_title": "Mobile tax preparer agrees to plead guilty in separate federal fraud case",
-      "full_summary": "Kennedy Lawrence Stovall Winston has agreed to plead guilty to conspiracy to commit wire fraud and aggravated identity theft in a federal case involving stolen Treasury checks.A plea agreement filed ...",
-      "source": "Wire and Mail Fraud Enforcement",
+      "title": "Mississippi Man Sentenced to Prison for Tax Evasion",
+      "full_title": "Mississippi Man Sentenced to Prison for Tax Evasion",
+      "full_summary": "A Mississippi man was sentenced today to 24 months in prison for evading the payment of more than $2 million in federal income taxes.",
+      "source": "DOJ Press Releases (all components)",
       "date": "2026-12-16",
       "category": "US - News",
-      "link": "https://www.msn.com/en-us/news/other/mobile-tax-preparer-agrees-to-plead-guilty-in-separate-federal-fraud-case/ar-AA2jHfq5",
-      "tier": 0
+      "link": "https://www.justice.gov/opa/pr/mississippi-man-sentenced-prison-tax-evasion",
+      "tier": 2
+    },
+    {
+      "title": "Cuban National Sentenced for International Alien Smuggling and Money Laundering Conspiracy",
+      "full_title": "Cuban National Sentenced for International Alien Smuggling and Money Laundering Conspiracy",
+      "full_summary": "Yuniel Lima-Santos, 32, a Cuban national and U.S. lawful permanent resident living in Tampa, Florida, was sentenced today to 66 months in prison and three years of supervised release for his role in an international conspiracy involving alien smuggling, asylum fraud, and money laundering.",
+      "source": "DOJ Press Releases (all components)",
+      "date": "2026-12-16",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/cuban-national-sentenced-international-alien-smuggling-and-money-laundering-conspiracy",
+      "tier": 2
+    },
+    {
+      "title": "Licensed Psychotherapist Pleads Guilty to Making False Statements in Connection with Medicaid Fraud Scheme",
+      "full_title": "Licensed Psychotherapist Pleads Guilty to Making False Statements in Connection with Medicaid Fraud Scheme",
+      "full_summary": "A New Jersey psychotherapist pleaded guilty today in the District of Vermont for making false statements in connection with the submission of approximately $895,479 in fraudulent claims to Medicaid.",
+      "source": "DOJ Press Releases (all components)",
+      "date": "2026-12-16",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/licensed-psychotherapist-pleads-guilty-making-false-statements-connection-medicaid-fraud",
+      "tier": 2
+    },
+    {
+      "title": "Crescent Beach owner Katherine Mott gets 3 years for $19M fraud",
+      "full_title": "Crescent Beach owner Katherine Mott gets 3 years for $19M fraud",
+      "full_summary": "Rochester-area restaurateur Katherine Mott was sentenced to three years in federal prison for a check-kiting scheme involving millions.",
+      "source": "Financial Fraud Prosecutions",
+      "date": "2026-12-16",
+      "category": "US - News",
+      "link": "https://www.democratandchronicle.com/story/news/local/communities/greece/2026/12/16/katherine-mott-crescent-beach-bank-fraud-prison-sentence/93260563007/",
+      "tier": 1
+    },
+    {
+      "title": "Three city employees arrested on allegations of corruption, bribery",
+      "full_title": "Three city employees arrested on allegations of corruption, bribery",
+      "full_summary": "Two employees, Robert Molin and Jonathan Medrano, worked as contractors in the public works department and are accused of taking bribes and attempting to extort homeowners for repairs based on faulty ...",
+      "source": "Public Corruption and Bribery of Officials",
+      "date": "2026-12-16",
+      "category": "US - News",
+      "link": "https://www.houstonpublicmedia.org/articles/news/city-of-houston/2026/12/16/569317/569317/",
+      "tier": 1
+    },
+    {
+      "title": "Houston inspectors accused of taking bribes: Whitmire warns more corruption investigations are coming",
+      "full_title": "Houston inspectors accused of taking bribes: Whitmire warns more corruption investigations are coming",
+      "full_summary": "Three City of Houston inspectors have been arrested in connection with a public corruption investigation, with police accusing two former inspectors of soliciting bribes in exchange for favorable ...",
+      "source": "Public Corruption and Bribery of Officials",
+      "date": "2026-12-16",
+      "category": "US - News",
+      "link": "https://www.click2houston.com/news/local/2026/12/16/houston-inspectors-accused-of-taking-bribes-whitmire-warns-more-corruption-investigations-are-coming/",
+      "tier": 1
+    },
+    {
+      "title": "From FinCEN Meetings to AI Monitoring: How Bankaool Is Building Its Compliance Infrastructure",
+      "full_title": "From FinCEN Meetings to AI Monitoring: How Bankaool Is Building Its Compliance Infrastructure",
+      "full_summary": "Bankaool is expanding its compliance infrastructure through an experienced AML team, FinCEN engagement, AI transaction monitoring, risk-sharing networks and partnerships with Mexican development ...",
+      "source": "FinCEN in the News",
+      "date": "2026-12-16",
+      "category": "US - News",
+      "link": "https://www.latintimes.com/bankaool-anti-money-laundering-compliance-infrastructure-602898",
+      "tier": 1
     },
     {
       "title": "Maryland Union Leader Sentenced for Defrauding Union to Enrich Herself",
       "full_title": "Maryland Union Leader Sentenced for Defrauding Union to Enrich Herself",
       "full_summary": "The former president of a union chapter that represented federal employees at the National Institutes of Health (NIH) was sentenced today to 42 months in prison for her participation in a wire fraud conspiracy and eight counts of money laundering.",
-      "source": "DOJ Press Releases (all components)",
+      "source": "DOJ Criminal Division Press Releases",
       "date": "2026-12-15",
       "category": "US - News",
       "link": "https://www.justice.gov/opa/pr/maryland-union-leader-sentenced-defrauding-union-enrich-herself",
       "tier": 2
     },
     {
-      "title": "Four Additional Medical Practices in Florida and Louisiana Agree to Pay More Than $5M to Resolve Allegations of Fraudul…",
-      "full_title": "Four Additional Medical Practices in Florida and Louisiana Agree to Pay More Than $5M to Resolve Allegations of Fraudulent Claims for Cranial Ultrasounds",
-      "full_summary": "Florida ophthalmology practice Boynton Eye Institute, P.A., Louisiana ophthalmology practice Alexandria Eye and Laser Center LLC doing business as Louisiana Eye & Laser Center, and two affiliated Florida radiology practices, iCare Radiology LLC and Insight Radiology LLC, have agreed to pay a total of more than $5 million to resolve alleged violations of the False Claims Act arising from their billing for trans-cranial doppler ultrasounds (TCDs) through a kickback arrangement with a third-party testing company. All four practices have agreed to cooperate with the Justice Department’s ongoing investigations of other participants in the alleged scheme. To date, the United States has reached civil resolutions with thirteen medical practices, which have agreed to pay a total of more than $15.4 million, in connection with the alleged scheme.",
-      "source": "DOJ Press Releases (all components)",
-      "date": "2026-12-15",
-      "category": "US - News",
-      "link": "https://www.justice.gov/opa/pr/four-additional-medical-practices-florida-and-louisiana-agree-pay-more-5m-resolve",
-      "tier": 2
-    },
-    {
-      "title": "Former Shorestone Development employee is sentenced for bank fraud",
-      "full_title": "Former Shorestone Development employee is sentenced for bank fraud",
-      "full_summary": "The former chief operating officer of Shorestone Development of Fargo is sentenced to 33 months in prison and given credit for time served.31-year-old Daniel Lindgren of West Fargo was also ...",
-      "source": "Financial Fraud Prosecutions",
-      "date": "2026-12-15",
-      "category": "US - News",
-      "link": "https://www.kvrr.com/news/crime/former-shorestone-development-employee-is-sentenced-for-bank-fraud/article_4f377775-b4ec-4777-b730-8056039a0dbd.html",
-      "tier": 1
-    },
-    {
-      "title": "Former Goldman Sachs Banker Sentenced in Scheme to Bribe Ghanaian Officials",
-      "full_title": "Former Goldman Sachs Banker Sentenced in Scheme to Bribe Ghanaian Officials",
-      "full_summary": "Asante Kwako Berko, 53, a dual U.S.-Ghanaian citizen and former investment banker, was sentenced today in Brooklyn, New York, to 10 years in prison and to pay a $50,000 fine and $2.5 million in forfeiture for his role in a scheme to bribe Ghanaian government officials in connection with the development and financing of a power plant in Ghana.",
+      "title": "Extradited Nigerian National Sentenced for Money Laundering in Connection with Sextortion and Other Fraud Schemes",
+      "full_title": "Extradited Nigerian National Sentenced for Money Laundering in Connection with Sextortion and Other Fraud Schemes",
+      "full_summary": "Olamide Shanu, 35, a Nigerian national, was sentenced today to eight years in prison for his role in several cyber-enabled sextortion schemes that defrauded approximately 150 American victims and caused millions of dollars in losses.",
       "source": "DOJ Criminal Division Press Releases",
       "date": "2026-12-15",
       "category": "US - News",
-      "link": "https://www.justice.gov/opa/pr/former-goldman-sachs-banker-sentenced-scheme-bribe-ghanaian-officials",
+      "link": "https://www.justice.gov/opa/pr/extradited-nigerian-national-sentenced-money-laundering-connection-sextortion-and-other",
       "tier": 2
+    },
+    {
+      "title": "Florida CEO who ran a $2M Ponzi scheme and faked terminal cancer to dodge investors gets 7 years in prison",
+      "full_title": "Florida CEO who ran a $2M Ponzi scheme and faked terminal cancer to dodge investors gets 7 years in prison",
+      "full_summary": "According to the judge, the CEO had a \"long history of denying her wrongdoing even in the face of adverse court judgments.” ...",
+      "source": "Investment Fraud and Ponzi Schemes",
+      "date": "2026-12-15",
+      "category": "US - News",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/florida-ceo-ran-2m-ponzi-173000090.html",
+      "tier": 0
     },
     {
       "title": "Dual U.S. and Russian Citizen Indicted for Conspiring to Violate Sanctions",
@@ -246,59 +288,29 @@
       "full_title": "Cannabis Banking Gets A Reset, But The Haze Hasn’t Fully Lifted",
       "full_summary": "FinCEN’s new cannabis banking guidance ends automatic SARs for qualifying medical marijuana businesses. Here’s what banks and credit unions need to know now.",
       "source": "FinCEN in the News",
-      "date": "2026-12-12",
+      "date": "2026-12-11",
       "category": "US - News",
       "link": "https://www.forbes.com/sites/petersu/2026/12/12/cannabis-banking-gets-a-reset-but-the-haze-hasnt-fully-lifted/",
       "tier": 1
     },
     {
-      "title": "Schedule III Cannabis Banking No Longer ‘Suspicious’ Under New FinCEN Guidance",
-      "full_title": "Schedule III Cannabis Banking No Longer ‘Suspicious’ Under New FinCEN Guidance",
-      "full_summary": "Financial institutions no longer need to file suspicious activity reports for DEA-registered Schedule III cannabis businesses.",
-      "source": "FinCEN in the News",
-      "date": "2026-12-11",
-      "category": "US - News",
-      "link": "https://www.cannabisbusinesstimes.com/business-issues-benchmarks/banking-services-cannabis-industry/news/16581177/schedule-iii-cannabis-banking-no-longer-suspicious-under-new-fincen-guidance",
-      "tier": 1
-    },
-    {
-      "title": "Political consultant sentenced to two years in prison for fraud, tax evasion",
-      "full_title": "Political consultant sentenced to two years in prison for fraud, tax evasion",
-      "full_summary": "In addition, the Department of Justice says Williamson lied to federal investigators during an interview on Thursday, November 14, 2024, and attempted to obstruct justice by asking Campbell to create ...",
-      "source": "Tax Evasion Prosecutions",
-      "date": "2026-12-10",
-      "category": "US - News",
-      "link": "https://www.actionnewsnow.com/news/covering-california/political-consultant-sentenced-to-two-years-in-prison-for-fraud-tax-evasion/article_66d6029a-30d5-42cb-a803-7a2fbbb123b4.html",
-      "tier": 1
-    },
-    {
-      "title": "NJ Councilman Anand Shah Pleads Guilty In Case Tied To Lucchese Crime Family",
-      "full_title": "NJ Councilman Anand Shah Pleads Guilty In Case Tied To Lucchese Crime Family",
-      "full_summary": "TRENTON, NJ – Prospect Park Councilman Anand U. Shah has pleaded guilty to racketeering, money laundering and official misconduct in a case involving an illegal gambling operation tied to the Lucchese ...",
-      "source": "RICO and Racketeering",
-      "date": "2026-12-10",
-      "category": "US - News",
-      "link": "https://indiawest.com/nj-councilman-anand-shah-pleads-guilty-in-case-tied-to-lucchese-crime-family/",
-      "tier": 1
-    },
-    {
-      "title": "First DWI officer to be sentenced in public corruption scheme",
-      "full_title": "First DWI officer to be sentenced in public corruption scheme",
-      "full_summary": "He is set to become the first of 13 people who have pleaded guilty to participating in a massive bribery scheme that allowed an untold number of DWI offenders to “pay their way out of a conviction,” ...",
-      "source": "Public Corruption and Bribery of Officials",
-      "date": "2026-12-10",
-      "category": "US - News",
-      "link": "https://www.abqjournal.com/news/first-dwi-officer-to-be-sentenced-in-public-corruption-scheme/3178396",
-      "tier": 1
-    },
-    {
-      "title": "Massachusetts woman sentenced to two years in prison for laundering millions of dollars in drug proceeds following Home…",
-      "full_title": "Massachusetts woman sentenced to two years in prison for laundering millions of dollars in drug proceeds following Homeland Security Task Force investigation",
-      "full_summary": "Boston – A Wakefield, Mass. woman has been sentenced in federal court in Boston for her participation in a money laundering conspiracy. Christiane Fischer was sentenced by U.S. District Court Judge ...",
+      "title": "IRS-CI identifies $13.5 billion in financial crimes in FY2026, achieves 90% conviction rate",
+      "full_title": "IRS-CI identifies $13.5 billion in financial crimes in FY2026, achieves 90% conviction rate",
+      "full_summary": "Washington – IRS Criminal Investigation identified $13.5 billion in tax fraud and other financial crimes during fiscal year 2026, according to its annual report PDF released Friday. The agency ...",
       "source": "IRS Criminal Investigation Press Releases",
-      "date": "2026-12-03",
+      "date": "2026-12-10",
       "category": "US - News",
-      "link": "https://www.irs.gov/compliance/criminal-investigation/massachusetts-woman-sentenced-to-two-years-in-prison-for-laundering-millions-of-dollars-in-drug-proceeds-following-homeland-security-task-force-investigation",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/irs-ci-identifies-13-point-5-billion-in-financial-crimes-in-fy2026-achieves-90-conviction-rate",
+      "tier": 2
+    },
+    {
+      "title": "Homeland Security Task Force investigation leads to charges against seven in Texas elder fraud and gold bar scheme",
+      "full_title": "Homeland Security Task Force investigation leads to charges against seven in Texas elder fraud and gold bar scheme",
+      "full_summary": "Wichita Falls, TX – United States Attorney Ryan Raybould announced that a federal grand jury returned a superseding indictment Dec. 8 charging seven defendants for their alleged roles in a scheme that ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-08",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/homeland-security-task-force-investigation-leads-to-charges-against-seven-in-texas-elder-fraud-and-gold-bar-scheme",
       "tier": 2
     },
     {
@@ -312,14 +324,14 @@
       "tier": 2
     },
     {
-      "title": "Federal grand jury indicts North Texas man for alleged $1 million cryptocurrency investment fraud and money laundering…",
-      "full_title": "Federal grand jury indicts North Texas man for alleged $1 million cryptocurrency investment fraud and money laundering scheme",
-      "full_summary": "DALLAS – United States Attorney for the Northern District of Texas Ryan Raybould announced charges against Pavanvarenya Chagarlamudi for fraud and money laundering offenses arising from an alleged ...",
-      "source": "IRS Criminal Investigation Press Releases",
-      "date": "2026-12-02",
-      "category": "US - News",
-      "link": "https://www.irs.gov/compliance/criminal-investigation/federal-grand-jury-indicts-north-texas-man-for-alleged-1-million-cryptocurrency-investment-fraud-and-money-laundering-scheme",
-      "tier": 2
+      "title": "Alberta gov't hit by cyberattack, personal data accessed: minister",
+      "full_title": "Alberta gov't hit by cyberattack, personal data accessed: minister",
+      "full_summary": "The Alberta government is investigating after a cyberattack hit its information technology systems, Technology and Innovation Minister Nate Glubish posted on X Wednesday. News of the breach came hours ...",
+      "source": "Financial Sector Cyber Incidents",
+      "date": "2026-12-16",
+      "category": "International",
+      "link": "https://www.cbc.ca/news/canada/calgary/alberta-cyberattack-readiness-9.7464254",
+      "tier": 1
     },
     {
       "title": "Israel Supports Ecuador’s Fight Against Organized Crime as Both Countries Plan Anti-Money-Laundering Pact",
@@ -342,6 +354,16 @@
       "tier": 1
     },
     {
+      "title": "TransFi Australia registers with AUSTRAC for remittance services",
+      "full_title": "TransFi Australia registers with AUSTRAC for remittance services",
+      "full_summary": "TransFi has registered its Australian entity with AUSTRAC to provide remittance and digital currency exchange services in Australia.",
+      "source": "AUSTRAC Enforcement News",
+      "date": "2026-12-16",
+      "category": "International",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/transfi-australia-registers-austrac-remittance-165631269.html",
+      "tier": 0
+    },
+    {
       "title": "Money Laundering: Morocco Prepares for Its Third FATF Mutual Evaluation",
       "full_title": "Money Laundering: Morocco Prepares for Its Third FATF Mutual Evaluation",
       "full_summary": "The FATF ended its enhanced monitoring of Morocco on February 24, 2023. By 2024, the MENAFATF rated the Kingdom favorably on 39 of the FATF’s 40 recommendations, with only Recommendation 15, on new ...",
@@ -362,6 +384,16 @@
       "tier": 1
     },
     {
+      "title": "How A 'Shadow Fleet' Of Tankers Faked Their Location — and Moved Sanctioned Oil Products for Iran, Russia and Venezuela",
+      "full_title": "How A 'Shadow Fleet' Of Tankers Faked Their Location — and Moved Sanctioned Oil Products for Iran, Russia and Venezuela",
+      "full_summary": "A groundbreaking new analysis of satellite and ship tracking data by the nonprofit environmental watchdog SkyTruth identified 245 commercial tankers that have been “spoofing” location data, obscuring ...",
+      "source": "OCCRP",
+      "date": "2026-12-15",
+      "category": "International",
+      "link": "https://www.occrp.org/en/investigation/how-a-shadow-fleet-of-tankers-faked-their-location-and-moved-sanctioned-oil-for-iran-russia-and-venezuela",
+      "tier": 1
+    },
+    {
       "title": "Stencils and Scams: Inside the Lucrative World of Banksy Knockoffs",
       "full_title": "Stencils and Scams: Inside the Lucrative World of Banksy Knockoffs",
       "full_summary": "Using spray paint and stencils, the anonymous street artist Banksy has become one of the world’s most successful living artists — and also one of the easiest to copy.",
@@ -372,16 +404,6 @@
       "tier": 1
     },
     {
-      "title": "Met Police’s head of corruption arrested over 'corruption' claims",
-      "full_title": "Met Police’s head of corruption arrested over 'corruption' claims",
-      "full_summary": "Met Police’s head of corruption arrested over ‘corruption’ claims - Detective Chief Superintendent Neil Smithson, head of the Directorate of Professional Standards (DPS), strenuously denies any wrongd ...",
-      "source": "International Corruption and Bribery",
-      "date": "2026-12-15",
-      "category": "International",
-      "link": "https://www.msn.com/en-gb/news/other/met-police-s-head-of-corruption-arrested-over-corruption-claims/ar-AA2jx7Ur",
-      "tier": 0
-    },
-    {
       "title": "Cyprus Operation Breaks Up $52M Crypto Investment Scam With 2,600 Victims",
       "full_title": "Cyprus Operation Breaks Up $52M Crypto Investment Scam With 2,600 Victims",
       "full_summary": "French prosecutors said the network used fake trading platforms and Polish shell companies, with luxury goods and bank accounts seized.",
@@ -390,16 +412,6 @@
       "category": "International",
       "link": "https://www.yahoo.com/news/world/articles/cyprus-operation-breaks-52m-crypto-111107949.html",
       "tier": 0
-    },
-    {
-      "title": "Australia’s Crypto ATM Crackdown Wipes Out 70% of Operators",
-      "full_title": "Australia’s Crypto ATM Crackdown Wipes Out 70% of Operators",
-      "full_summary": "Australia’s crypto ATM crackdown leaves just three operators after Cryptolink loses its registration in a market handling A$275 million annually.",
-      "source": "AUSTRAC Enforcement News",
-      "date": "2026-12-14",
-      "category": "International",
-      "link": "https://www.newsbtc.com/news/australia-crypto-atm-crackdown/",
-      "tier": 1
     },
     {
       "title": "Who Investigates the Watchdog? Scotland Yard Anti-Corruption Chief Arrested Over Corruption Claims",
@@ -422,14 +434,14 @@
       "tier": 1
     },
     {
-      "title": "Cyprus Clears Russian Lobby Group of Swaying 2016 Sanctions Vote",
-      "full_title": "Cyprus Clears Russian Lobby Group of Swaying 2016 Sanctions Vote",
-      "full_summary": "An anti-corruption investigation found no evidence linking a 15,000 euro donation or Russian lobbying to Cyprus’s 2016 parliamentary vote to lift Moscow sanctions, despite leaked emails and OCCRP ...",
-      "source": "OCCRP",
+      "title": "Head of Met Police’s anti-corruption unit arrested",
+      "full_title": "Head of Met Police’s anti-corruption unit arrested",
+      "full_summary": "Officer who runs force’s Directorate of Professional Standards is one of two individuals arrested from the unit ...",
+      "source": "International Corruption and Bribery",
       "date": "2026-12-14",
       "category": "International",
-      "link": "https://www.occrp.org/en/news/cyprus-clears-russian-lobby-group-of-swaying-2016-sanctions-vote",
-      "tier": 1
+      "link": "https://www.ft.com/content/7d8d21be-53cf-4816-83b7-0b0cfe25342a?syn-25a6b1a6=1",
+      "tier": 0
     },
     {
       "title": "Hong Kong Charges Ex-Senior Exec of Chinese Broker Guotai Junan in Over USD2.7 Million Money Laundering Case",
@@ -452,33 +464,23 @@
       "tier": 1
     },
     {
+      "title": "Canada’s anti-money laundering regime is failing. We need more than patchwork fixes: Jeff Simser, Gary Valiquette, and…",
+      "full_title": "Canada’s anti-money laundering regime is failing. We need more than patchwork fixes: Jeff Simser, Gary Valiquette, and Christian Leuprecht in The Hub",
+      "full_summary": "Canada’s expensive compliance system only makes sense if we can mitigate risks and translate intelligence into action that disrupts and disables organized crime.",
+      "source": "Global Organized Crime and Corruption Reporting",
+      "date": "2026-12-11",
+      "category": "International",
+      "link": "https://macdonaldlaurier.ca/canadas-anti-money-laundering-regime-is-failing-we-need-more-than-patchwork-fixes-jeff-simser-gary-valiquette-and-christian-leuprecht-in-the-hub/",
+      "tier": 1
+    },
+    {
       "title": "International watchdog warns of major gap in US fight against money laundering",
       "full_title": "International watchdog warns of major gap in US fight against money laundering",
       "full_summary": "The Financial Action Task Force knocked Trump admin exemptions to the Corporate Transparency Act — changes now being challenged in court.",
-      "source": "ICIJ",
+      "source": "International AML Enforcement",
       "date": "2026-12-10",
       "category": "International",
       "link": "https://www.icij.org/investigations/fincen-files/international-watchdog-warns-of-major-gap-in-u-s-fight-against-money-laundering/",
-      "tier": 1
-    },
-    {
-      "title": "KuCoin calls EU sanctions plan confusing, says it was never heard",
-      "full_title": "KuCoin calls EU sanctions plan confusing, says it was never heard",
-      "full_summary": "KuCoin is said to be included in the European Commission’s 22nd Russia sanctions package since the invasion of Ukraine.",
-      "source": "CoinDesk",
-      "date": "2026-12-09",
-      "category": "International",
-      "link": "https://www.coindesk.com/policy/2026/12/10/crypto-exchange-kucoin-hits-back-at-proposed-eu-russia-sanctions-slap",
-      "tier": 1
-    },
-    {
-      "title": "\"This is some Chinese dude who was laundering money\": Azealia Banks accuses Jacky Jie Cai Liang of being a 'drug mule'…",
-      "full_title": "\"This is some Chinese dude who was laundering money\": Azealia Banks accuses Jacky Jie Cai Liang of being a 'drug mule' in series of shocking posts",
-      "full_summary": "Azealia Banks has accused Jacky Jie Cai Liang of participating in money laundering, drug use, human trafficking, and drug trafficking.",
-      "source": "Human Trafficking Financial Enforcement",
-      "date": "2026-12-09",
-      "category": "International",
-      "link": "https://www.primetimer.com/features/this-is-some-chinese-dude-who-was-laundering-money-azealia-banks-accuses-jacky-jie-cai-liang-of-being-a-drug-mule-in-series-of-shocking-posts",
       "tier": 1
     }
   ]

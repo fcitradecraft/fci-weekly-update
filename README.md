@@ -27,7 +27,16 @@ blank. If something is still unconfirmed, a warning line at the top says what.
   the tool can no longer see it, so pressing the button again would make a second one.
 - Nothing is ever sent. `safety.yml` fails if sending code is added.
 
+**Reading room** (when `reading_room.json` changes on `main`, or the **Run workflow** button
+on "Update reading room"): `reading_room.py` checks the list and publishes it as its own page,
+next to the latest issue. The weekly run republishes it too. If the list has a mistake, the
+page is not updated and a GitHub Issue says which item and why.
+
 ## What you can edit
+
+- `reading_room.json`: Rio's writing, quotes, podcasts and talks. Add an entry to the
+  `items` list (the note at the top of the file explains each field). It is the newsletter's
+  reading room, so only list items that are public and go straight to the publisher.
 
 - `prompts/newsletter_instructions.md`: story choice, checking rules, structure
 - `prompts/voice.md`: voice and style

@@ -12,7 +12,7 @@ permissions:
   id-token: write # required by deploy-pages
   issues: write # report a problem
 
-concurrency: weekly
+concurrency: pages # one site deploy at a time (also used by reading-room.yml)
 
 env:
   TZ: America/Los_Angeles # dates the issue in Pacific time
@@ -51,6 +51,8 @@ jobs:
           git add "$folder"
           git diff --cached --quiet || git commit -m "Issue $(date +%F)"
           git push
+      - name: Add the reading room page
+        run: python reading_room.py || echo "Reading room list has a problem; page left out this week."
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site

@@ -34,9 +34,8 @@ from pydantic import BaseModel
 from pypdf import PdfReader
 
 from collector import BASE_DIR, HEADERS, TEMPLATES_DIR, is_safe_link
+from reading_room import load_items
 
-NEWS_PAGE = "https://fcitradecraft.com/fincrime-news"
-ARTICLES_HEADING = "Articles by Rio Miner"
 ISSUES_DIR = BASE_DIR / "issues"
 PROMPTS_DIR = BASE_DIR / "prompts"
 GMAIL_DRAFTS = "https://gmail.googleapis.com/gmail/v1/users/me/drafts"
@@ -95,7 +94,7 @@ class Newsletter(BaseModel):
     closing: str
 
 
-# ---- Last month's stories and Rio's articles ------------------------------
+# ---- Last month's stories and Rio's reading room --------------------------
 
 def load_month(month):
     """Stories that first appeared in that month's issues (month is "2026-12")."""
@@ -112,23 +111,12 @@ def load_month(month):
 
 
 def load_articles():
-    """Rio's articles listed on the website; empty if the page can't be read."""
+    """Rio's work from reading_room.json; empty if the list has a problem."""
     try:
-        response = requests.get(NEWS_PAGE, headers=HEADERS, timeout=40)
-        response.raise_for_status()
-    except requests.RequestException as exc:
-        print(f"  Article list not available ({type(exc).__name__}); no reading room this month.")
+        return load_items()
+    except (ValueError, KeyError, json.JSONDecodeError) as exc:
+        print(f"  Reading room list not usable; no reading room this month.\n  {exc}")
         return []
-    soup = BeautifulSoup(response.content, "lxml")
-    articles = []
-    heading = soup.find(lambda tag: tag.name == "h2" and ARTICLES_HEADING in tag.get_text())
-    for element in heading.find_all_next(["a", "h2", "h3"]) if heading else []:
-        if element.name != "a":
-            break  # the next heading ends the article list
-        title, url = element.get_text(" ", strip=True), element.get("href", "")
-        if title and is_safe_link(url):
-            articles.append({"title": title.removesuffix(" - FraudBeat"), "url": url})
-    return articles
 
 
 # ---- Research and writing ------------------------------------------------
@@ -173,14 +161,20 @@ def ask(client, messages, container=None, output_format=None):
 
 
 def research_request(stories, articles, month_name):
-    """The first message: today's date, last month's stories and Rio's articles."""
+    """The first message: today's date, last month's stories and Rio's reading room."""
     lines = ["STEP 1: RESEARCH", f"Today: {datetime.now():%B %d, %Y}", f"Newsletter month: {month_name}", "",
              "PUBLISHED STORIES"]
     for number, story in enumerate(stories, 1):
         lines.append(f"{number}. [{story['category']}] {story['date']} | {story['source']} | "
                      f"{story['full_title']}\n   {story['link']}")
-    lines += ["", "ARTICLES BY RIO"]
-    lines += [f"{n}. {a['title']}\n   {a['url']}" for n, a in enumerate(articles, 1)] or ["none"]
+    lines += ["", "RIO'S READING ROOM"]
+    for number, item in enumerate(articles, 1):
+        lines.append(f"{number}. [{item['type']}] {item['publication']} | {item['date'] or 'undated'} | "
+                     f"{item['title']}\n   {item['url']}")
+        if item.get("quote"):
+            lines.append(f"   Rio is quoted: \"{item['quote']}\"")
+    if not articles:
+        lines.append("none")
     return "\n".join(lines)
 
 
@@ -325,7 +319,7 @@ def find_problems(newsletter, checked, articles, stories):
             problems.append(f"“{story.headline}” points to a story number that is not in the list.")
     room = newsletter.reading_room
     if room and not 1 <= room.article_number <= len(articles):
-        problems.append("The reading room pick is not one of the listed articles.")
+        problems.append("The reading room pick is not one of the listed items.")
     return problems
 
 
@@ -403,7 +397,7 @@ def main():
     print("Step 2/4: Loading last month's stories...")
     stories = load_month(month)
     articles = load_articles()
-    print(f"  {len(stories)} stories, {len(articles)} articles")
+    print(f"  {len(stories)} stories, {len(articles)} reading room items")
 
     print("Step 3/4: Researching, writing and checking (this takes several minutes)...")
     newsletter, problems = write_newsletter(stories, articles, month_name)

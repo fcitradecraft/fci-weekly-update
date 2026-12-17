@@ -1,0 +1,18 @@
+name: No email sending
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fail if any code could send email
+        run: |
+          if git grep -nE 'send\(|messages\.send|(messages|drafts)/send' -- '*.py' '*.yml' '*.html' ':!.github/workflows/safety.yml'; then
+            echo "Email-sending code found. This project only makes drafts."
+            exit 1
+          fi

@@ -1101,6 +1101,7 @@ def fetch_federal_register_items(source, limit, session):
         results = response.json().get("results", [])
     except (requests.RequestException, ValueError) as exc:
         print(f"  Warning: Federal Register query failed for {source.get('name')} ({exc})")
+        FAILED_SOURCES.append(source["name"])
         return []
 
     items = []
@@ -1144,7 +1145,14 @@ def fetch_source_items(source, issue_date, session):
 
     if source_type == "news_query":
         feed_url = build_news_query_url(source)
-        return parse_feed_entries(feed_url, source, issue_date, max_items, session)
+        response = safe_request(session, feed_url, retries=1)
+        # When Bing turns a script away it can answer with a normal web page, not a feed.
+        if response is None or not feedparser.parse(response.content).version:
+            FAILED_SOURCES.append(source["name"])
+            return []
+        return parse_feed_entries(
+            feed_url, source, issue_date, max_items, session, content=response.content
+        )
 
     if source_type == "federal_register":
         return fetch_federal_register_items(source, max_items, session)
@@ -1224,7 +1232,7 @@ def is_near_duplicate(words, seen_word_sets, threshold=0.8):
     return False
 
 
-_DICTIONARY_FILE = Path("/usr/share/dict/words")
+_DICTIONARY_FILE = BASE_DIR / "words.txt"
 _ENGLISH_WORDS = None
 _NAME_TOKEN = re.compile(r"[A-Z][A-Za-z\-]*[A-Za-z]")
 # Officials named across many unrelated releases (not tied to one event).
@@ -1232,15 +1240,10 @@ _COMMON_OFFICIALS = {"Hochul", "Bessent", "Trump", "Biden", "Gould", "Powell", "
 
 
 def english_words():
-    """Lower-case dictionary words (macOS word list), to tell names from ordinary words."""
+    """Lower-case dictionary words (words.txt), to tell names from ordinary words."""
     global _ENGLISH_WORDS
     if _ENGLISH_WORDS is None:
-        try:
-            _ENGLISH_WORDS = {
-                w for w in _DICTIONARY_FILE.read_text(encoding="utf-8").split() if w.islower()
-            }
-        except OSError:
-            _ENGLISH_WORDS = set()
+        _ENGLISH_WORDS = set(_DICTIONARY_FILE.read_text(encoding="utf-8").split())
     return _ENGLISH_WORDS
 
 
@@ -1574,6 +1577,20 @@ def build_category_stats(items):
     return stats
 
 
+def save_issue_data(issue_date, items, monitored):
+    """Save the stories and source counts next to the page (index.json) for gate.py and newsletter.py."""
+    fields = ("title", "full_title", "full_summary", "source", "date", "category", "link", "tier")
+    data = {
+        "issue_date": issue_date["iso"],
+        "sources_monitored": monitored,
+        "failed_sources": FAILED_SOURCES,
+        "stories": [{field: item[field] for field in fields} for item in items],
+    }
+    OUTPUT_FILE.with_suffix(".json").write_text(
+        json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+
 def render_and_save_html(grouped_items, issue_date, items, resources=None, sources_monitored=0):
     """
     Render the Jinja template and save final HTML to output/index.html.
@@ -1601,6 +1618,7 @@ def render_and_save_html(grouped_items, issue_date, items, resources=None, sourc
     # Write the final HTML file
     with OUTPUT_FILE.open("w", encoding="utf-8") as file:
         file.write(html)
+    save_issue_data(issue_date, items, sources_monitored)
 
 
 def compact_html_output(html):
@@ -1641,11 +1659,11 @@ def main():
                 print(f"  - {name}")
             print("Re-run later before publishing, or check the sites in a browser.")
     except FileNotFoundError as exc:
-        print(f"File not found: {exc}")
+        sys.exit(f"File not found: {exc}")
     except json.JSONDecodeError as exc:
-        print(f"JSON error in sources.json: {exc}")
+        sys.exit(f"JSON error in sources.json: {exc}")
     except ValueError as exc:
-        print(f"Data error: {exc}")
+        sys.exit(f"Data error: {exc}")
 
 
 if __name__ == "__main__":

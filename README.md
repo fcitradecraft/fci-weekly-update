@@ -7,7 +7,7 @@ widget that loads the latest issue, is in [SETUP.md](SETUP.md).
 
 ## What runs, and when
 
-**Weekly issue** (Monday, about 6:15 am Pacific, or the **Run workflow** button):
+**Weekly issue** (Monday from about 5:45 am Pacific, with later tries if GitHub misses one, or the **Run workflow** button):
 
 1. `collector.py` gathers stories and builds the page
 2. `check_links.py` tests every link
@@ -15,7 +15,7 @@ widget that loads the latest issue, is in [SETUP.md](SETUP.md).
 4. Pass: the issue is saved in `issues/<date>/` and published. Fail: the last issue stays
    live and a GitHub Issue says why
 
-**Monthly newsletter draft** (the 1st, about 6:15 am Pacific, or the button):
+**Monthly newsletter draft** (the 1st from about 5:45 am Pacific, with later tries if GitHub misses one, or the button):
 `newsletter.py` reads last month's issues. Claude picks two stories, opens the original
 sources and writes the newsletter. Each quote and figure is looked up again in its source,
 with one round of corrections. The result is an **unsent Gmail draft** with To, Cc and Bcc

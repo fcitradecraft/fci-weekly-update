@@ -77,8 +77,32 @@ try {
 
 (`page.send()` here asks for the web page. It has nothing to do with email.)
 
-From then on the page loads the latest issue each time someone opens it. Keep the "Articles
-by Rio Miner" list on that page: the newsletter's reading room is chosen from it.
+From then on the page loads the latest issue each time someone opens it.
+
+## 7. Show the reading room on the website
+
+The reading room (Rio's writing, quotes, podcasts and talks) is its own page at
+https://fcitradecraft.github.io/fci-weekly-update/reading-room/. It is built from
+`reading_room.json`, which the newsletter also reads. Do this once:
+
+1. In GoDaddy, on the fincrime-news page, delete the "Articles by Rio Miner" section. The
+   newsletter no longer reads it.
+2. Add an HTML widget where it was, and paste the code below.
+3. Publish, then check the page on a computer and a phone.
+
+```html
+<script>
+try {
+  var page = new XMLHttpRequest();
+  page.open("GET", "https://fcitradecraft.github.io/fci-weekly-update/reading-room/", false);
+  page.send();
+  if (page.status !== 200) throw page.status;
+  document.write(page.responseText);
+} catch (error) {
+  document.write('<p><a href="https://fcitradecraft.github.io/fci-weekly-update/reading-room/" target="_blank">Visit the FCIT Reading Room</a></p>');
+}
+</script>
+```
 
 ## What may go wrong on GitHub
 

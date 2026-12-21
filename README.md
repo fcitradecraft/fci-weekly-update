@@ -7,7 +7,7 @@ widget that loads the latest issue, is in [SETUP.md](SETUP.md).
 
 ## What runs, and when
 
-**Weekly issue** (Monday, about 6:15 am Pacific, or the **Run workflow** button):
+**Weekly issue** (Monday from about 5:45 am Pacific, with later tries if GitHub misses one, or the **Run workflow** button):
 
 1. `collector.py` gathers stories and builds the page
 2. `check_links.py` tests every link
@@ -15,7 +15,7 @@ widget that loads the latest issue, is in [SETUP.md](SETUP.md).
 4. Pass: the issue is saved in `issues/<date>/` and published. Fail: the last issue stays
    live and a GitHub Issue says why
 
-**Monthly newsletter draft** (the 1st, about 6:15 am Pacific, or the button):
+**Monthly newsletter draft** (the 1st from about 5:45 am Pacific, with later tries if GitHub misses one, or the button):
 `newsletter.py` reads last month's issues. Claude picks two stories, opens the original
 sources and writes the newsletter. Each quote and figure is looked up again in its source,
 with one round of corrections. The result is an **unsent Gmail draft** with To, Cc and Bcc
@@ -27,7 +27,16 @@ blank. If something is still unconfirmed, a warning line at the top says what.
   the tool can no longer see it, so pressing the button again would make a second one.
 - Nothing is ever sent. `safety.yml` fails if sending code is added.
 
+**Reading room** (when `reading_room.json` changes on `main`, or the **Run workflow** button
+on "Update reading room"): `reading_room.py` checks the list and publishes it as its own page,
+next to the latest issue. The weekly run republishes it too. If the list has a mistake, the
+page is not updated and a GitHub Issue says which item and why.
+
 ## What you can edit
+
+- `reading_room.json`: Rio's writing, quotes, podcasts and talks. Add an entry to the
+  `items` list (the note at the top of the file explains each field). It is the newsletter's
+  reading room, so only list items that are public and go straight to the publisher.
 
 - `prompts/newsletter_instructions.md`: story choice, checking rules, structure
 - `prompts/voice.md`: voice and style

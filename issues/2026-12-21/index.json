@@ -1,0 +1,487 @@
+{
+  "issue_date": "2026-12-21",
+  "sources_monitored": 63,
+  "failed_sources": [],
+  "stories": [
+    {
+      "title": "Treasury Press Release: FinCEN Analysis Reveals $319 Billion Linked to Identity-Related Suspicious Activity",
+      "full_title": "Treasury Press Release: FinCEN Analysis Reveals $319 Billion Linked to Identity-Related Suspicious Activity",
+      "full_summary": "Today, the U.S. Department of the Treasury’s Financial Crimes Enforcement Network (FinCEN) issued a Financial Trend Analysis identifying $319 billion linked to…",
+      "source": "FinCEN News",
+      "date": "2026-12-18",
+      "category": "US - Regulatory",
+      "link": "https://www.fincen.gov/news/news-releases/treasury-press-release-fincen-analysis-reveals-319-billion-linked-identity-related-suspicious-activity/",
+      "tier": 2
+    },
+    {
+      "title": "OCC Announces Enforcement Actions for December 2026",
+      "full_title": "OCC Announces Enforcement Actions for December 2026",
+      "full_summary": "The Office of the Comptroller of the Currency (OCC) today released enforcement actions for December 2026.",
+      "source": "OCC News Releases",
+      "date": "2026-12-17",
+      "category": "US - Regulatory",
+      "link": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-118.html",
+      "tier": 2
+    },
+    {
+      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "full_title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "full_summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "source": "Federal Reserve Enforcement Actions",
+      "date": "2026-12-17",
+      "category": "US - Regulatory",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+      "tier": 2
+    },
+    {
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "full_title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "full_summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "source": "Federal Reserve Enforcement Actions",
+      "date": "2026-12-17",
+      "category": "US - Regulatory",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+      "tier": 2
+    },
+    {
+      "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Elec…",
+      "full_title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
+      "full_summary": "The Securities and Exchange Commission today announced settled charges against RTW Investments LP, a registered investment adviser, for failing to disclose significant beneficial ownership positions in Masimo Corporation that it acquired for the purpose…",
+      "source": "SEC Press Releases",
+      "date": "2026-12-16",
+      "category": "US - Regulatory",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+      "tier": 2
+    },
+    {
+      "title": "Treasury Sanctions Corruption-Fueled Bahamian Drug Trafficking Network Threatening the United States",
+      "full_title": "Treasury Sanctions Corruption-Fueled Bahamian Drug Trafficking Network Threatening the United States",
+      "full_summary": "Just 50 Miles from Florida, Drug Traffickers and Corrupt Officials Exploited Positions of Public Trust to Facilitate the Flow of Cocaine into the United States WASHINGTON—Today, the Department of the Treasury’s Office of Foreign Assets Control (OFAC) sanctioned 17 individuals and six entities …",
+      "source": "Treasury Press Releases",
+      "date": "2026-12-16",
+      "category": "US - Regulatory",
+      "link": "https://home.treasury.gov/news/press-releases/sb0716/",
+      "tier": 2
+    },
+    {
+      "title": "Treasury Targets Enablers of Human Trafficking and Scam Compounds",
+      "full_title": "Treasury Targets Enablers of Human Trafficking and Scam Compounds",
+      "full_summary": "WASHINGTON — Today, the U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) sanctioned six entities and two individuals as part of Treasury’s efforts to combat scam compounds that defraud Americans. The designated persons include a Laos-based telecommunications company that …",
+      "source": "Treasury Press Releases",
+      "date": "2026-12-15",
+      "category": "US - Regulatory",
+      "link": "https://home.treasury.gov/news/press-releases/sb0711/",
+      "tier": 2
+    },
+    {
+      "title": "OCC Accepting Applications and Waiver Requests for Payment Stablecoin Issuers",
+      "full_title": "OCC Accepting Applications and Waiver Requests for Payment Stablecoin Issuers",
+      "full_summary": "The Office of the Comptroller of the Currency (OCC) today published a booklet of its Comptroller's Licensing Manual on granting licenses to payment stablecoin issuers and announced it is accepting applications and waiver requests under the Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act).",
+      "source": "OCC News Releases",
+      "date": "2026-12-14",
+      "category": "US - Regulatory",
+      "link": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-115.html",
+      "tier": 2
+    },
+    {
+      "title": "Rule: Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository I…",
+      "full_title": "Rule: Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
+      "full_summary": "As authorized and directed by the Guiding and Establishing National Innovation for U.S. Stablecoins Act, the Federal Deposit Insurance Corporation (FDIC) is adopting a final rule to establish procedures for FDIC-supervised insured depository institutions (IDIs) to apply for and obtain FDIC approval to issue payment stablecoins through subsidiaries that, once approved, will be FDIC-supervised permitted payment stablecoin issuers (PPSIs); set certain prudential and risk management requirements and standards that will apply to PPSIs, as well as disclosure and reporting requirements; codify requirements for PPSIs and IDIs providing payment stablecoin-related custodial and safekeeping services; provide for adjustments to bank capital rules for IDIs consolidated with PPSI subsidiaries; clarify deposit insurance coverage rules applied to deposits that are identified as reserve assets for payment stablecoins and other stablecoins; and update certain other deposit insurance rules to clarify the treatment of tokenized deposits.",
+      "source": "Federal Register: Bank Regulators (BSA/AML)",
+      "date": "2026-12-14",
+      "category": "US - Regulatory",
+      "link": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
+      "tier": 2
+    },
+    {
+      "title": "FinCEN Issues Guidance and Statement of Enforcement Policy Concerning BSA Obligations for Financial Institutions Servin…",
+      "full_title": "FinCEN Issues Guidance and Statement of Enforcement Policy Concerning BSA Obligations for Financial Institutions Serving Marijuana-Related Businesses",
+      "full_summary": "Today, the U.S. Department of the Treasury’s Financial Crimes Enforcement Network (FinCEN) issued guidance and a statement of enforcement policy relating to…",
+      "source": "FinCEN News",
+      "date": "2026-12-10",
+      "category": "US - Regulatory",
+      "link": "https://www.fincen.gov/news/news-releases/fincen-issues-guidance-statement-enforcement-policy-concerning-bsa-obligations-financial-institutions-serving-marijuana-related-businesses/",
+      "tier": 2
+    },
+    {
+      "title": "Final Rulemaking to Establish GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Is…",
+      "full_title": "Final Rulemaking to Establish GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
+      "full_summary": "On December 10, 2026, the FDIC Board of Directors approved a final rule implementing requirements of the Guiding and Establishing National Innovation for U.S. S ...",
+      "source": "FDIC Press Releases",
+      "date": "2026-12-09",
+      "category": "US - Regulatory",
+      "link": "https://www.fdic.gov/news/financial-institution-letters/2026/final-rulemaking-establish-genius-act-requirements-and",
+      "tier": 2
+    },
+    {
+      "title": "FATF Report Recognizes U.S. Leadership in Combating Illicit Finance",
+      "full_title": "FATF Report Recognizes U.S. Leadership in Combating Illicit Finance",
+      "full_summary": "WASHINGTON—The Financial Action Task Force (FATF), the international standard-setting body for combatting illicit finance, published the Mutual Evaluation Report of the United States. The report commended the United States for effectively investigating and prosecuting terrorist and proliferation …",
+      "source": "Treasury Press Releases",
+      "date": "2026-12-09",
+      "category": "US - Regulatory",
+      "link": "https://home.treasury.gov/news/press-releases/sb0709/",
+      "tier": 2
+    },
+    {
+      "title": "SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Inv…",
+      "full_title": "SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Investors and Markets",
+      "full_summary": "The Securities and Exchange Commission today announced charges against 26 individuals and 8 entities as part of a series of enforcement actions combatting cross-border fraud and other misconduct affecting U.S. investors and markets and leading to…",
+      "source": "SEC Press Releases",
+      "date": "2026-12-08",
+      "category": "US - Regulatory",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+      "tier": 2
+    },
+    {
+      "title": "Rule: Imposition of Special Measure Prohibiting Certain Transmittal of Funds Involving MEXC Global; Extension of Effect…",
+      "full_title": "Rule: Imposition of Special Measure Prohibiting Certain Transmittal of Funds Involving MEXC Global; Extension of Effective Date",
+      "full_summary": "FinCEN is issuing notice of an order amending its November 2026 order prohibiting certain transmittals of funds involving MEXC Global, a financial institution operating outside of the United States determined to be of primary money laundering concern in connection with Russian illicit finance. This order extends the effective date of the prior order by 30 days, to January 9, 2027.",
+      "source": "Federal Register: FinCEN",
+      "date": "2026-12-08",
+      "category": "US - Regulatory",
+      "link": "https://www.federalregister.gov/documents/2026/12/08/2026-24887/imposition-of-special-measure-prohibiting-certain-transmittal-of-funds-involving-mexc-global",
+      "tier": 2
+    },
+    {
+      "title": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+      "full_title": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+      "full_summary": "The Securities and Exchange Commission today announced fraud charges against Freedom Holding Corp., a U.S. public company, and its CEO Timur Turlov for misleading investors about the company’s overseas brokerage business and financial condition and the…",
+      "source": "SEC Press Releases",
+      "date": "2026-12-04",
+      "category": "US - Regulatory",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+      "tier": 2
+    },
+    {
+      "title": "Proposed Rule: Proposal of Special Measure Regarding United Bank Limited UAE as a Financial Institution Operating Outsi…",
+      "full_title": "Proposed Rule: Proposal of Special Measure Regarding United Bank Limited UAE as a Financial Institution Operating Outside of the United States of Primary Money Laundering Concern",
+      "full_summary": "FinCEN is issuing a notice of proposed rulemaking (NPRM), pursuant to section 311 of the USA PATRIOT Act, that finds the United Arab Emirates-based branches of United Bank Limited (collectively, United Bank Limited UAE) to be a financial institution operating outside the United States of primary money laundering concern. On the basis of that finding, the NPRM proposes imposing a special measure to prohibit U.S. financial institutions from opening or maintaining a correspondent account for, or on behalf of, United Bank Limited UAE; require U.S. financial institutions to take reasonable steps not to process a transaction for the correspondent account in the United States of a foreign banking institution if such a transaction involves United Bank Limited UAE; and require U.S. financial institutions to apply special due diligence to foreign correspondent accounts that is reasonably designed to guard against the use of foreign correspondent accounts use to process transactions involving United Bank Limited UAE.",
+      "source": "Federal Register: FinCEN",
+      "date": "2026-12-04",
+      "category": "US - Regulatory",
+      "link": "https://www.federalregister.gov/documents/2026/12/04/2026-24633/proposal-of-special-measure-regarding-united-bank-limited-uae-as-a-financial-institution-operating",
+      "tier": 2
+    },
+    {
+      "title": "FinCEN: $319 billion in suspicious activity tied to identity fraud in 2025",
+      "full_title": "FinCEN: $319 billion in suspicious activity tied to identity fraud in 2025",
+      "full_summary": "Account takeovers up 425% as new FinCEN analysis reveals the fastest-growing financial crime types targeting Americans and their accounts.",
+      "source": "FinCEN in the News",
+      "date": "2026-12-21",
+      "category": "US - News",
+      "link": "https://www.investmentnews.com/practice-management/fincen-319-billion-in-suspicious-activity-tied-to-identity-fraud-in-2025/269571",
+      "tier": 1
+    },
+    {
+      "title": "Greek-American Restaurateur Sentenced to Prison for Tax Evasion in Massachusetts",
+      "full_title": "Greek-American Restaurateur Sentenced to Prison for Tax Evasion in Massachusetts",
+      "full_summary": "A 44-year-old Greek-American businessman, Marios Michalakis, who owned two restaurants in Massachusetts, was sentenced to nine months in prison for paying employees unreported wages and failing to ...",
+      "source": "Tax Evasion Prosecutions",
+      "date": "2026-12-20",
+      "category": "US - News",
+      "link": "https://www.thenationalherald.com/greek-american-restaurateur-sentenced-to-prison-for-tax-evasion-in-massachusetts/",
+      "tier": 1
+    },
+    {
+      "title": "Nigerian National Charged with Three Counts of Naturalization Fraud",
+      "full_title": "Nigerian National Charged with Three Counts of Naturalization Fraud",
+      "full_summary": "A federal grand jury in the Northern District of Georgia returned a three-count criminal indictment charging Oluwole Dominic Olomo, a Nigerian National, with one count of unlawful procurement of naturalization and two counts of unlawful procurement of naturalization by an ineligible person, announced the Justice Department.",
+      "source": "DOJ Press Releases (all components)",
+      "date": "2026-12-19",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/nigerian-national-charged-three-counts-naturalization-fraud",
+      "tier": 2
+    },
+    {
+      "title": "FinCEN finds $319B in identity-related suspicious activity as account takeovers surge",
+      "full_title": "FinCEN finds $319B in identity-related suspicious activity as account takeovers surge",
+      "full_summary": "FinCEN identifies $319 billion in identity-related suspicious activity in 2025 as account takeovers and authentication threats surge.",
+      "source": "FinCEN in the News",
+      "date": "2026-12-19",
+      "category": "US - News",
+      "link": "https://www.biometricupdate.com/202612/fincen-finds-319b-in-identity-related-suspicious-activity-as-account-takeovers-surge",
+      "tier": 1
+    },
+    {
+      "title": "Los Angeles Woman Pleads Guilty to $9M Laboratory Testing Fraud Targeting Medicare",
+      "full_title": "Los Angeles Woman Pleads Guilty to $9M Laboratory Testing Fraud Targeting Medicare",
+      "full_summary": "A Los Angeles woman pleaded guilty today to engaging in a $9 million laboratory testing fraud in which she falsified medical professionals’ signatures to facilitate a laboratory’s false claims to Medicare.",
+      "source": "DOJ Press Releases (all components)",
+      "date": "2026-12-18",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/los-angeles-woman-pleads-guilty-9m-laboratory-testing-fraud-targeting-medicare",
+      "tier": 2
+    },
+    {
+      "title": "Two Charged in $21M Tax Refund Fraud Scheme",
+      "full_title": "Two Charged in $21M Tax Refund Fraud Scheme",
+      "full_summary": "A federal grand jury in the Eastern District of New York charged Ninti El-Bey, of Charlotte, North Carolina, and Dexter Nigel Glasgow, of East Orange, New Jersey, with crimes related to their conspiracy to defraud the United States by seeking fraudulent tax refunds, according to an indictment that was unsealed today.",
+      "source": "DOJ Press Releases (all components)",
+      "date": "2026-12-18",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/two-charged-21m-tax-refund-fraud-scheme",
+      "tier": 2
+    },
+    {
+      "title": "Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal",
+      "full_title": "Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal",
+      "full_summary": "Block (XYZ) was charged with a willful violation of the Bank Secrecy Act at Cash App and agreed to a three-year deferred prosecution agreement with a $964.4 million penalty.",
+      "source": "Bank Secrecy Act News",
+      "date": "2026-12-18",
+      "category": "US - News",
+      "link": "https://bitcoinmagazine.com/news/block-xyz-charged-with-bank-secrecy",
+      "tier": 1
+    },
+    {
+      "title": "Cash App’s owner to pay nearly $1B to settle DOJ money laundering, trafficking charges – after execs laughed off crime…",
+      "full_title": "Cash App’s owner to pay nearly $1B to settle DOJ money laundering, trafficking charges – after execs laughed off crime surge",
+      "full_summary": "It’s the same money transfer app whose founder Bob Lee was brutally stabbed to death in San Francisco three years ago by an IT consultant during a confrontation about the killer’s sister.",
+      "source": "Human Trafficking Financial Enforcement",
+      "date": "2026-12-18",
+      "category": "US - News",
+      "link": "https://nypost.com/2026/12/18/business/cash-apps-owner-to-pay-nearly-1b-over-rampant-money-laundering-human-trafficking-doj/",
+      "tier": 1
+    },
+    {
+      "title": "Feds say Carmel man's 'Ponzi scheme' defrauded millions from investors",
+      "full_title": "Feds say Carmel man's 'Ponzi scheme' defrauded millions from investors",
+      "full_summary": "A Carmel man has been indicted on wire fraud charges in connection with what federal authorities are calling an insurance-related \"Ponzi scheme.\" ...",
+      "source": "Investment Fraud and Ponzi Schemes",
+      "date": "2026-12-18",
+      "category": "US - News",
+      "link": "https://www.indystar.com/story/news/local/hamilton-county/carmel/2026/12/18/feds-carmel-man-defrauded-millions-from-investors-in-insurance-scheme-timothy-craig/93295847007/",
+      "tier": 1
+    },
+    {
+      "title": "Former Operator of Minnesota-Based Money Transmitter Pleads Guilty to Laundering Drug Proceeds for Notorious Mexican Ca…",
+      "full_title": "Former Operator of Minnesota-Based Money Transmitter Pleads Guilty to Laundering Drug Proceeds for Notorious Mexican Cartel Following Homeland Security Task Force Investigation",
+      "full_summary": "A former operator of a Minnesota-based money transmitting business pleaded guilty today for conspiring to launder more than $750,000 in drug proceeds on behalf of the Cártel de Jalisco Nueva ...",
+      "source": "AML Enforcement News",
+      "date": "2026-12-17",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/former-operator-minnesota-based-money-transmitter-pleads-guilty-laundering-drug-proceeds",
+      "tier": 2
+    },
+    {
+      "title": "Block Inc. Agrees to $964M Penalty Following Anti-Money Laundering Compliance Failures That Resulted in Widespread Illi…",
+      "full_title": "Block Inc. Agrees to $964M Penalty Following Anti-Money Laundering Compliance Failures That Resulted in Widespread Illicit Activity on Cash App",
+      "full_summary": "Today, the Department of Justice charged Block Inc., (formerly Square Inc.) operator of Cash App, one of the world’s largest mobile payment platforms, with violations of the Bank Secrecy Act (BSA) by willfully failing to maintain an effective anti-money laundering (AML) program reasonably designed to prevent Cash App from being used to facilitate money laundering. Block’s",
+      "source": "DOJ Criminal Division Press Releases",
+      "date": "2026-12-17",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/block-inc-agrees-964m-penalty-following-anti-money-laundering-compliance-failures-resulted",
+      "tier": 2
+    },
+    {
+      "title": "Three city employees arrested on allegations of corruption, bribery",
+      "full_title": "Three city employees arrested on allegations of corruption, bribery",
+      "full_summary": "Two employees, Robert Molin and Jonathan Medrano, worked as contractors in the public works department and are accused of taking bribes and attempting to extort homeowners for repairs based on faulty ...",
+      "source": "Public Corruption and Bribery of Officials",
+      "date": "2026-12-16",
+      "category": "US - News",
+      "link": "https://www.houstonpublicmedia.org/articles/news/city-of-houston/2026/12/16/569317/569317/",
+      "tier": 1
+    },
+    {
+      "title": "Cuban National Sentenced for International Alien Smuggling and Money Laundering Conspiracy",
+      "full_title": "Cuban National Sentenced for International Alien Smuggling and Money Laundering Conspiracy",
+      "full_summary": "Yuniel Lima-Santos, 32, a Cuban national and U.S. lawful permanent resident living in Tampa, Florida, was sentenced today to 66 months in prison and three years of supervised release for his role in an international conspiracy involving alien smuggling, asylum fraud, and money laundering.",
+      "source": "DOJ Criminal Division Press Releases",
+      "date": "2026-12-16",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/cuban-national-sentenced-international-alien-smuggling-and-money-laundering-conspiracy",
+      "tier": 2
+    },
+    {
+      "title": "IRS-CI identifies $13.5 billion in financial crimes in FY2026, achieves 90% conviction rate",
+      "full_title": "IRS-CI identifies $13.5 billion in financial crimes in FY2026, achieves 90% conviction rate",
+      "full_summary": "Washington – IRS Criminal Investigation identified $13.5 billion in tax fraud and other financial crimes during fiscal year 2026, according to its annual report PDF released Friday. The agency ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-10",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/irs-ci-identifies-13-point-5-billion-in-financial-crimes-in-fy2026-achieves-90-conviction-rate",
+      "tier": 2
+    },
+    {
+      "title": "Homeland Security Task Force investigation leads to charges against seven in Texas elder fraud and gold bar scheme",
+      "full_title": "Homeland Security Task Force investigation leads to charges against seven in Texas elder fraud and gold bar scheme",
+      "full_summary": "Wichita Falls, TX – United States Attorney Ryan Raybould announced that a federal grand jury returned a superseding indictment Dec. 8 charging seven defendants for their alleged roles in a scheme that ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-08",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/homeland-security-task-force-investigation-leads-to-charges-against-seven-in-texas-elder-fraud-and-gold-bar-scheme",
+      "tier": 2
+    },
+    {
+      "title": "Cybercriminal charged with theft of cryptocurrency through spoofing of Coinbase security procedures",
+      "full_title": "Cybercriminal charged with theft of cryptocurrency through spoofing of Coinbase security procedures",
+      "full_summary": "United States Attorney for the Southern District of New York, Jamie McDonald, Executive Special Agent in Charge of the New York Field Office of the Internal Revenue Service, Criminal Investigation ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-02",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/cybercriminal-charged-with-theft-of-cryptocurrency-through-spoofing-of-coinbase-security-procedures",
+      "tier": 2
+    },
+    {
+      "title": "Crypto, $1.3m cash seized from Auckland properties in police raids",
+      "full_title": "Crypto, $1.3m cash seized from Auckland properties in police raids",
+      "full_summary": "Hundreds of thousands of dollars’ worth of cryptocurrency and almost $1.3 million in cash have been seized by police during a money laundering investigatio ...",
+      "source": "Cybercrime, Ransomware, and Crypto Laundering",
+      "date": "2026-12-21",
+      "category": "International",
+      "link": "https://www.newstalkzb.co.nz/news/crime/auckland-money-laundering-raids-police-seize-129m-cash-and-200-000-in-crypto/",
+      "tier": 1
+    },
+    {
+      "title": "Former Serbian PM Vučević Arrested in Anti-Corruption Sweep",
+      "full_title": "Former Serbian PM Vučević Arrested in Anti-Corruption Sweep",
+      "full_summary": "Serbian authorities have detained former Prime Minister Miloš Vučević, now a sitting lawmaker, on Monday morning alongside eight others on suspicion of trading in influence, abuse of office, money ...",
+      "source": "International Corruption and Bribery",
+      "date": "2026-12-20",
+      "category": "International",
+      "link": "https://www.occrp.org/en/news/former-serbian-pm-vucevic-arrested-in-anti-corruption-sweep",
+      "tier": 1
+    },
+    {
+      "title": "Deloitte Cyberattack Exposes Payroll Data of Nearly 390,000 Employees, Including Social Security Numbers and Bank Detai…",
+      "full_title": "Deloitte Cyberattack Exposes Payroll Data of Nearly 390,000 Employees, Including Social Security Numbers and Bank Details",
+      "full_summary": "Deloitte disclosed a September cyberattack exposing payroll data, Social Security numbers, and bank details of 389,450 employees, with two years of credit monitoring offered ...",
+      "source": "Financial Sector Cyber Incidents",
+      "date": "2026-12-19",
+      "category": "International",
+      "link": "https://www.ibtimes.sg/deloitte-cyberattack-exposes-payroll-data-nearly-390000-employees-including-social-security-97742",
+      "tier": 1
+    },
+    {
+      "title": "Israel Extends Security Expertise to Latin America to Combat Global Money Laundering Rings",
+      "full_title": "Israel Extends Security Expertise to Latin America to Combat Global Money Laundering Rings",
+      "full_summary": "Israel has significantly broadened its security partnership across Latin America, deploying financial intelligence and law enforcement specialists to assist regional partners in dismantling the ...",
+      "source": "Latin America Financial Crime Enforcement",
+      "date": "2026-12-19",
+      "category": "International",
+      "link": "https://jewishpostandnews.ca/world-views/israel-latin-america-financial-crime-cooperation/",
+      "tier": 1
+    },
+    {
+      "title": "Money laundering grows more sophisticated, raising enforcement challenges",
+      "full_title": "Money laundering grows more sophisticated, raising enforcement challenges",
+      "full_summary": "Web of shadowy financial experts are helping drug traffickers, cybercriminals, and corrupt officials conceal and launder criminal proceeds ...",
+      "source": "International AML Enforcement",
+      "date": "2026-12-18",
+      "category": "International",
+      "link": "https://valorinternational.globo.com/law/news/2026/12/18/money-laundering-grows-more-sophisticated-raising-enforcement-challenges.ghtml",
+      "tier": 1
+    },
+    {
+      "title": "Israel Deepens Security Cooperation Across Latin America to Combat Drug Cartels, Terror Financing",
+      "full_title": "Israel Deepens Security Cooperation Across Latin America to Combat Drug Cartels, Terror Financing",
+      "full_summary": "Israeli Foreign Minister Yair Lapid speaks during a joint press conference with European Union Foreign Policy Chief Kaja Kallas (not ...",
+      "source": "Latin America Financial Crime Enforcement",
+      "date": "2026-12-18",
+      "category": "International",
+      "link": "https://www.algemeiner.com/2026/12/18/israel-deepens-security-cooperation-latin-america-combat-drug-cartels-terror-financing/",
+      "tier": 1
+    },
+    {
+      "title": "UAE busts international drug, money laundering network of 39 people",
+      "full_title": "UAE busts international drug, money laundering network of 39 people",
+      "full_summary": "The National Anti-Narcotics Agency, under the supervision of the Federal Public Prosecution, has announced the dismantling of a transnational criminal network comprising 39 suspects of various ...",
+      "source": "Middle East Financial Crime Enforcement",
+      "date": "2026-12-18",
+      "category": "International",
+      "link": "https://www.khaleejtimes.com/uae/uae-busts-international-drug-money-laundering-network-of-39-people",
+      "tier": 1
+    },
+    {
+      "title": "FCA fines Equifax £781,000 over failures to protect consumer credit data",
+      "full_title": "FCA fines Equifax £781,000 over failures to protect consumer credit data",
+      "full_summary": "Press Releases 18/12/2026",
+      "source": "UK FCA News",
+      "date": "2026-12-17",
+      "category": "International",
+      "link": "https://www.fca.org.uk/news/press-releases/fca-fines-equifax-failures-protect-consumer-credit-data",
+      "tier": 2
+    },
+    {
+      "title": "Beyond Money Laundering: Europol Exposes The Financial Architecture Of Organized Crime",
+      "full_title": "Beyond Money Laundering: Europol Exposes The Financial Architecture Of Organized Crime",
+      "full_summary": "Europol Wednesday released its European Financial and Economic Crime Threat Assessment 2026, revealing how criminal networks exploit an increasingly complex ...",
+      "source": "Europol Financial Crime",
+      "date": "2026-12-17",
+      "category": "International",
+      "link": "https://www.eurasiareview.com/18122026-beyond-money-laundering-europol-exposes-the-financial-architecture-of-organized-crime/",
+      "tier": 1
+    },
+    {
+      "title": "Mexico Stays Off Money Laundering Grey List",
+      "full_title": "Mexico Stays Off Money Laundering Grey List",
+      "full_summary": "Mexico stays off the FATF grey list, but the 17 December evaluation finds only about 3% of money-laundering cases end in conviction, a risk for banks.",
+      "source": "International AML Enforcement",
+      "date": "2026-12-17",
+      "category": "International",
+      "link": "https://www.riotimesonline.com/mexico-fatf-grey-list-enhanced-follow-up/",
+      "tier": 1
+    },
+    {
+      "title": "Shell Companies and Cryptocurrencies Expose Mexico’s Money-Laundering Vulnerabilities",
+      "full_title": "Shell Companies and Cryptocurrencies Expose Mexico’s Money-Laundering Vulnerabilities",
+      "full_summary": "The Financial Action Task Force identified shortcomings in Mexico’s money-laundering investigations, convictions and asset recovery efforts, giving the country three years to address its ...",
+      "source": "Kleptocracy and Asset Recovery",
+      "date": "2026-12-17",
+      "category": "International",
+      "link": "https://mx.ibtimes.com/mexico-money-laundering-vulnerabilities-6542",
+      "tier": 1
+    },
+    {
+      "title": "Global money laundering watchdog flunks Mexico in key anti-crime categories",
+      "full_title": "Global money laundering watchdog flunks Mexico in key anti-crime categories",
+      "full_summary": "Mexico scored poorly on combatting money laundering, according to a new report by international financial watchdog FATF.",
+      "source": "Kleptocracy and Asset Recovery",
+      "date": "2026-12-17",
+      "category": "International",
+      "link": "https://mexiconewsdaily.com/news/money-laundering-watchdog-mexico-anti-crime-report/",
+      "tier": 1
+    },
+    {
+      "title": "Brussels Bans Kyrgyzstan’s Entire Crypto Sector in Major Crackdown on Russian Sanctions Evasion",
+      "full_title": "Brussels Bans Kyrgyzstan’s Entire Crypto Sector in Major Crackdown on Russian Sanctions Evasion",
+      "full_summary": "For the first time, the EU has blacklisted an entire country’s crypto sector as well as major banks, Russian oil tankers and a Kazakh payment firm linked to a Russian businessman.",
+      "source": "OCCRP",
+      "date": "2026-12-17",
+      "category": "International",
+      "link": "https://www.occrp.org/en/news/brussels-bans-kyrgyzstans-entire-crypto-sector-in-major-crackdown-on-russian-sanctions-evasion",
+      "tier": 1
+    },
+    {
+      "title": "FATF urges Mexico to strengthen money-laundering fight",
+      "full_title": "FATF urges Mexico to strengthen money-laundering fight",
+      "full_summary": "The Financial Action Task Force says Mexico must strengthen its fight against money laundering tied to organized crime and corruption, citing low conviction and asset-recovery rates and gaps in ...",
+      "source": "FATF Publications",
+      "date": "2026-12-16",
+      "category": "International",
+      "link": "https://ijr.com/discover/fatf-urges-mexico-to-strengthen-money-laundering-fight-a5b64b44",
+      "tier": 1
+    },
+    {
+      "title": "Mexico Must Beef up Money Laundering Fight, Says Global Finance Crime Watchdog",
+      "full_title": "Mexico Must Beef up Money Laundering Fight, Says Global Finance Crime Watchdog",
+      "full_summary": "Mexico ⁠needs ⁠to do more ⁠on tackling money laundering risks stemming ​from organised crime and corruption, the world's top financial ‌crime watchdog on Thursday. The ‌Paris-based Financial Action ...",
+      "source": "FATF Publications",
+      "date": "2026-12-16",
+      "category": "International",
+      "link": "https://www.usnews.com/news/world/articles/2026-12-17/mexico-must-beef-up-money-laundering-fight-says-global-finance-crime-watchdog",
+      "tier": 1
+    },
+    {
+      "title": "Europol Says Money Launderers Now Lean on Tether's Stablecoin",
+      "full_title": "Europol Says Money Launderers Now Lean on Tether's Stablecoin",
+      "full_summary": "Money laundering networks now settle deals and park criminal funds in stablecoins, mainly Tether's USDT, the EU's police agency said yesterday (Wednesday).",
+      "source": "Europol Financial Crime",
+      "date": "2026-12-16",
+      "category": "International",
+      "link": "https://www.financemagnates.com/cryptocurrency/regulation/europol-says-money-launderers-now-lean-on-tethers-stablecoin/",
+      "tier": 1
+    }
+  ]
+}

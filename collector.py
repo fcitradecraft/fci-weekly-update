@@ -149,6 +149,9 @@ US_MARKERS = US_STATES + (
     "U.S.", "US", "USA", "United States", "American", "Americans", "Treasury", "FinCEN",
     "OFAC", "DOJ", "FBI", "SEC", "IRS", "Justice Department", "Department of Justice",
     "federal", "Federal", "Congress", "Senate", "Mass.", "Pa.", "Ga.",
+    "NJ", "N.J.", "N.Y.", "NYC", "Calif.", "Fla.", "Ill.", "Mich.", "Tenn.", "Ariz.", "Colo.",
+    "Conn.", "Md.", "Va.", "Minn.", "Wis.", "Okla.", "Ky.", "La.", "Ala.", "Nev.", "Ore.",
+    "N.C.", "S.C.", "D.C.",
 )
 # Charges that exist only in US federal law: they mark a story as a US case even
 # when the only place it names is foreign (a Minnesota fraud that paid for a Kenya resort).
@@ -437,6 +440,14 @@ def foreign_url_section(link):
     return any(folder in places for folder in folders)
 
 
+def foreign_outlet_name(hostname):
+    """True when the outlet's site name contains a foreign place (manilastandard.net)."""
+    labels = hostname.split(".")
+    site = labels[-2] if len(labels) >= 2 else hostname
+    places = {place.lower().replace(" ", "") for place in FOREIGN_MARKERS if len(place) >= 4}
+    return any(place in site for place in places)
+
+
 def route_section(source, title, summary, hostname, link=""):
     """
     Pick the output section for one item. The source's section is the default,
@@ -444,8 +455,8 @@ def route_section(source, title, summary, hostname, link=""):
     - a US regulator's own release goes to "US - Regulatory", a prosecutor's
       (DOJ, IRS-CI) to "US - News", whichever search found it;
     - a news story in a US section moves to "International" when the outlet has
-      a foreign country domain, or the story (or its URL folder) names a foreign
-      place and nothing marks it as a US case.
+      a foreign country domain, or the outlet's name, the story or its URL folder
+      names a foreign place and nothing marks it as a US case.
     """
     section = get_source_region(source)
     if any(host_matches(hostname, h) for h in US_REGULATORY_HOSTS):
@@ -459,7 +470,11 @@ def route_section(source, title, summary, hostname, link=""):
     if len(labels) >= 2 and labels[-1] not in GENERIC_TLDS:
         return "International"
     text = _NATIONALITY_OF_PERSON.sub(" ", f"{title} {summary[:400]}")
-    is_foreign = foreign_url_section(link) or mentions_any(text, FOREIGN_MARKERS)
+    is_foreign = (
+        foreign_outlet_name(hostname)
+        or foreign_url_section(link)
+        or mentions_any(text, FOREIGN_MARKERS)
+    )
     if is_foreign and not mentions_any(text, US_MARKERS + US_LEGAL_MARKERS):
         return "International"
     return section
@@ -1343,24 +1358,43 @@ def large_amounts(text):
     return amounts
 
 
+# "Block Inc.", "Apple Corp.": the word before a company suffix is a name even when
+# it is also a dictionary word.
+_FIRM_NAME = re.compile(r"\b([A-Z][A-Za-z]+),? (?:Inc|Corp|LLC|Ltd|plc|PLC)\b")
+# A dollar amount this large, rounded to three figures, in two stories published within
+# SAME_AMOUNT_DAYS is one event ($964M and $964.4 million; $319B and $319 billion).
+MIN_SHARED_AMOUNT = 100  # $ million
+SAME_AMOUNT_DAYS = 7
+
+
+def three_figures(value):
+    """Round to three significant figures, so $964.4 million matches $964M."""
+    return float(f"{value:.3g}")
+
+
+def firm_names(text):
+    return {name.lower() for name in _FIRM_NAME.findall(text)}
+
+
 def event_details(item, ordinary_words):
     """Collect the facts used to tell whether two items report the same event."""
     title = item["full_title"]
     summary = _OFFICIAL_TITLE_AND_NAME.sub(" ", item["full_summary"])
     text = f"{title} {summary}"
-    title_names = name_tokens(title, ordinary_words)
+    title_names = name_tokens(title, ordinary_words) | firm_names(title)
     return {
         "date": sort_date_value(item["date"]),
         "text": text.lower(),
         "title_words": title_words(title),
         "title_names": title_names,
-        "names": title_names | name_tokens(summary, ordinary_words),
+        "names": title_names | name_tokens(summary, ordinary_words) | firm_names(summary),
         "phrases": {
             phrase.lower() for phrase in _PROPER_PHRASE.findall(summary)
             if not {w for w in phrase.split() if w[0].isupper()}
             & (_INSTITUTION_WORDS | _PLACE_WORDS | _MONTHS)
         },
         "amounts": large_amounts(text),
+        "big_amounts": {three_figures(a) for a in large_amounts(text) if a >= MIN_SHARED_AMOUNT},
         "official": item["tier"] == 2,
         "host": urlparse(item["link"]).netloc.lower(),
         "laws": {law for law in LAW_NAMES if mentions_any(title, (law,))},
@@ -1372,6 +1406,7 @@ def is_same_event(a, b):
     """
     True when two items report the same event:
     - one name in both headlines (Entain, MEXC), or two names anywhere; or
+    - the same dollar amount of $100 million or more, within SAME_AMOUNT_DAYS; or
     - published within SAME_EVENT_DAYS of each other, and sharing
       one name plus three headline words, or a case name (Feeding Our Future),
       or the same large dollar amount in the same US state.
@@ -1390,7 +1425,12 @@ def is_same_event(a, b):
     shared_names = a["names"] & b["names"]
     if len(shared_names) >= 2:
         return True
-    if datetime.min in (a["date"], b["date"]) or abs((a["date"] - b["date"]).days) > SAME_EVENT_DAYS:
+    if datetime.min in (a["date"], b["date"]):
+        return False
+    days_apart = abs((a["date"] - b["date"]).days)
+    if a["big_amounts"] & b["big_amounts"] and days_apart <= SAME_AMOUNT_DAYS:
+        return True
+    if days_apart > SAME_EVENT_DAYS:
         return False
     if shared_names and len(a["title_words"] & b["title_words"]) >= 3:
         return True

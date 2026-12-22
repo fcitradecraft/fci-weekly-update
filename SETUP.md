@@ -110,7 +110,7 @@ GitHub's computers use shared addresses that some sites block. You will see it l
 
 | Problem | What you see |
 |---|---|
-| Bing News blocks GitHub (41 of the 63 sources) | Nothing published; an Issue showing "Sources reached" as FAIL, with the sources listed |
+| Bing News blocks GitHub (64 of the 86 sources) | Nothing published; an Issue showing "Sources reached" as FAIL, with the sources listed |
 | Agency sites refuse the collector | Each is listed as not reached; more than 13 in total stops publishing |
 | Sites refuse the link checker | Listed as "refused", not counted as broken |
 | A script crashes | Nothing published; an Issue linking to the log |

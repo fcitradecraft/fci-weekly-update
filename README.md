@@ -41,7 +41,7 @@ page is not updated and a GitHub Issue says which item and why.
 - `prompts/newsletter_instructions.md`: story choice, checking rules, structure
 - `prompts/voice.md`: voice and style
 - `gate_config.json`: publishing limits
-- `sources.json`: sources and keyword lists
+- `sources.json`: sources, keyword lists, and the trusted and blocked outlet lists (`outlets`)
 
 Changes take effect once they are on `main`.
 
@@ -92,8 +92,18 @@ a browser and don't count as broken.
 
 Ranking within each section: newest week first. Official agency items count
 as two weeks newer, so a recent regulator release still beats this week's
-general news. Within a week: official items, then general news, then
-paywalled, commentary and aggregator copies (JDSupra, Compliance Week, MSN, Yahoo).
+general news. Within a week: official items, then trusted outlets, then other
+general news, then paywalled, commentary and aggregator copies (JDSupra,
+Compliance Week, MSN, Yahoo).
+
+Outlets (`outlets` at the top of `sources.json`): `trusted` lists news sites
+(Reuters, AP, BBC...) that rank right after official releases and win when
+several outlets cover one event; the open keyword searches only fill the
+slots left over. `blocked` lists sites whose stories are always dropped. Add
+or remove a domain (`reuters.com`, no `www.`) to change either list. Each
+trusted site also has its own search source (category "Trusted Outlets") that
+runs three short searches and keeps only stories whose headline names a
+financial crime.
 Items older than 45 days are dropped. Each publisher is limited to 3 items
 (8 for official agency sites), and each source to 3 items per section.
 
@@ -103,7 +113,10 @@ the same event when both headlines name the same person, company or case
 (Entain, MEXC), or their headlines and summaries share two such names (Dana Williamson).
 Stories published within 14 days of each other also match when they share one name
 plus three headline words, a case name ("Feeding Our Future"), or the same dollar
-amount ($10 million or more) in the same US state. Two official releases are held
+amount ($10 million or more) in the same US state. The same amount of $100 million
+or more within 7 days ($964M and $964.4 million), the same company before Inc./Corp.,
+an identical summary, or one outlet's two headlines sharing five words within 3 days
+also match. Two official releases are held
 to a stricter test, because agencies reuse the same wording for separate actions.
 If two different stories are merged because of a common word, add that word to
 `EVENT_STOP_WORDS` in `collector.py`.
@@ -111,7 +124,8 @@ If two different stories are merged because of a common word, add that word to
 Section: an item goes to its source's section, except that a US regulator's
 own release always goes to US - Regulatory and a DOJ/IRS release to US - News.
 A news story in a US section moves to International when the outlet has a
-foreign country domain (.com.au, .ng), or when it (or its
+foreign country domain (.com.au, .ng) or a foreign place in its name
+(manilastandard.net), or when it (or its
 web address, as in asiaone.com/singapore/) names a foreign place and nothing marks
 it as a US case. A US-only charge such as wire fraud counts as a US mark; a person's
 nationality ("a Vietnamese national") does not count as a foreign place.
@@ -134,6 +148,8 @@ with the `financial_crime` keyword list.
 | `type` | `web` (scrape a listing page), `rss`, `news_query` (Bing News), `federal_register` (Federal Register API), `reference` (shown only as a link chip, for sites that block scripts) |
 | `max_items` | most items this source can contribute (default 2) |
 | `keyword_set` / `keywords` | keep only items whose title/summary contains one of these words; `keyword_sets` at the top of the file holds shared lists (`bsa_aml`, `financial_crime`) |
+| `queries` | several searches for one `news_query` source (used for trusted outlets) |
+| `title_keywords` | `true`: the keyword must be in the headline, not just the summary |
 | `keyword_filter` | `false` turns off the default `financial_crime` filter on a search (ICIJ) |
 | `exclude_title_patterns` | regexes; matching titles are dropped |
 | `link_pattern` | regex an article URL must match (agency listing pages) |

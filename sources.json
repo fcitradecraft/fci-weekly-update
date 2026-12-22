@@ -1,4 +1,55 @@
 {
+  "outlets": {
+    "_note": "trusted: ranked right after official releases. blocked: stories from these sites are dropped. Domains only (reuters.com covers www.reuters.com).",
+    "trusted": [
+      "reuters.com",
+      "apnews.com",
+      "npr.org",
+      "cbsnews.com",
+      "nbcnews.com",
+      "cnbc.com",
+      "axios.com",
+      "politico.com",
+      "courthousenews.com",
+      "propublica.org",
+      "therecord.media",
+      "krebsonsecurity.com",
+      "paymentsdive.com",
+      "theblock.co",
+      "bbc.com",
+      "theguardian.com",
+      "aljazeera.com",
+      "scmp.com",
+      "straitstimes.com",
+      "channelnewsasia.com",
+      "theglobeandmail.com",
+      "abc.net.au",
+      "insightcrime.org",
+      "occrp.org",
+      "icij.org",
+      "bankingdive.com",
+      "coindesk.com",
+      "americanbanker.com",
+      "bloomberg.com",
+      "wsj.com",
+      "ft.com",
+      "nytimes.com",
+      "washingtonpost.com",
+      "latimes.com",
+      "bbc.co.uk",
+      "cbc.ca",
+      "usnews.com"
+    ],
+    "blocked": [
+      "ibtimes.com",
+      "ibtimes.co.uk",
+      "ibtimes.sg",
+      "ibtimes.com.au",
+      "latintimes.com",
+      "cryptopolitan.com",
+      "cardplayer.com"
+    ]
+  },
   "keyword_sets": {
     "bsa_aml": [
       "Bank Secrecy",
@@ -105,7 +156,9 @@
       "defrauding",
       "corrupt",
       "cartel",
-      "cartels"
+      "cartels",
+      "scammer",
+      "scammers"
     ]
   },
   "sources": [
@@ -720,6 +773,305 @@
       "type": "reference",
       "url": "https://www.sec.gov/enforcement-litigation/litigation-releases",
       "output_section": "US - Regulatory"
+    },
+    {
+      "name": "Reuters",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:reuters.com money laundering",
+        "site:reuters.com fraud charged",
+        "site:reuters.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "AP News",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:apnews.com money laundering",
+        "site:apnews.com fraud charged",
+        "site:apnews.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "NPR",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:npr.org money laundering",
+        "site:npr.org fraud charged",
+        "site:npr.org bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "CBS News",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:cbsnews.com money laundering",
+        "site:cbsnews.com fraud charged",
+        "site:cbsnews.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "NBC News",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:nbcnews.com money laundering",
+        "site:nbcnews.com fraud charged",
+        "site:nbcnews.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "CNBC",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:cnbc.com money laundering",
+        "site:cnbc.com fraud charged",
+        "site:cnbc.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "Axios",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:axios.com money laundering",
+        "site:axios.com fraud charged",
+        "site:axios.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "Politico",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:politico.com money laundering",
+        "site:politico.com fraud charged",
+        "site:politico.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "Courthouse News",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:courthousenews.com money laundering",
+        "site:courthousenews.com fraud charged",
+        "site:courthousenews.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "ProPublica",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:propublica.org money laundering",
+        "site:propublica.org fraud charged",
+        "site:propublica.org bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "The Record",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:therecord.media money laundering",
+        "site:therecord.media fraud charged",
+        "site:therecord.media bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "Krebs on Security",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:krebsonsecurity.com money laundering",
+        "site:krebsonsecurity.com fraud charged",
+        "site:krebsonsecurity.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "Payments Dive",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:paymentsdive.com money laundering",
+        "site:paymentsdive.com fraud charged",
+        "site:paymentsdive.com bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "The Block",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:theblock.co money laundering",
+        "site:theblock.co fraud charged",
+        "site:theblock.co bribery"
+      ],
+      "output_section": "US - News",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "BBC",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:bbc.com money laundering",
+        "site:bbc.com fraud charged",
+        "site:bbc.com bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "The Guardian",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:theguardian.com money laundering",
+        "site:theguardian.com fraud charged",
+        "site:theguardian.com bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "Al Jazeera",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:aljazeera.com money laundering",
+        "site:aljazeera.com fraud charged",
+        "site:aljazeera.com bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "South China Morning Post",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:scmp.com money laundering",
+        "site:scmp.com fraud charged",
+        "site:scmp.com bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "The Straits Times",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:straitstimes.com money laundering",
+        "site:straitstimes.com fraud charged",
+        "site:straitstimes.com bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "CNA",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:channelnewsasia.com money laundering",
+        "site:channelnewsasia.com fraud charged",
+        "site:channelnewsasia.com bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "The Globe and Mail",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:theglobeandmail.com money laundering",
+        "site:theglobeandmail.com fraud charged",
+        "site:theglobeandmail.com bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "ABC News Australia",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:abc.net.au money laundering",
+        "site:abc.net.au fraud charged",
+        "site:abc.net.au bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
+    },
+    {
+      "name": "InSight Crime",
+      "category": "Trusted Outlets",
+      "type": "news_query",
+      "queries": [
+        "site:insightcrime.org money laundering",
+        "site:insightcrime.org fraud charged",
+        "site:insightcrime.org bribery"
+      ],
+      "output_section": "International",
+      "max_items": 4,
+      "title_keywords": true
     }
   ]
 }

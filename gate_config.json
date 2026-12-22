@@ -1,5 +1,5 @@
 {
   "min_stories": 20,
   "max_broken_link_percent": 10,
-  "min_sources_reached": 50
+  "min_sources_reached": 68
 }

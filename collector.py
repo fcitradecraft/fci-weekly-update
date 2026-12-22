@@ -49,6 +49,12 @@ WINDOW_DAYS = 45  # rolling freshness window for a weekly briefing
 UNKNOWN_DATE = "Date unavailable"
 # Sources whose page could not be loaded in this run (reported at the end).
 FAILED_SOURCES = []
+# From sources.json "outlets": news sites ranked right after official releases, and
+# sites whose stories are dropped (clickbait, ad farms). Filled by load_sources().
+TRUSTED_OUTLETS = []
+BLOCKED_OUTLETS = []
+# How much a trusted outlet's copy is preferred when several outlets cover one event.
+TRUSTED_PRIORITY_BONUS = 6
 BING_NEWS_RSS = "https://www.bing.com/news/search?q={query}&format=RSS"
 FEDERAL_REGISTER_API = "https://www.federalregister.gov/api/v1/documents.json"
 # Hosts that only redirect to the real article. Links through these broke inside
@@ -149,6 +155,9 @@ US_MARKERS = US_STATES + (
     "U.S.", "US", "USA", "United States", "American", "Americans", "Treasury", "FinCEN",
     "OFAC", "DOJ", "FBI", "SEC", "IRS", "Justice Department", "Department of Justice",
     "federal", "Federal", "Congress", "Senate", "Mass.", "Pa.", "Ga.",
+    "NJ", "N.J.", "N.Y.", "NYC", "Calif.", "Fla.", "Ill.", "Mich.", "Tenn.", "Ariz.", "Colo.",
+    "Conn.", "Md.", "Va.", "Minn.", "Wis.", "Okla.", "Ky.", "La.", "Ala.", "Nev.", "Ore.",
+    "N.C.", "S.C.", "D.C.",
 )
 # Charges that exist only in US federal law: they mark a story as a US case even
 # when the only place it names is foreign (a Minnesota fraud that paid for a Kenya resort).
@@ -184,6 +193,9 @@ INVALID_LINK_PATTERNS = (
     "/topic/",
     "/topics/",
     "/author/",
+    "/authors/",
+    "/sections/",
+    "/convert/",
     "/about",
     "/contact",
     "/careers",
@@ -204,6 +216,13 @@ INVALID_LINK_PATTERNS = (
     "/ofac-sanctions-list",
     "/sdn",
     "/faqs/",
+)
+# Pages a search result can point at that are not one article (digests, topic pages,
+# price converters). Narrower than INVALID_LINK_PATTERNS, which would also catch
+# article addresses such as /about-the-raid.
+FEED_NON_ARTICLE_PATTERNS = (
+    "/newsletter", "/newsletters/", "/tag/", "/tags/", "/topic/", "/topics/",
+    "/category/", "/sections/", "/author/", "/authors/", "/convert/",
 )
 US_HOST_PATTERNS = (
     "fincen.gov",
@@ -352,6 +371,10 @@ def load_sources():
     if not sources:
         raise ValueError("No sources found in sources.json")
 
+    outlets = data.get("outlets", {})
+    TRUSTED_OUTLETS[:] = [d.lower() for d in outlets.get("trusted", [])]
+    BLOCKED_OUTLETS[:] = [d.lower() for d in outlets.get("blocked", [])]
+
     keyword_sets = data.get("keyword_sets", {})
     for source in sources:
         set_name = source.get("keyword_set")
@@ -383,6 +406,10 @@ def matches_keywords(source, *texts):
     keywords = source.get("keywords")
     if not keywords:
         return True
+    if source.get("title_keywords"):
+        # The headline itself must name the crime (trusted-outlet searches, which
+        # otherwise return any story that mentions fraud in passing).
+        combined = texts[0] or ""
     return any(
         re.search(rf"(?<![A-Za-z0-9]){re.escape(word)}(?![A-Za-z0-9])", combined, re.IGNORECASE)
         for word in keywords
@@ -437,6 +464,14 @@ def foreign_url_section(link):
     return any(folder in places for folder in folders)
 
 
+def foreign_outlet_name(hostname):
+    """True when the outlet's site name contains a foreign place (manilastandard.net)."""
+    labels = hostname.split(".")
+    site = labels[-2] if len(labels) >= 2 else hostname
+    places = {place.lower().replace(" ", "") for place in FOREIGN_MARKERS if len(place) >= 4}
+    return any(place in site for place in places)
+
+
 def route_section(source, title, summary, hostname, link=""):
     """
     Pick the output section for one item. The source's section is the default,
@@ -444,8 +479,8 @@ def route_section(source, title, summary, hostname, link=""):
     - a US regulator's own release goes to "US - Regulatory", a prosecutor's
       (DOJ, IRS-CI) to "US - News", whichever search found it;
     - a news story in a US section moves to "International" when the outlet has
-      a foreign country domain, or the story (or its URL folder) names a foreign
-      place and nothing marks it as a US case.
+      a foreign country domain, or the outlet's name, the story or its URL folder
+      names a foreign place and nothing marks it as a US case.
     """
     section = get_source_region(source)
     if any(host_matches(hostname, h) for h in US_REGULATORY_HOSTS):
@@ -459,7 +494,13 @@ def route_section(source, title, summary, hostname, link=""):
     if len(labels) >= 2 and labels[-1] not in GENERIC_TLDS:
         return "International"
     text = _NATIONALITY_OF_PERSON.sub(" ", f"{title} {summary[:400]}")
-    is_foreign = foreign_url_section(link) or mentions_any(text, FOREIGN_MARKERS)
+    # Brazil, Mexico, Nigeria and Australia have "federal police" too.
+    text = re.sub(r"\b[Ff]ederal [Pp]olice\b", " ", text)
+    is_foreign = (
+        foreign_outlet_name(hostname)
+        or foreign_url_section(link)
+        or mentions_any(text, FOREIGN_MARKERS)
+    )
     if is_foreign and not mentions_any(text, US_MARKERS + US_LEGAL_MARKERS):
         return "International"
     return section
@@ -564,7 +605,7 @@ def parse_feed_entries(feed_url, source, issue_date, limit, session=None, conten
         if is_bing_news:
             link = extract_bing_news_url(link)
 
-        if not is_safe_link(link):
+        if not is_safe_link(link) or any(p in link.lower() for p in FEED_NON_ARTICLE_PATTERNS):
             continue
 
         if not matches_keywords(source, title, summary):
@@ -786,13 +827,18 @@ def is_within_window(date_string):
         return True
 
 
-def build_news_query_url(source):
+def is_outlet(hostname, outlets):
+    """True when hostname belongs to one of the listed outlet domains."""
+    return any(host_matches(hostname, domain) for domain in outlets)
+
+
+def build_news_query_url(query):
     """
-    Construct a Bing News RSS URL from a news_query source's query string.
+    Construct a Bing News RSS URL from one search query.
     Explicit OR operators are stripped — Bing News RSS returns zero results
     when the query contains boolean OR syntax.
     """
-    query = re.sub(r"\s+OR\s+", " ", source.get("query", ""))
+    query = re.sub(r"\s+OR\s+", " ", query)
     return BING_NEWS_RSS.format(query=url_quote(query))
 
 
@@ -1041,6 +1087,9 @@ def build_item(source, title, link, summary, date, priority=0):
     # Sections rank by tier first, then newest, so a primary-source item is never
     # crowded out by secondary coverage of the same development.
     tier = 1
+    trusted = is_outlet(hostname, TRUSTED_OUTLETS)
+    if trusted:
+        priority += TRUSTED_PRIORITY_BONUS
     if any(domain in hostname for domain in OFFICIAL_DOMAINS):
         priority += 15
         tier = 2
@@ -1066,6 +1115,7 @@ def build_item(source, title, link, summary, date, priority=0):
         "source_type": source.get("type", "web").replace("-", " ").title(),
         "priority": priority,
         "tier": tier,
+        "trusted": trusted,
     }
 
 
@@ -1144,15 +1194,23 @@ def fetch_source_items(source, issue_date, session):
     source_type = source.get("type")
 
     if source_type == "news_query":
-        feed_url = build_news_query_url(source)
-        response = safe_request(session, feed_url, retries=1)
-        # When Bing turns a script away it can answer with a normal web page, not a feed.
-        if response is None or not feedparser.parse(response.content).version:
+        # "queries" (a list) runs several searches for one source, e.g. one outlet;
+        # the source counts as failed only when every search fails.
+        queries = source.get("queries") or [source.get("query", "")]
+        items, reached = [], False
+        for query in queries:
+            feed_url = build_news_query_url(query)
+            response = safe_request(session, feed_url, retries=1)
+            # When Bing turns a script away it can answer with a normal web page, not a feed.
+            if response is None or not feedparser.parse(response.content).version:
+                continue
+            reached = True
+            items += parse_feed_entries(
+                feed_url, source, issue_date, max_items, session, content=response.content
+            )
+        if not reached:
             FAILED_SOURCES.append(source["name"])
-            return []
-        return parse_feed_entries(
-            feed_url, source, issue_date, max_items, session, content=response.content
-        )
+        return items
 
     if source_type == "federal_register":
         return fetch_federal_register_items(source, max_items, session)
@@ -1234,7 +1292,8 @@ def is_near_duplicate(words, seen_word_sets, threshold=0.8):
 
 _DICTIONARY_FILE = BASE_DIR / "words.txt"
 _ENGLISH_WORDS = None
-_NAME_TOKEN = re.compile(r"[A-Z][A-Za-z\-]*[A-Za-z]")
+# Letters include accented ones (Vučević, Müller).
+_NAME_TOKEN = re.compile(r"[A-ZÀ-ÖØ-ÞĀ-ž][^\W\d_]*(?:-[^\W\d_]+)*")
 # Officials named across many unrelated releases (not tied to one event).
 _COMMON_OFFICIALS = {"Hochul", "Bessent", "Trump", "Biden", "Gould", "Powell", "Atkins"}
 
@@ -1343,24 +1402,46 @@ def large_amounts(text):
     return amounts
 
 
+# "Block Inc.", "Apple Corp.": the word before a company suffix is a name even when
+# it is also a dictionary word.
+_FIRM_NAME = re.compile(r"\b([A-Z][A-Za-z]+),? (?:Inc|Corp|LLC|Ltd|plc|PLC)\b")
+# A dollar amount this large, rounded to three figures, in two stories published within
+# SAME_AMOUNT_DAYS is one event ($964M and $964.4 million; $319B and $319 billion).
+MIN_SHARED_AMOUNT = 100  # $ million
+SAME_AMOUNT_DAYS = 7
+# Headline words two stories from the same outlet must share to count as one story.
+SAME_OUTLET_TITLE_WORDS = 5
+
+
+def three_figures(value):
+    """Round to three significant figures, so $964.4 million matches $964M."""
+    return float(f"{value:.3g}")
+
+
+def firm_names(text):
+    return {name.lower() for name in _FIRM_NAME.findall(text)}
+
+
 def event_details(item, ordinary_words):
     """Collect the facts used to tell whether two items report the same event."""
     title = item["full_title"]
     summary = _OFFICIAL_TITLE_AND_NAME.sub(" ", item["full_summary"])
     text = f"{title} {summary}"
-    title_names = name_tokens(title, ordinary_words)
+    title_names = name_tokens(title, ordinary_words) | firm_names(title)
     return {
         "date": sort_date_value(item["date"]),
         "text": text.lower(),
         "title_words": title_words(title),
         "title_names": title_names,
-        "names": title_names | name_tokens(summary, ordinary_words),
+        "names": title_names | name_tokens(summary, ordinary_words) | firm_names(summary),
         "phrases": {
             phrase.lower() for phrase in _PROPER_PHRASE.findall(summary)
             if not {w for w in phrase.split() if w[0].isupper()}
             & (_INSTITUTION_WORDS | _PLACE_WORDS | _MONTHS)
         },
         "amounts": large_amounts(text),
+        "summary_key": summary.lower()[:100] if len(summary) >= 60 else None,
+        "big_amounts": {three_figures(a) for a in large_amounts(text) if a >= MIN_SHARED_AMOUNT},
         "official": item["tier"] == 2,
         "host": urlparse(item["link"]).netloc.lower(),
         "laws": {law for law in LAW_NAMES if mentions_any(title, (law,))},
@@ -1372,6 +1453,7 @@ def is_same_event(a, b):
     """
     True when two items report the same event:
     - one name in both headlines (Entain, MEXC), or two names anywhere; or
+    - the same dollar amount of $100 million or more, within SAME_AMOUNT_DAYS; or
     - published within SAME_EVENT_DAYS of each other, and sharing
       one name plus three headline words, or a case name (Feeding Our Future),
       or the same large dollar amount in the same US state.
@@ -1381,6 +1463,15 @@ def is_same_event(a, b):
     """
     if a["title_names"] & b["title_names"]:
         return True
+    if (
+        a["host"] == b["host"]
+        and not a["official"]
+        and len(a["title_words"] & b["title_words"]) >= SAME_OUTLET_TITLE_WORDS
+        and abs((a["date"] - b["date"]).days) <= 3
+    ):
+        return True  # one outlet's two versions of a story (AP US and world desks)
+    if a["summary_key"] and a["summary_key"] == b["summary_key"]:
+        return True  # one outlet's article and video page with the same blurb
     if a["official"] and b["official"]:
         return bool(
             a["host"] == b["host"]
@@ -1390,7 +1481,12 @@ def is_same_event(a, b):
     shared_names = a["names"] & b["names"]
     if len(shared_names) >= 2:
         return True
-    if datetime.min in (a["date"], b["date"]) or abs((a["date"] - b["date"]).days) > SAME_EVENT_DAYS:
+    if datetime.min in (a["date"], b["date"]):
+        return False
+    days_apart = abs((a["date"] - b["date"]).days)
+    if a["big_amounts"] & b["big_amounts"] and days_apart <= SAME_AMOUNT_DAYS:
+        return True
+    if days_apart > SAME_EVENT_DAYS:
         return False
     if shared_names and len(a["title_words"] & b["title_words"]) >= 3:
         return True
@@ -1423,7 +1519,8 @@ def section_rank(item):
     """
     Order within a section: newest week first, with official agency items
     counted OFFICIAL_RANK_BONUS_WEEKS newer; within a week, official before news,
-    news before aggregator/commentary copies; then newest date. Undated items go last.
+    news before aggregator/commentary copies, trusted outlets before other news;
+    then newest date. Undated items go last.
     """
     date = sort_date_value(item["date"])
     if date == datetime.min:
@@ -1432,7 +1529,9 @@ def section_rank(item):
         weeks_old = (datetime.now() - date).days // 7
         if item["tier"] == 2:
             weeks_old = max(0, weeks_old - OFFICIAL_RANK_BONUS_WEEKS)
-    return (weeks_old, -item["tier"], -date.toordinal(), -item["priority"])
+    return (
+        weeks_old, -item["tier"], -item.get("trusted", False), -date.toordinal(), -item["priority"]
+    )
 
 
 def limit_items_for_widget(items):
@@ -1440,7 +1539,11 @@ def limit_items_for_widget(items):
     Apply the freshness filter, drop duplicates, then pick each section's items.
     Items with unknown dates are kept but sort below confirmed-recent ones.
     """
-    items = [item for item in items if is_within_window(item["date"])]
+    items = [
+        item for item in items
+        if is_within_window(item["date"])
+        and not is_outlet(urlparse(item["link"]).netloc.lower(), BLOCKED_OUTLETS)
+    ]
 
     # Lower-case words seen anywhere in the collected text also count as ordinary
     # words (for words missing from the dictionary).

@@ -121,13 +121,14 @@ def load_articles():
 
 # ---- Research and writing ------------------------------------------------
 
-def ask(client, messages, container=None, output_format=None):
+def ask(client, messages, container=None, output_format=None,
+        prompts=("newsletter_instructions.md", "voice.md")):
     """
     Send the conversation and return (final message, container id). Long research turns
     pause; the paused reply is added to messages and the request sent again.
     """
     system = "\n".join(
-        (PROMPTS_DIR / name).read_text(encoding="utf-8") for name in ("newsletter_instructions.md", "voice.md")
+        (PROMPTS_DIR / name).read_text(encoding="utf-8") for name in prompts
     )
     for _ in range(MAX_RESUMES):
         options = dict(FALLBACK)

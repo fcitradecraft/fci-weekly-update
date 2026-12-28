@@ -1,23 +1,9 @@
 name: Monthly newsletter draft
 
 on:
-  schedule:
-    # GitHub's timer can run late or skip a time, so there are several tries, away from the busy
-    # top of the hour. Once one succeeds, the later ones stop at the first job. The 1st, Pacific.
-    - cron: "43 5 1 * *"
-      timezone: America/Los_Angeles
-    - cron: "37 6 1 * *"
-      timezone: America/Los_Angeles
-    - cron: "52 7 1 * *"
-      timezone: America/Los_Angeles
-    - cron: "17 9 1 * *"
-      timezone: America/Los_Angeles
-    - cron: "23 12 1 * *"
-      timezone: America/Los_Angeles
-  workflow_dispatch:
+  workflow_dispatch: # the button, or timer.gs in Google Apps Script
 
 permissions:
-  actions: read # see whether today's draft is already made
   contents: read
   issues: write # report a problem
 
@@ -27,29 +13,7 @@ env:
   TZ: America/Los_Angeles
 
 jobs:
-  check: # is it already done today? The button always runs.
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      go: ${{ steps.today.outputs.go }}
-    steps:
-      - id: today
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          EVENT: ${{ github.event_name }}
-        run: |
-          since=$(date -u -d "$(date +%F) 00:00 $(date +%z)" +%FT%TZ)
-          done=0
-          if [ "$EVENT" = "schedule" ]; then
-            done=$(gh run list --workflow monthly.yml --branch main --status success --created ">=$since" --json databaseId --jq length || echo 0)
-          fi
-          echo "Successful runs since $since: $done"
-          if [ "$done" = "0" ]; then echo "go=true"; else echo "go=false"; fi >> "$GITHUB_OUTPUT"
-
   draft:
-    needs: check
-    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

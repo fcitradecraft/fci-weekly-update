@@ -1,23 +1,9 @@
 name: Weekly issue
 
 on:
-  schedule:
-    # GitHub's timer can run late or skip a time, so there are several tries, away from the busy
-    # top of the hour. Once one succeeds, the later ones stop at the first job. Mondays, Pacific.
-    - cron: "43 5 * * 1"
-      timezone: America/Los_Angeles
-    - cron: "37 6 * * 1"
-      timezone: America/Los_Angeles
-    - cron: "52 7 * * 1"
-      timezone: America/Los_Angeles
-    - cron: "17 9 * * 1"
-      timezone: America/Los_Angeles
-    - cron: "23 12 * * 1"
-      timezone: America/Los_Angeles
-  workflow_dispatch:
+  workflow_dispatch: # the button, or timer.gs in Google Apps Script
 
 permissions:
-  actions: read # see whether today's issue is already out
   contents: write # commit the issue
   pages: write # publish the site
   id-token: write # required by deploy-pages
@@ -34,29 +20,7 @@ defaults:
     shell: bash # stops on an error inside a pipe
 
 jobs:
-  check: # is it already done today? The button always runs.
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      go: ${{ steps.today.outputs.go }}
-    steps:
-      - id: today
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          EVENT: ${{ github.event_name }}
-        run: |
-          since=$(date -u -d "$(date +%F) 00:00 $(date +%z)" +%FT%TZ)
-          done=0
-          if [ "$EVENT" = "schedule" ]; then
-            done=$(gh run list --workflow weekly.yml --branch main --status success --created ">=$since" --json databaseId --jq length || echo 0)
-          fi
-          echo "Successful runs since $since: $done"
-          if [ "$done" = "0" ]; then echo "go=true"; else echo "go=false"; fi >> "$GITHUB_OUTPUT"
-
   publish:
-    needs: check
-    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: github-pages
@@ -109,7 +73,7 @@ jobs:
         if: failure()
         run: |
           {
-            echo "This week's issue was not published on this try. The last one is still live. Any tries left today run on their own."
+            echo "This week's issue was not published. The last one is still live. To try again, use Run workflow."
             echo
             if [ -s report.txt ]; then cat report.txt; else echo "The run stopped with an error before the checks finished."; fi
             echo

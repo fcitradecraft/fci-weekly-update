@@ -6,7 +6,7 @@
     {
       "title": "FDIC Publishes November Enforcement Actions",
       "full_title": "FDIC Publishes November Enforcement Actions",
-      "full_summary": "WASHINGTON - The Federal Deposit Insurance Corporation (FDIC) today published a list of orders of administrative enforcement actions taken against banks and individuals in November 2026. There are no ...",
+      "full_summary": "The FDIC today published a list of orders of administrative enforcement actions taken against banks and individuals in November 2026.",
       "source": "FDIC Press Releases",
       "date": "2026-12-27",
       "category": "US - Regulatory",
@@ -174,16 +174,6 @@
       "tier": 1
     },
     {
-      "title": "Police Blotter: Lowell man gets 4 years in bank fraud ring",
-      "full_title": "Police Blotter: Lowell man gets 4 years in bank fraud ring",
-      "full_summary": "A Lowell man was sentenced in federal court in Boston for his role in a multi-million-dollar scheme to defraud banks in Massachusetts, Connecticut and Rhode Island. Plus: BPD 24-hour arrest report.",
-      "source": "Financial Fraud Prosecutions",
-      "date": "2026-12-27",
-      "category": "US - News",
-      "link": "https://www.bostonherald.com/2026/12/27/lowell-man-gets-4-years-in-bank-fraud-ring/",
-      "tier": 1
-    },
-    {
       "title": "Hawaiʻi Businessman Pflueger Seeks Trump Pardon For Tax Fraud",
       "full_title": "Hawaiʻi Businessman Pflueger Seeks Trump Pardon For Tax Fraud",
       "full_summary": "A Hawaiʻi businessman convicted more than a decade ago for federal tax fraud has hired a well-connected lobbyist to help him seek a presidential pardon from Donald Trump.",
@@ -254,6 +244,16 @@
       "tier": 1
     },
     {
+      "title": "SantaCon organizer pleads guilty to lesser tax charge in fraud case",
+      "full_title": "SantaCon organizer pleads guilty to lesser tax charge in fraud case",
+      "full_summary": "Former SantaCon promoter Stefan Pildes was accused of skimming Christmas-themed charity drive funds for lavish personal expenses.",
+      "source": "Courthouse News",
+      "date": "2026-12-22",
+      "category": "US - News",
+      "link": "https://www.courthousenews.com/santacon-organizer-pleads-guilty-to-lesser-tax-charge-in-fraud-case",
+      "tier": 1
+    },
+    {
       "title": "We Found the Crypto Wallets Used to Funnel Hundreds of Millions to Trump and His Sons",
       "full_title": "We Found the Crypto Wallets Used to Funnel Hundreds of Millions to Trump and His Sons",
       "full_summary": "ProPublica is a nonprofit newsroom that investigates abuses of power. Sign up to receive our biggest stories as soon as they’re published. These highlights were written by the reporters and editors ...",
@@ -262,16 +262,6 @@
       "category": "US - News",
       "link": "https://www.propublica.org/article/trump-crypto-transactions-world-liberty-financial",
       "tier": 1
-    },
-    {
-      "title": "SantaCon organizer pleads guilty to tax fraud",
-      "full_title": "SantaCon organizer pleads guilty to tax fraud",
-      "full_summary": "United States Attorney for the Southern District of New York, Jamie McDonald, announced today that Stefan Pildes, the former organizer of SantaCon, pled guilty to a Superseding Information charging ...",
-      "source": "IRS Criminal Investigation Press Releases",
-      "date": "2026-12-21",
-      "category": "US - News",
-      "link": "https://www.irs.gov/compliance/criminal-investigation/santacon-organizer-pleads-guilty-to-tax-fraud",
-      "tier": 2
     },
     {
       "title": "Global Wound Care Medical Group Enters $525M Settlement to Resolve False Claims Act Allegations",
@@ -304,23 +294,33 @@
       "tier": 2
     },
     {
-      "title": "Pittsford woman sentenced for $20 million check kiting scheme",
-      "full_title": "Pittsford woman sentenced for $20 million check kiting scheme",
-      "full_summary": "Rochester, NY – U.S. Attorney Michael DiGiacomo announced today that Katherine Mott-Formicola of Pittsford, NY, who was convicted of financial institution fraud and money laundering, was sentenced to ...",
-      "source": "IRS Criminal Investigation Press Releases",
-      "date": "2026-12-15",
-      "category": "US - News",
-      "link": "https://www.irs.gov/compliance/criminal-investigation/pittsford-woman-sentenced-for-20-million-check-kiting-scheme",
-      "tier": 2
-    },
-    {
-      "title": "Four defendants sentenced to total of 143 months in prison and $10.2 million in restitution for roles in Feeding Our Fu…",
-      "full_title": "Four defendants sentenced to total of 143 months in prison and $10.2 million in restitution for roles in Feeding Our Future fraud scheme",
-      "full_summary": "MINNEAPOLIS – United States Attorney Daniel N. Rosen announced that four defendants were sentenced to a total of 143 months in prison for their roles in the $250 million fraud scheme that exploited a ...",
+      "title": "IRS-CI identifies $13.5 billion in financial crimes in FY2026, achieves 90% conviction rate",
+      "full_title": "IRS-CI identifies $13.5 billion in financial crimes in FY2026, achieves 90% conviction rate",
+      "full_summary": "Washington – IRS Criminal Investigation identified $13.5 billion in tax fraud and other financial crimes during fiscal year 2026, according to its annual report PDF released Friday. The agency ...",
       "source": "IRS Criminal Investigation Press Releases",
       "date": "2026-12-10",
       "category": "US - News",
-      "link": "https://www.irs.gov/compliance/criminal-investigation/four-defendants-sentenced-to-total-of-143-months-in-prison-and-10-point-2-million-in-restitution-for-roles-in-feeding-our-future-fraud-scheme",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/irs-ci-identifies-13-point-5-billion-in-financial-crimes-in-fy2026-achieves-90-conviction-rate",
+      "tier": 2
+    },
+    {
+      "title": "Homeland Security Task Force investigation leads to charges against seven in Texas elder fraud and gold bar scheme",
+      "full_title": "Homeland Security Task Force investigation leads to charges against seven in Texas elder fraud and gold bar scheme",
+      "full_summary": "Wichita Falls, TX – United States Attorney Ryan Raybould announced that a federal grand jury returned a superseding indictment Dec. 8 charging seven defendants for their alleged roles in a scheme that ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-08",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/homeland-security-task-force-investigation-leads-to-charges-against-seven-in-texas-elder-fraud-and-gold-bar-scheme",
+      "tier": 2
+    },
+    {
+      "title": "Six defendants indicted for facilitating large-scale money laundering organization",
+      "full_title": "Six defendants indicted for facilitating large-scale money laundering organization",
+      "full_summary": "San Francisco – In an indictment unsealed today, a federal grand jury has charged six defendants with money laundering conspiracy, conspiracy to distribute marijuana, unlawful possession of identity ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-08",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/six-defendants-indicted-for-facilitating-large-scale-money-laundering-organization",
       "tier": 2
     },
     {
@@ -334,6 +334,16 @@
       "tier": 1
     },
     {
+      "title": "BOV announces data breach after suspending services over cyberattack fears",
+      "full_title": "BOV announces data breach after suspending services over cyberattack fears",
+      "full_summary": "Bank of Valletta (BOV) has confirmed a breach of customer data after suspending some of its services late Sunday following a suspected cybersecurity incident. In a statement to the market, the bank ...",
+      "source": "Financial Sector Cyber Incidents",
+      "date": "2026-12-28",
+      "category": "International",
+      "link": "https://timesofmalta.com/article/bov-announces-data-breach-suspending-services-cyberattack-fears.1139159",
+      "tier": 1
+    },
+    {
       "title": "UAE leads MENAFATF through year of unprecedented global engagement, regional action against fraud",
       "full_title": "UAE leads MENAFATF through year of unprecedented global engagement, regional action against fraud",
       "full_summary": "During its 2026 presidency of the Middle East and North Africa Financial Action Task Force (MENAFATF), the UAE raised the region’s international profile in combating financial crime, helped members ...",
@@ -341,16 +351,6 @@
       "date": "2026-12-28",
       "category": "International",
       "link": "https://www.wam.ae/en/article/c3z9m5f-uae-leads-menafatf-through-year-unprecedented",
-      "tier": 1
-    },
-    {
-      "title": "Used car salesman unknowingly linked to demerit points scam promoted by non-existent lawyer",
-      "full_title": "Used car salesman unknowingly linked to demerit points scam promoted by non-existent lawyer",
-      "full_summary": "A used car dealer in Cairns and a fraudulent demerit point scheme shared the same phone number. Calling it exposed a scam hidden within a tangled web of AI deepfakes.",
-      "source": "ABC News Australia",
-      "date": "2026-12-27",
-      "category": "International",
-      "link": "https://www.abc.net.au/news/2026-12-28/car-salesman-unknowingly-linked-to-demerit-points-scam/107397856",
       "tier": 1
     },
     {

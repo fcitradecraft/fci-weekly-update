@@ -7,7 +7,7 @@ Claude follows are in prompts/weekly_posts.md.
 import base64
 import json
 import sys
-from datetime import date, timedelta
+from datetime import date
 from email.message import EmailMessage
 
 import anthropic
@@ -18,9 +18,9 @@ from newsletter import ISSUES_DIR, NewsletterError, ask, gmail, gmail_session, l
 def build_request(today, articles):
     """Return (kind, request): this week's news one week, one of Rio's own pieces the next."""
     week = today.toordinal() // 7
-    articles = [a for a in articles if (a["date"] or "") >= str(today - timedelta(days=365))]
+    articles = sorted(articles, key=lambda a: a["date"] or "", reverse=True)[:15]  # the newest 15, in turn
     if week % 2 and articles:
-        item = articles[week // 2 % len(articles)]
+        item = articles[-(week // 2) % len(articles)]
         lines = ["Write about this piece of Rio's own work:",
                  f"[{item['type']}] {item['title']} | {item['publication']} | {item['date'] or 'undated'}", item["url"]]
         if item.get("quote"):

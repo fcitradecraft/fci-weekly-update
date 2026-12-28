@@ -15,6 +15,9 @@ widget that loads the latest issue, is in [SETUP.md](SETUP.md).
 4. Pass: the issue is saved in `issues/<date>/` and published. Fail: the last issue stays
    live and a GitHub Issue says why
 
+5. `weekly_posts.py` leaves a LinkedIn post and a website post in Gmail Drafts, one week from
+   the news and the next from Rio's own articles and appearances (`prompts/weekly_posts.md`)
+
 **Monthly newsletter draft** (the 1st between 5 and 6 am Pacific, started by `timer.gs`, or the button):
 `newsletter.py` reads last month's issues. Claude picks two stories, opens the original
 sources and writes the newsletter. Each quote and figure is looked up again in its source,

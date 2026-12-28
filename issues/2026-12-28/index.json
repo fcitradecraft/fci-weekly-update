@@ -1,0 +1,487 @@
+{
+  "issue_date": "2026-12-28",
+  "sources_monitored": 86,
+  "failed_sources": [],
+  "stories": [
+    {
+      "title": "FDIC Publishes November Enforcement Actions",
+      "full_title": "FDIC Publishes November Enforcement Actions",
+      "full_summary": "WASHINGTON - The Federal Deposit Insurance Corporation (FDIC) today published a list of orders of administrative enforcement actions taken against banks and individuals in November 2026. There are no ...",
+      "source": "FDIC Press Releases",
+      "date": "2026-12-27",
+      "category": "US - Regulatory",
+      "link": "https://www.fdic.gov/news/press-releases/2026/fdic-publishes-november-enforcement-actions",
+      "tier": 2
+    },
+    {
+      "title": "Rule: Whistleblower Incentives and Protections",
+      "full_title": "Rule: Whistleblower Incentives and Protections",
+      "full_summary": "FinCEN is issuing this final rule to establish a whistleblower program that offers incentives and protections to encourage individuals who have information about potential violations of the Bank Secrecy Act, International Emergency Economic Powers Act, Trading With the Enemy Act of 1917, and Foreign Narcotics Kingpin Designation Act to voluntarily report such information in support of the U.S. government's efforts to safeguard the financial system from illicit use, promote national security, and combat money laundering, terrorist financing, proliferation financing, and related crimes. The final rule sets out the procedures for submitting information and requests for payment of an award by FinCEN, the process and criteria for FinCEN to adjudicate award applications, and certain protections afforded to applicable whistleblowers.",
+      "source": "Federal Register: FinCEN",
+      "date": "2026-12-23",
+      "category": "US - Regulatory",
+      "link": "https://www.federalregister.gov/documents/2026/12/23/2026-26205/whistleblower-incentives-and-protections",
+      "tier": 2
+    },
+    {
+      "title": "Treasury Issues GENIUS Act Final Rule Providing Clarity for State-level Regulatory Regimes and Establishing a Transitio…",
+      "full_title": "Treasury Issues GENIUS Act Final Rule Providing Clarity for State-level Regulatory Regimes and Establishing a Transitional Safe Harbor",
+      "full_summary": "WASHINGTON – Today, the U.S. Department of the Treasury published a final rule advancing the GENIUS Act’s goal of enabling stablecoin issuers to pursue a Federal or State regulatory pathway and ensuring a smooth transition for existing businesses. The final rule establishes principles for …",
+      "source": "Treasury Press Releases",
+      "date": "2026-12-23",
+      "category": "US - Regulatory",
+      "link": "https://home.treasury.gov/news/press-releases/sb0721/",
+      "tier": 2
+    },
+    {
+      "title": "Temporary, Limited Exceptive Relief for Certain Beneficial Ownership Information Reports and FinCEN ID Submissions",
+      "full_title": "Temporary, Limited Exceptive Relief for Certain Beneficial Ownership Information Reports and FinCEN ID Submissions",
+      "full_summary": "FinCEN - Financial Crimes Enforcement Network",
+      "source": "FinCEN News",
+      "date": "2026-12-23",
+      "category": "US - Regulatory",
+      "link": "https://www.fincen.gov/news/news-releases/temporary-limited-exceptive-relief-certain-beneficial-ownership-information-reports-fincen-id-submissions/",
+      "tier": 2
+    },
+    {
+      "title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million…",
+      "full_title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
+      "full_summary": "The Securities and Exchange Commission today charged Holmdel, New Jersey-based Broad Street Capital Markets LLC, its founder and CEO Andrew Adderly, as well as registered Huntingdon Valley, Pennsylvania-based investment adviser SRN Advisors LLC and its…",
+      "source": "SEC Press Releases",
+      "date": "2026-12-21",
+      "category": "US - Regulatory",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+      "tier": 2
+    },
+    {
+      "title": "Treasury Press Release: Treasury Takes Final Step to Begin Whistleblower Awards",
+      "full_title": "Treasury Press Release: Treasury Takes Final Step to Begin Whistleblower Awards",
+      "full_summary": "Today, the U.S. Department of the Treasury’s Financial Crimes Enforcement Network (FinCEN) finalized a rule to operationalize financial awards for…",
+      "source": "FinCEN News",
+      "date": "2026-12-21",
+      "category": "US - Regulatory",
+      "link": "https://www.fincen.gov/news/news-releases/treasury-press-release-treasury-takes-final-step-begin-whistleblower-awards/",
+      "tier": 2
+    },
+    {
+      "title": "Treasury Press Release: FinCEN Analysis Reveals $319 Billion Linked to Identity-Related Suspicious Activity",
+      "full_title": "Treasury Press Release: FinCEN Analysis Reveals $319 Billion Linked to Identity-Related Suspicious Activity",
+      "full_summary": "Today, the U.S. Department of the Treasury’s Financial Crimes Enforcement Network (FinCEN) issued a Financial Trend Analysis identifying $319 billion linked to…",
+      "source": "FinCEN News",
+      "date": "2026-12-18",
+      "category": "US - Regulatory",
+      "link": "https://www.fincen.gov/news/news-releases/treasury-press-release-fincen-analysis-reveals-319-billion-linked-identity-related-suspicious-activity/",
+      "tier": 2
+    },
+    {
+      "title": "OCC Announces Enforcement Actions for December 2026",
+      "full_title": "OCC Announces Enforcement Actions for December 2026",
+      "full_summary": "The Office of the Comptroller of the Currency (OCC) today released enforcement actions for December 2026.",
+      "source": "OCC News Releases",
+      "date": "2026-12-17",
+      "category": "US - Regulatory",
+      "link": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-118.html",
+      "tier": 2
+    },
+    {
+      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "full_title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "full_summary": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "source": "Federal Reserve Enforcement Actions",
+      "date": "2026-12-17",
+      "category": "US - Regulatory",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+      "tier": 2
+    },
+    {
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "full_title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "full_summary": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "source": "Federal Reserve Enforcement Actions",
+      "date": "2026-12-17",
+      "category": "US - Regulatory",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+      "tier": 2
+    },
+    {
+      "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Elec…",
+      "full_title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
+      "full_summary": "The Securities and Exchange Commission today announced settled charges against RTW Investments LP, a registered investment adviser, for failing to disclose significant beneficial ownership positions in Masimo Corporation that it acquired for the purpose…",
+      "source": "SEC Press Releases",
+      "date": "2026-12-16",
+      "category": "US - Regulatory",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+      "tier": 2
+    },
+    {
+      "title": "Treasury Sanctions Corruption-Fueled Bahamian Drug Trafficking Network Threatening the United States",
+      "full_title": "Treasury Sanctions Corruption-Fueled Bahamian Drug Trafficking Network Threatening the United States",
+      "full_summary": "Just 50 Miles from Florida, Drug Traffickers and Corrupt Officials Exploited Positions of Public Trust to Facilitate the Flow of Cocaine into the United States WASHINGTON—Today, the Department of the Treasury’s Office of Foreign Assets Control (OFAC) sanctioned 17 individuals and six entities …",
+      "source": "Treasury Press Releases",
+      "date": "2026-12-16",
+      "category": "US - Regulatory",
+      "link": "https://home.treasury.gov/news/press-releases/sb0716/",
+      "tier": 2
+    },
+    {
+      "title": "OCC Accepting Applications and Waiver Requests for Payment Stablecoin Issuers",
+      "full_title": "OCC Accepting Applications and Waiver Requests for Payment Stablecoin Issuers",
+      "full_summary": "The Office of the Comptroller of the Currency (OCC) today published a booklet of its Comptroller's Licensing Manual on granting licenses to payment stablecoin issuers and announced it is accepting applications and waiver requests under the Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act).",
+      "source": "OCC News Releases",
+      "date": "2026-12-14",
+      "category": "US - Regulatory",
+      "link": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-115.html",
+      "tier": 2
+    },
+    {
+      "title": "Rule: Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository I…",
+      "full_title": "Rule: Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements and Standards for FDIC-Supervised Permitted Payment Stablecoin Issuers and Insured Depository Institutions",
+      "full_summary": "As authorized and directed by the Guiding and Establishing National Innovation for U.S. Stablecoins Act, the Federal Deposit Insurance Corporation (FDIC) is adopting a final rule to establish procedures for FDIC-supervised insured depository institutions (IDIs) to apply for and obtain FDIC approval to issue payment stablecoins through subsidiaries that, once approved, will be FDIC-supervised permitted payment stablecoin issuers (PPSIs); set certain prudential and risk management requirements and standards that will apply to PPSIs, as well as disclosure and reporting requirements; codify requirements for PPSIs and IDIs providing payment stablecoin-related custodial and safekeeping services; provide for adjustments to bank capital rules for IDIs consolidated with PPSI subsidiaries; clarify deposit insurance coverage rules applied to deposits that are identified as reserve assets for payment stablecoins and other stablecoins; and update certain other deposit insurance rules to clarify the treatment of tokenized deposits.",
+      "source": "Federal Register: Bank Regulators (BSA/AML)",
+      "date": "2026-12-14",
+      "category": "US - Regulatory",
+      "link": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
+      "tier": 2
+    },
+    {
+      "title": "Treasury Targets Enablers of Human Trafficking and Scam Compounds",
+      "full_title": "Treasury Targets Enablers of Human Trafficking and Scam Compounds",
+      "full_summary": "WASHINGTON — Today, the U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) sanctioned six entities and two individuals as part of Treasury’s efforts to combat scam compounds ...",
+      "source": "Sanctions and OFAC Enforcement",
+      "date": "2026-12-14",
+      "category": "US - Regulatory",
+      "link": "https://home.treasury.gov/news/press-releases/sb0711/",
+      "tier": 2
+    },
+    {
+      "title": "SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Inv…",
+      "full_title": "SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Investors and Markets",
+      "full_summary": "The Securities and Exchange Commission today announced charges against 26 individuals and 8 entities as part of a series of enforcement actions combatting cross-border fraud and other misconduct affecting U.S. investors and markets and leading to…",
+      "source": "SEC Press Releases",
+      "date": "2026-12-08",
+      "category": "US - Regulatory",
+      "link": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+      "tier": 2
+    },
+    {
+      "title": "Ex-Sports Talker Gets 10-Year Sentence for Second Wire Fraud Scam",
+      "full_title": "Ex-Sports Talker Gets 10-Year Sentence for Second Wire Fraud Scam",
+      "full_summary": "He was one of the first local Sports Talk hosts in Iowa's state capital. In early 2019, federal authorities charged him with defrauding some $1.5 million from unsuspecting individuals. Now, Marty ...",
+      "source": "Wire and Mail Fraud Enforcement",
+      "date": "2026-12-28",
+      "category": "US - News",
+      "link": "https://radioink.com/2026/12/28/disgraced-des-moines-sports-talker-gets-10-year-sentence-for-wire-fraud/",
+      "tier": 1
+    },
+    {
+      "title": "Police Blotter: Lowell man gets 4 years in bank fraud ring",
+      "full_title": "Police Blotter: Lowell man gets 4 years in bank fraud ring",
+      "full_summary": "A Lowell man was sentenced in federal court in Boston for his role in a multi-million-dollar scheme to defraud banks in Massachusetts, Connecticut and Rhode Island. Plus: BPD 24-hour arrest report.",
+      "source": "Financial Fraud Prosecutions",
+      "date": "2026-12-27",
+      "category": "US - News",
+      "link": "https://www.bostonherald.com/2026/12/27/lowell-man-gets-4-years-in-bank-fraud-ring/",
+      "tier": 1
+    },
+    {
+      "title": "Hawaiʻi Businessman Pflueger Seeks Trump Pardon For Tax Fraud",
+      "full_title": "Hawaiʻi Businessman Pflueger Seeks Trump Pardon For Tax Fraud",
+      "full_summary": "A Hawaiʻi businessman convicted more than a decade ago for federal tax fraud has hired a well-connected lobbyist to help him seek a presidential pardon from Donald Trump.",
+      "source": "AP News",
+      "date": "2026-12-24",
+      "category": "US - News",
+      "link": "https://apnews.com/article/charles-alan-pflueger-pardon-trump-beade1ba4a843866a245b90a5fff69aa",
+      "tier": 1
+    },
+    {
+      "title": "Uzbekistan jails former security service chief for corruption, report says",
+      "full_title": "Uzbekistan jails former security service chief for corruption, report says",
+      "full_summary": "An Uzbek military court has sentenced former state security chief Abdusalom Azizov to 15 years in ​prison on charges including extortion, embezzlement and bribery, ‌local news outlet Kun.uz reported ...",
+      "source": "Reuters",
+      "date": "2026-12-23",
+      "category": "US - News",
+      "link": "https://www.reuters.com/world/asia-pacific/uzbekistan-jails-former-security-service-chief-corruption-report-says-2026-12-23/",
+      "tier": 1
+    },
+    {
+      "title": "Rep. Raskin tells MAGA insiders to preserve evidence as Democrats prepare to launch corruption probes",
+      "full_title": "Rep. Raskin tells MAGA insiders to preserve evidence as Democrats prepare to launch corruption probes",
+      "full_summary": "As Democrats prepare to take control of Congress in January, the incoming House Judiciary Committee chairman is gearing up to investigate \"all forms of public corruption.\" ...",
+      "source": "CBS News",
+      "date": "2026-12-23",
+      "category": "US - News",
+      "link": "https://www.cbsnews.com/news/jamie-raskin-letters-trump-insiders-preserve-evidence-corruption-investigations/",
+      "tier": 1
+    },
+    {
+      "title": "Former Oakland Mayor Sheng Thao, co-defendants convicted of corruption charges",
+      "full_title": "Former Oakland Mayor Sheng Thao, co-defendants convicted of corruption charges",
+      "full_summary": "Former Oakland Mayor Sheng Thao and her co-defendants have been convicted on multiple counts in their trial on corruption charges.",
+      "source": "CBS News",
+      "date": "2026-12-23",
+      "category": "US - News",
+      "link": "https://www.cbsnews.com/sanfrancisco/news/sheng-thao-verdict-oakland-mayor-corruption-trial/",
+      "tier": 1
+    },
+    {
+      "title": "Minnesota Man Pleads Guilty to $3.4M Conspiracy to Defraud Medicaid Housing Services Program",
+      "full_title": "Minnesota Man Pleads Guilty to $3.4M Conspiracy to Defraud Medicaid Housing Services Program",
+      "full_summary": "A Minnesota man pleaded guilty today to a $3.4 million conspiracy to defraud the Minnesota Medicaid Housing Services (HSS) program, a Medicaid health care benefit program designed to help people with disabilities and addictions find and maintain housing. This case is part of an ongoing collaboration between the U.S. Attorney’s Office for the District of Minnesota and the Health Care Fraud Strike Force to combat prolific fraud on government programs in Minnesota and marks the 19th conviction in 2026.",
+      "source": "DOJ Press Releases (all components)",
+      "date": "2026-12-22",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/minnesota-man-pleads-guilty-34m-conspiracy-defraud-medicaid-housing-services-program",
+      "tier": 2
+    },
+    {
+      "title": "Dual Israeli and Russian National Pleads Guilty to Laundering Proceeds of Nearly $3M Virtual Currency Heist",
+      "full_title": "Dual Israeli and Russian National Pleads Guilty to Laundering Proceeds of Nearly $3M Virtual Currency Heist",
+      "full_summary": "Alexander Gurevich, 49, a dual Israeli and Russian national, pleaded guilty in the Northern District of California to three counts of money laundering related to his exploitation of the Nomad Bridge’s self-executing computer program, also known as a smart contract, to steal $2.89 million in virtual currency.",
+      "source": "DOJ Press Releases (all components)",
+      "date": "2026-12-22",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/dual-israeli-and-russian-national-pleads-guilty-laundering-proceeds-nearly-3m-virtual",
+      "tier": 2
+    },
+    {
+      "title": "Silicon Valley CEO pleads guilty to $5.6M visa fraud, pandemic loan fraud, conspiracy",
+      "full_title": "Silicon Valley CEO pleads guilty to $5.6M visa fraud, pandemic loan fraud, conspiracy",
+      "full_summary": "A Silicon Valley CEO pleaded guilty to orchestrating a multi-year scheme involving a visa fraud conspiracy, money laundering, and bank fraud using pandemic relief funds, federal prosecutors said.",
+      "source": "CBS News",
+      "date": "2026-12-22",
+      "category": "US - News",
+      "link": "https://www.cbsnews.com/sanfrancisco/news/silicon-valley-ceo-visa-fraud-pandemic-loan-fraud-conspiracy-ppp/",
+      "tier": 1
+    },
+    {
+      "title": "We Found the Crypto Wallets Used to Funnel Hundreds of Millions to Trump and His Sons",
+      "full_title": "We Found the Crypto Wallets Used to Funnel Hundreds of Millions to Trump and His Sons",
+      "full_summary": "ProPublica is a nonprofit newsroom that investigates abuses of power. Sign up to receive our biggest stories as soon as they’re published. These highlights were written by the reporters and editors ...",
+      "source": "ProPublica",
+      "date": "2026-12-22",
+      "category": "US - News",
+      "link": "https://www.propublica.org/article/trump-crypto-transactions-world-liberty-financial",
+      "tier": 1
+    },
+    {
+      "title": "SantaCon organizer pleads guilty to tax fraud",
+      "full_title": "SantaCon organizer pleads guilty to tax fraud",
+      "full_summary": "United States Attorney for the Southern District of New York, Jamie McDonald, announced today that Stefan Pildes, the former organizer of SantaCon, pled guilty to a Superseding Information charging ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-21",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/santacon-organizer-pleads-guilty-to-tax-fraud",
+      "tier": 2
+    },
+    {
+      "title": "Global Wound Care Medical Group Enters $525M Settlement to Resolve False Claims Act Allegations",
+      "full_title": "Global Wound Care Medical Group Enters $525M Settlement to Resolve False Claims Act Allegations",
+      "full_summary": "Global Wound Care Medical Group, P.C. (GWC), a mobile wound care practice headquartered in Los Angeles, California, has agreed to a $525 million settlement to resolve allegations that it violated the False Claims Act by submitting false and fraudulent Medicare enrollment forms; paying kickbacks to independent-provider clinicians to induce them to apply more wound grafts; and falsely claiming that services were furnished “incident to” a physician’s care. GWC’s clinicians treated beneficiaries in residential settings and applied wound grafts — skin substitute products used in advanced wound care. This is the largest False Claims Act settlement against a wound care provider and the first False Claims Act settlement resolving allegations of Medicare enrollment fraud.",
+      "source": "DOJ Press Releases (all components)",
+      "date": "2026-12-21",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/global-wound-care-medical-group-enters-525m-settlement-resolve-false-claims-act-allegations",
+      "tier": 2
+    },
+    {
+      "title": "Block Inc. Agrees to $964M Penalty Following Anti-Money Laundering Compliance Failures That Resulted in Widespread Illi…",
+      "full_title": "Block Inc. Agrees to $964M Penalty Following Anti-Money Laundering Compliance Failures That Resulted in Widespread Illicit Activity on Cash App",
+      "full_summary": "Today, the Department of Justice charged Block Inc., (formerly Square Inc.) operator of Cash App, one of the world’s largest mobile payment platforms, with violations of the Bank Secrecy Act (BSA) by ...",
+      "source": "Human Trafficking Financial Enforcement",
+      "date": "2026-12-17",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/block-inc-agrees-964m-penalty-following-anti-money-laundering-compliance-failures-resulted",
+      "tier": 2
+    },
+    {
+      "title": "Former Operator of Minnesota-Based Money Transmitter Pleads Guilty to Laundering Drug Proceeds for Notorious Mexican Ca…",
+      "full_title": "Former Operator of Minnesota-Based Money Transmitter Pleads Guilty to Laundering Drug Proceeds for Notorious Mexican Cartel Following Homeland Security Task Force Investigation",
+      "full_summary": "A former operator of a Minnesota-based money transmitting business pleaded guilty today for conspiring to launder more than $750,000 in drug proceeds on behalf of the Cártel de Jalisco Nueva Generación (CJNG).",
+      "source": "DOJ Criminal Division Press Releases",
+      "date": "2026-12-17",
+      "category": "US - News",
+      "link": "https://www.justice.gov/opa/pr/former-operator-minnesota-based-money-transmitter-pleads-guilty-laundering-drug-proceeds",
+      "tier": 2
+    },
+    {
+      "title": "Pittsford woman sentenced for $20 million check kiting scheme",
+      "full_title": "Pittsford woman sentenced for $20 million check kiting scheme",
+      "full_summary": "Rochester, NY – U.S. Attorney Michael DiGiacomo announced today that Katherine Mott-Formicola of Pittsford, NY, who was convicted of financial institution fraud and money laundering, was sentenced to ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-15",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/pittsford-woman-sentenced-for-20-million-check-kiting-scheme",
+      "tier": 2
+    },
+    {
+      "title": "Four defendants sentenced to total of 143 months in prison and $10.2 million in restitution for roles in Feeding Our Fu…",
+      "full_title": "Four defendants sentenced to total of 143 months in prison and $10.2 million in restitution for roles in Feeding Our Future fraud scheme",
+      "full_summary": "MINNEAPOLIS – United States Attorney Daniel N. Rosen announced that four defendants were sentenced to a total of 143 months in prison for their roles in the $250 million fraud scheme that exploited a ...",
+      "source": "IRS Criminal Investigation Press Releases",
+      "date": "2026-12-10",
+      "category": "US - News",
+      "link": "https://www.irs.gov/compliance/criminal-investigation/four-defendants-sentenced-to-total-of-143-months-in-prison-and-10-point-2-million-in-restitution-for-roles-in-feeding-our-future-fraud-scheme",
+      "tier": 2
+    },
+    {
+      "title": "Tracing, Seizing, Restoring: ED’s Role in Global Fight Against Dirty Money",
+      "full_title": "Tracing, Seizing, Restoring: ED’s Role in Global Fight Against Dirty Money",
+      "full_summary": "For India, the ability to follow money across jurisdictions, help foreign investigators and restore assets to banks and defrauded investors is part of the credibility of its financial system.",
+      "source": "FATF Publications",
+      "date": "2026-12-28",
+      "category": "International",
+      "link": "https://www.thequint.com/opinion/fatf-recognises-ed-for-international-cooperation-against-money-laundering",
+      "tier": 1
+    },
+    {
+      "title": "UAE leads MENAFATF through year of unprecedented global engagement, regional action against fraud",
+      "full_title": "UAE leads MENAFATF through year of unprecedented global engagement, regional action against fraud",
+      "full_summary": "During its 2026 presidency of the Middle East and North Africa Financial Action Task Force (MENAFATF), the UAE raised the region’s international profile in combating financial crime, helped members ...",
+      "source": "Middle East Financial Crime Enforcement",
+      "date": "2026-12-28",
+      "category": "International",
+      "link": "https://www.wam.ae/en/article/c3z9m5f-uae-leads-menafatf-through-year-unprecedented",
+      "tier": 1
+    },
+    {
+      "title": "Used car salesman unknowingly linked to demerit points scam promoted by non-existent lawyer",
+      "full_title": "Used car salesman unknowingly linked to demerit points scam promoted by non-existent lawyer",
+      "full_summary": "A used car dealer in Cairns and a fraudulent demerit point scheme shared the same phone number. Calling it exposed a scam hidden within a tangled web of AI deepfakes.",
+      "source": "ABC News Australia",
+      "date": "2026-12-27",
+      "category": "International",
+      "link": "https://www.abc.net.au/news/2026-12-28/car-salesman-unknowingly-linked-to-demerit-points-scam/107397856",
+      "tier": 1
+    },
+    {
+      "title": "Government crackdown leads to record number of NDIS fraudsters jailed",
+      "full_title": "Government crackdown leads to record number of NDIS fraudsters jailed",
+      "full_summary": "Disability advocates are welcoming the government crackdown on NDIS fraudsters, as data reveals more scammers have been jailed in 2026.",
+      "source": "ABC News Australia",
+      "date": "2026-12-26",
+      "category": "International",
+      "link": "https://www.abc.net.au/news/2026-12-27/record-number-ndis-frausters-jailed-in-2026/107538994",
+      "tier": 1
+    },
+    {
+      "title": "Alleged Chinese scam boss ‘OK Brother’ extradited from Japan to US as two remain in Thai custody",
+      "full_title": "Alleged Chinese scam boss ‘OK Brother’ extradited from Japan to US as two remain in Thai custody",
+      "full_summary": "Alleged scam boss “OK Brother” extradited to US as Thai custody holds two suspected associates in Myanmar fraud case. Read more at straitstimes.com.",
+      "source": "The Straits Times",
+      "date": "2026-12-25",
+      "category": "International",
+      "link": "https://www.straitstimes.com/asia/se-asia/alleged-chinese-scam-boss-ok-brother-extradited-from-japan-to-us-as-two-remain-in-thai-custody",
+      "tier": 1
+    },
+    {
+      "title": "‘This is my reward’: Thai police arrest charity influencer over fraud, fund misuse",
+      "full_title": "‘This is my reward’: Thai police arrest charity influencer over fraud, fund misuse",
+      "full_summary": "Kanthas Pongpaiboonwet is known for sending aid to flood-affected residents in Hat Yai by jet ski and Thais displaced by a border conflict.",
+      "source": "South China Morning Post",
+      "date": "2026-12-24",
+      "category": "International",
+      "link": "https://www.scmp.com/week-asia/people/article/3379250/my-reward-thai-police-arrest-charity-influencer-over-fraud-fund-misuse",
+      "tier": 1
+    },
+    {
+      "title": "Suspected scam compound boss extradited to US from Japan",
+      "full_title": "Suspected scam compound boss extradited to US from Japan",
+      "full_summary": "Chinese national Su Yuanmiao appeared in a U.S. federal court on Tuesday — the first time a suspected leader of the scamming industry in Southeast Asia has been brought to the U.S. to face charges.",
+      "source": "The Record",
+      "date": "2026-12-23",
+      "category": "International",
+      "link": "https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us",
+      "tier": 1
+    },
+    {
+      "title": "Raymond Fieldhouse pleads guilty to laundering money stolen from over 100 scam victims",
+      "full_title": "Raymond Fieldhouse pleads guilty to laundering money stolen from over 100 scam victims",
+      "full_summary": "Press Releases 22/12/2026",
+      "source": "UK FCA News",
+      "date": "2026-12-22",
+      "category": "International",
+      "link": "https://www.fca.org.uk/news/press-releases/raymond-fieldhouse-pleads-guilty-laundering-money-stolen-over-100-scam-victims",
+      "tier": 2
+    },
+    {
+      "title": "Leak Reveals Luxury Dubai Real Estate of Ukrainians Facing Corruption Charges at Home",
+      "full_title": "Leak Reveals Luxury Dubai Real Estate of Ukrainians Facing Corruption Charges at Home",
+      "full_summary": "From high-end villas to a Palm Jumeirah apartment, leaked property records expose the past and present Dubai real estate holdings of Ukrainians facing embezzlement-related charges back home, plus the ...",
+      "source": "OCCRP",
+      "date": "2026-12-22",
+      "category": "International",
+      "link": "https://www.occrp.org/en/investigation/how-ukrainians-accused-of-corruption-at-home-snapped-up-luxury-real-estate-in-dubai",
+      "tier": 1
+    },
+    {
+      "title": "Japan Extradites Alleged Myanmar Scam Boss to US",
+      "full_title": "Japan Extradites Alleged Myanmar Scam Boss to US",
+      "full_summary": "U.S. prosecutors accuse a Chinese national of helping run cryptocurrency investment scams at compounds in Myanmar that reportedly housed more than 10,000 workers, many of them victims of human ...",
+      "source": "OCCRP",
+      "date": "2026-12-22",
+      "category": "International",
+      "link": "https://www.occrp.org/en/news/japan-extradites-alleged-myanmar-scam-boss-to-us",
+      "tier": 1
+    },
+    {
+      "title": "Serbian ex-PM arrested for alleged corruption: Could Vucic be next?",
+      "full_title": "Serbian ex-PM arrested for alleged corruption: Could Vucic be next?",
+      "full_summary": "Serbian police arrested former Prime Minister Milos Vucevic and eight others on Monday in a corruption investigation. Vucevic is one of the closest allies of former President Aleksandar Vucic, whose ...",
+      "source": "Al Jazeera",
+      "date": "2026-12-22",
+      "category": "International",
+      "link": "https://www.aljazeera.com/news/2026/12/22/serbian-ex-pm-arrested-for-alleged-corruption-could-vucic-be-next",
+      "tier": 1
+    },
+    {
+      "title": "Crypto exchange Binance reports $3.9 billion profit in 2025",
+      "full_title": "Crypto exchange Binance reports $3.9 billion profit in 2025",
+      "full_summary": "Binance reports €2.8 billion pre-tax profit via Irish companies in 2025 under new EU reporting rules. Read more at straitstimes.com.",
+      "source": "The Straits Times",
+      "date": "2026-12-22",
+      "category": "International",
+      "link": "https://www.straitstimes.com/business/crypto-exchange-binance-reports-3-9-billion-profit-in-2025",
+      "tier": 1
+    },
+    {
+      "title": "China expels ex-Chongqing mayor, cites corruption, ‘political’ books",
+      "full_title": "China expels ex-Chongqing mayor, cites corruption, ‘political’ books",
+      "full_summary": "China expels ex-Chongqing mayor Hu Henghua over corruption and \"political\" books allegations. Read more at straitstimes.com.",
+      "source": "The Straits Times",
+      "date": "2026-12-22",
+      "category": "International",
+      "link": "https://www.straitstimes.com/asia/east-asia/china-expels-ex-chongqing-mayor-cites-corruption-political-books",
+      "tier": 1
+    },
+    {
+      "title": "Flavio Bolsonaro targeted in Brazil money laundering raids",
+      "full_title": "Flavio Bolsonaro targeted in Brazil money laundering raids",
+      "full_summary": "The investigation also involves claims that money was hidden through companies, bank accounts and sports betting platforms.",
+      "source": "CNA",
+      "date": "2026-12-22",
+      "category": "International",
+      "link": "https://www.channelnewsasia.com/world/flavio-bolsonaro-targeted-in-brazil-money-laundering-raids-6732751",
+      "tier": 1
+    },
+    {
+      "title": "International effort to tackle financial crime seizes USD 142 million in assets",
+      "full_title": "International effort to tackle financial crime seizes USD 142 million in assets",
+      "full_summary": "Singapore – According to provisional results, authorities worldwide have identified 5,760 suspects and seized approximately USD 142 million in assets during a five-month law enforcement operation ...",
+      "source": "INTERPOL Financial Crime",
+      "date": "2026-12-20",
+      "category": "International",
+      "link": "https://www.interpol.int/en/News-and-Events/News/2026/International-effort-to-tackle-financial-crime-seizes-USD-142-million-in-assets",
+      "tier": 2
+    },
+    {
+      "title": "FCA fines Equifax £781,000 over failures to protect consumer credit data",
+      "full_title": "FCA fines Equifax £781,000 over failures to protect consumer credit data",
+      "full_summary": "Press Releases 18/12/2026",
+      "source": "UK FCA News",
+      "date": "2026-12-17",
+      "category": "International",
+      "link": "https://www.fca.org.uk/news/press-releases/fca-fines-equifax-failures-protect-consumer-credit-data",
+      "tier": 2
+    }
+  ]
+}
